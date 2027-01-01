@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../../shared_widgets/app_logo.dart';
 
 class WelcomeSplashScreen extends StatelessWidget {
@@ -7,7 +8,7 @@ class WelcomeSplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B172A), // Dark ambient slate background
+      backgroundColor: AppColors.night,
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -16,9 +17,9 @@ class WelcomeSplashScreen extends StatelessWidget {
             center: Alignment(0.5, -0.4),
             radius: 1.3,
             colors: [
-              Color(0xFF152A4A), // Deep navy blue glow
-              Color(0xFF0B172A), // Dark slate blue
-              Color(0xFF060D19), // Deep dark space
+              AppColors.nightSurface,
+              AppColors.night,
+              AppColors.night,
             ],
           ),
         ),
@@ -44,18 +45,18 @@ class WelcomeSplashScreen extends StatelessWidget {
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              Color(0xFF0072FF),
-                              Color(0xFF00C6FF),
+                              AppColors.primary,
+                              AppColors.aqua,
                             ],
                           ),
                           borderRadius: BorderRadius.circular(28),
                           border: Border.all(
-                            color: const Color(0xFF00E5FF).withValues(alpha: 0.4),
+                            color: AppColors.aqua.withValues(alpha: 0.4),
                             width: 1.5,
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF00C6FF).withValues(alpha: 0.35),
+                              color: AppColors.aqua.withValues(alpha: 0.35),
                               blurRadius: 24,
                               spreadRadius: 2,
                               offset: const Offset(0, 8),
@@ -75,8 +76,8 @@ class WelcomeSplashScreen extends StatelessWidget {
                       ShaderMask(
                         shaderCallback: (bounds) => const LinearGradient(
                           colors: [
-                            Color(0xFF38BDF8),
-                            Color(0xFF34D399),
+                            AppColors.aqua,
+                            AppColors.success,
                           ],
                         ).createShader(bounds),
                         child: const Text(
@@ -101,7 +102,7 @@ class WelcomeSplashScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14.5,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textMuted,
                             height: 1.5,
                             fontWeight: FontWeight.w400,
                           ),
@@ -125,7 +126,7 @@ class WelcomeSplashScreen extends StatelessWidget {
                         'SyncRide — AI-Powered Smart Public Transportation Intelligence Platform',
                         style: TextStyle(
                           fontSize: 12,
-                          color: Color(0xFF64748B),
+                          color: AppColors.textSecondary,
                           letterSpacing: 0.3,
                         ),
                       ),
@@ -174,12 +175,12 @@ class WelcomeSplashScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
             ),
             child: const Row(
               children: [
-                Icon(Icons.circle, color: Color(0xFF10B981), size: 7),
+                Icon(Icons.circle, color: AppColors.success, size: 7),
                 SizedBox(width: 6),
                 Text(
                   'System Active',
@@ -246,7 +247,7 @@ class WelcomeSplashScreen extends StatelessWidget {
   Widget _buildPassengerCard(BuildContext context) {
     return _buildModuleCard(
       bannerGradient: const LinearGradient(
-        colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
+        colors: [AppColors.primary, AppColors.primary],
       ),
       icon: Icons.person_outline_rounded,
       badgeText: '18+ Screens',
@@ -260,7 +261,7 @@ class WelcomeSplashScreen extends StatelessWidget {
         'Occupancy Monitor',
         'Smart Alerts',
       ],
-      buttonColor: const Color(0xFF2563EB),
+      buttonColor: AppColors.primary,
       buttonText: 'Launch Passenger App',
       onTap: () => Navigator.pushNamed(context, '/passenger/onboarding'),
     );
@@ -270,7 +271,7 @@ class WelcomeSplashScreen extends StatelessWidget {
   Widget _buildConductorCard(BuildContext context) {
     return _buildModuleCard(
       bannerGradient: const LinearGradient(
-        colors: [Color(0xFF059669), Color(0xFF10B981)],
+        colors: [AppColors.teal, AppColors.teal],
       ),
       icon: Icons.directions_bus_rounded,
       badgeText: '5 Screens',
@@ -284,7 +285,7 @@ class WelcomeSplashScreen extends StatelessWidget {
         'Trip Tracking',
         'Revenue Summary',
       ],
-      buttonColor: const Color(0xFF10B981),
+      buttonColor: AppColors.teal,
       buttonText: 'Open Conductor Portal',
       onTap: () => Navigator.pushNamed(context, '/conductor/login'),
     );
@@ -294,7 +295,7 @@ class WelcomeSplashScreen extends StatelessWidget {
   Widget _buildAuthorityCard(BuildContext context) {
     return _buildModuleCard(
       bannerGradient: const LinearGradient(
-        colors: [Color(0xFF7C3AED), Color(0xFF8B5CF6)],
+        colors: [AppColors.teal, AppColors.teal],
       ),
       icon: Icons.bar_chart_rounded,
       badgeText: 'Full Dashboard',
@@ -308,7 +309,7 @@ class WelcomeSplashScreen extends StatelessWidget {
         'Analytics Suite',
         'Report Center',
       ],
-      buttonColor: const Color(0xFF8B5CF6),
+      buttonColor: AppColors.teal,
       buttonText: 'Open Admin Web Portal',
       onTap: () => Navigator.pushNamed(context, '/admin/dashboard'),
     );
@@ -329,7 +330,7 @@ class WelcomeSplashScreen extends StatelessWidget {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1E293B).withValues(alpha: 0.5),
+        color: AppColors.nightSurface.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
         boxShadow: [
@@ -411,7 +412,7 @@ class WelcomeSplashScreen extends StatelessWidget {
                 Text(
                   description,
                   style: const TextStyle(
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.textMuted,
                     fontSize: 13.5,
                     height: 1.4,
                   ),
@@ -425,8 +426,8 @@ class WelcomeSplashScreen extends StatelessWidget {
                         Container(
                           width: 5,
                           height: 5,
-                          decoration: BoxDecoration(
-                            color: buttonColor,
+                          decoration: const BoxDecoration(
+                            color: AppColors.aqua,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -434,7 +435,7 @@ class WelcomeSplashScreen extends StatelessWidget {
                         Text(
                           item,
                           style: const TextStyle(
-                            color: Color(0xFFCBD5E1),
+                            color: AppColors.textMuted,
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
                           ),
@@ -456,7 +457,7 @@ class WelcomeSplashScreen extends StatelessWidget {
                       foregroundColor: Colors.white,
                       elevation: 4,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
+                        borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: Row(
@@ -503,7 +504,7 @@ class _StatItem extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: const Color(0xFF38BDF8), size: 18),
+        Icon(icon, color: AppColors.aqua, size: 18),
         const SizedBox(width: 8),
         Text(
           value,
@@ -517,7 +518,7 @@ class _StatItem extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            color: Color(0xFF94A3B8),
+            color: AppColors.textMuted,
             fontSize: 13,
           ),
         ),

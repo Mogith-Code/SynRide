@@ -13,12 +13,12 @@ class BusDetailsScreen extends StatelessWidget {
     final level = bus.occupancyLevel;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
@@ -27,7 +27,7 @@ class BusDetailsScreen extends StatelessWidget {
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
           ),
         ),
         actions: [
@@ -50,7 +50,7 @@ class BusDetailsScreen extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF2563EB),
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -69,19 +69,11 @@ class BusDetailsScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color(0xFF2563EB),
-                      Color(0xFF0EA5E9),
-                      Color(0xFF0D9488),
-                    ],
-                  ),
-                  borderRadius: BorderRadius.circular(22),
+                  gradient: AppColors.brandGradient,
+                  borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withValues(alpha: 0.3),
+                      color: AppColors.primary.withValues(alpha: 0.3),
                       blurRadius: 16,
                       offset: const Offset(0, 6),
                     ),
@@ -97,7 +89,7 @@ class BusDetailsScreen extends StatelessWidget {
                           height: 48,
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: const Icon(
                             Icons.directions_bus_rounded,
@@ -135,7 +127,7 @@ class BusDetailsScreen extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.22),
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             bus.statusLabel,
@@ -159,7 +151,7 @@ class BusDetailsScreen extends StatelessWidget {
                         Container(width: 1, height: 28, color: Colors.white24),
                         _buildHeroStat('Speed', '${bus.speedKmh.round()} km/h', Colors.white),
                         Container(width: 1, height: 28, color: Colors.white24),
-                        _buildHeroStat('Delay', bus.isDelayed ? '${bus.delayMinutes} min' : 'On Time', const Color(0xFF00E5FF)),
+                        _buildHeroStat('Delay', bus.isDelayed ? '${bus.delayMinutes} min' : 'On Time', Colors.white),
                       ],
                     ),
                   ],
@@ -219,8 +211,8 @@ class BusDetailsScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9)),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.track),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.02),
@@ -240,7 +232,7 @@ class BusDetailsScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         Container(
@@ -268,7 +260,7 @@ class BusDetailsScreen extends StatelessWidget {
                       height: 10,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.track,
                         borderRadius: BorderRadius.circular(5),
                       ),
                       child: Stack(
@@ -295,14 +287,14 @@ class BusDetailsScreen extends StatelessWidget {
                           '0 seats',
                           style: TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         Text(
                           '${bus.totalCapacity} seats',
                           style: const TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -328,16 +320,11 @@ class BusDetailsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                     elevation: 4,
-                    shadowColor: const Color(0xFF0D9488).withValues(alpha: 0.35),
+                    shadowColor: AppColors.primary.withValues(alpha: 0.35),
                   ),
                   child: Ink(
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [
-                          Color(0xFF2563EB),
-                          Color(0xFF0D9488),
-                        ],
-                      ),
+                      color: AppColors.primary,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Container(
@@ -377,8 +364,8 @@ class BusDetailsScreen extends StatelessWidget {
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: const Color(0xFFECFDF5),
-                        side: const BorderSide(color: Color(0xFFA7F3D0)),
+                        backgroundColor: AppColors.successTint,
+                        side: const BorderSide(color: AppColors.successTint),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -386,14 +373,14 @@ class BusDetailsScreen extends StatelessWidget {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.groups_outlined, color: Color(0xFF0D9488), size: 20),
+                          Icon(Icons.groups_outlined, color: AppColors.teal, size: 20),
                           SizedBox(width: 8),
                           Text(
                             'Occupancy',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF0D9488),
+                              color: AppColors.teal,
                             ),
                           ),
                         ],
@@ -411,8 +398,8 @@ class BusDetailsScreen extends StatelessWidget {
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: const Color(0xFFEEF2FF),
-                        side: const BorderSide(color: Color(0xFFC7D2FE)),
+                        backgroundColor: AppColors.primaryTint,
+                        side: const BorderSide(color: AppColors.primaryTint),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
@@ -420,14 +407,14 @@ class BusDetailsScreen extends StatelessWidget {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.bolt_rounded, color: Color(0xFF2563EB), size: 20),
+                          Icon(Icons.bolt_rounded, color: AppColors.primary, size: 20),
                           SizedBox(width: 8),
                           Text(
                             'AI Suggest',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                         ],
@@ -477,8 +464,8 @@ class BusDetailsScreen extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -492,13 +479,13 @@ class BusDetailsScreen extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, color: const Color(0xFF2563EB), size: 18),
+              Icon(icon, color: AppColors.primary, size: 18),
               const SizedBox(width: 6),
               Text(
                 label,
                 style: const TextStyle(
                   fontSize: 11.5,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -510,7 +497,7 @@ class BusDetailsScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
         ],

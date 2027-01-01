@@ -23,7 +23,7 @@ class SyncStatusBadge extends StatelessWidget {
           color: isOnline
               ? (pendingCount > 0 ? AppColors.warning.withValues(alpha: 0.15) : AppColors.success.withValues(alpha: 0.15))
               : AppColors.danger.withValues(alpha: 0.15),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isOnline
                 ? (pendingCount > 0 ? AppColors.warning : AppColors.success)

@@ -53,7 +53,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
         final int occupancyPercent = shift.occupancyPercent;
 
         return Scaffold(
-          backgroundColor: const Color(0xFFF8FAFC),
+          backgroundColor: AppColors.background,
           body: SafeArea(
             child: Column(
               children: [
@@ -106,7 +106,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -119,7 +119,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                                 context: context,
                                 icon: Icons.confirmation_number_outlined,
                                 label: 'Issue Ticket',
-                                color: const Color(0xFF10B981),
+                                color: AppColors.primary,
                                 onTap: () => Navigator.pushNamed(
                                     context, '/conductor/issue-ticket'),
                               ),
@@ -130,7 +130,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                                 context: context,
                                 icon: Icons.people_alt_outlined,
                                 label: 'Passenger Exit',
-                                color: const Color(0xFFEC4899),
+                                color: AppColors.primary,
                                 onTap: () => Navigator.pushNamed(
                                     context, '/conductor/passenger-exit'),
                               ),
@@ -145,7 +145,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                                 context: context,
                                 icon: Icons.directions_bus_outlined,
                                 label: 'Trip Summary',
-                                color: const Color(0xFF8B5CF6),
+                                color: AppColors.teal,
                                 onTap: () => Navigator.pushNamed(
                                     context, '/conductor/trip-summary'),
                               ),
@@ -156,7 +156,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                                 context: context,
                                 icon: Icons.receipt_long_rounded,
                                 label: 'Trip History',
-                                color: const Color(0xFF3B82F6),
+                                color: AppColors.primary,
                                 onTap: () => Navigator.pushNamed(
                                     context, '/conductor/history'),
                               ),
@@ -171,7 +171,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                                 context: context,
                                 icon: Icons.badge_outlined,
                                 label: 'Waybill & Shift',
-                                color: const Color(0xFF8B5CF6),
+                                color: AppColors.teal,
                                 onTap: () => Navigator.pushNamed(
                                     context, '/conductor/shift'),
                               ),
@@ -182,7 +182,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                                 context: context,
                                 icon: Icons.sync_rounded,
                                 label: 'Sync Queue',
-                                color: const Color(0xFFF59E0B),
+                                color: AppColors.warning,
                                 onTap: () => Navigator.pushNamed(
                                     context, '/conductor/sync-queue'),
                               ),
@@ -213,15 +213,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20.0, 14.0, 20.0, 20.0),
       decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF00E676),
-            Color(0xFF10B981),
-            Color(0xFF059669),
-          ],
-        ),
+        color: AppColors.primary,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
       child: Column(
@@ -431,8 +423,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
             Expanded(
               child: _buildMetricCard(
                 icon: Icons.people_alt_outlined,
-                iconBgColor: const Color(0xFFEFF6FF),
-                iconColor: const Color(0xFF3B82F6),
+                iconBgColor: AppColors.primaryTint,
+                iconColor: AppColors.primary,
                 value: '$passengersCount',
                 label: 'Passengers',
               ),
@@ -441,8 +433,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
             Expanded(
               child: _buildMetricCard(
                 icon: Icons.local_activity_outlined,
-                iconBgColor: const Color(0xFFECFDF5),
-                iconColor: const Color(0xFF10B981),
+                iconBgColor: AppColors.successTint,
+                iconColor: AppColors.primary,
                 value: '$ticketsIssuedCount',
                 label: 'Tickets Issued',
               ),
@@ -455,8 +447,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
             Expanded(
               child: _buildMetricCard(
                 icon: Icons.alt_route_rounded,
-                iconBgColor: const Color(0xFFFFFBEB),
-                iconColor: const Color(0xFFF59E0B),
+                iconBgColor: AppColors.warningTint,
+                iconColor: AppColors.warning,
                 value: '$tripProgressPercent%',
                 label: 'Trip Progress',
               ),
@@ -465,8 +457,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
             Expanded(
               child: _buildMetricCard(
                 icon: Icons.payments_outlined,
-                iconBgColor: const Color(0xFFECFDF5),
-                iconColor: const Color(0xFF10B981),
+                iconBgColor: AppColors.successTint,
+                iconColor: AppColors.primary,
                 value: 'LKR ${revenue.toStringAsFixed(0)}',
                 label: 'Revenue',
               ),
@@ -489,8 +481,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -517,7 +509,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
               letterSpacing: -0.5,
             ),
           ),
@@ -527,7 +519,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
             style: const TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -546,13 +538,13 @@ class _ConductorHomeScreenView extends StatelessWidget {
     final level = OccupancyLevel.fromPercent(percent);
     return InkWell(
       onTap: () => Navigator.pushNamed(context, '/conductor/passenger-exit'),
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.all(18.0),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: AppColors.track),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -575,14 +567,14 @@ class _ConductorHomeScreenView extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     SizedBox(width: 6),
                     Icon(
                       Icons.touch_app_outlined,
                       size: 16,
-                      color: Color(0xFF10B981),
+                      color: AppColors.primary,
                     ),
                   ],
                 ),
@@ -623,7 +615,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                         child: CircularProgressIndicator(
                           value: (percent / 100).clamp(0.0, 1.0),
                           strokeWidth: 9,
-                          backgroundColor: const Color(0xFFF1F5F9),
+                          backgroundColor: AppColors.track,
                           valueColor: AlwaysStoppedAnimation<Color>(
                             level.barColor,
                           ),
@@ -635,7 +627,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -667,7 +659,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: (percent / 100).clamp(0.0, 1.0),
                 minHeight: 8,
-                backgroundColor: const Color(0xFFF1F5F9),
+                backgroundColor: AppColors.track,
                 valueColor: AlwaysStoppedAnimation<Color>(
                   level.barColor,
                 ),
@@ -687,7 +679,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
           label,
           style: const TextStyle(
             fontSize: 13,
-            color: Color(0xFF64748B),
+            color: AppColors.textSecondary,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -696,7 +688,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
           style: const TextStyle(
             fontSize: 13.5,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
           ),
         ),
       ],
@@ -709,8 +701,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
       padding: const EdgeInsets.all(18.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -727,7 +719,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
 
@@ -749,19 +741,19 @@ class _ConductorHomeScreenView extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('8AM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
               Text('9AM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
               Text('10AM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
               Text('11AM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
               Text('12PM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
               Text('1PM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
               Text('2PM',
-                  style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
+                  style: TextStyle(fontSize: 10.5, color: AppColors.textSecondary)),
             ],
           ),
         ],
@@ -780,8 +772,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.divider),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.04),
@@ -792,10 +784,10 @@ class _ConductorHomeScreenView extends StatelessWidget {
       ),
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(16),
           child: Padding(
             padding: const EdgeInsets.all(14.0),
             child: Column(
@@ -815,7 +807,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                     ),
                     const Icon(
                       Icons.arrow_forward_ios_rounded,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textMuted,
                       size: 14,
                     ),
                   ],
@@ -828,7 +820,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.textPrimary,
                     letterSpacing: -0.2,
                   ),
                 ),
@@ -878,8 +870,8 @@ class _PassengerFlowCurvePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          const Color(0xFF10B981).withValues(alpha: 0.3),
-          const Color(0xFF10B981).withValues(alpha: 0.0),
+          AppColors.primary.withValues(alpha: 0.3),
+          AppColors.primary.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 
@@ -887,7 +879,7 @@ class _PassengerFlowCurvePainter extends CustomPainter {
 
     // Stroke Line
     final linePaint = Paint()
-      ..color = const Color(0xFF10B981)
+      ..color = AppColors.primary
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;

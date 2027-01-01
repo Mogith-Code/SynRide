@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -18,11 +19,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'subtitle': 'Your tracked bus is approaching Main Station.',
       'time': '2 min ago',
       'icon': Icons.directions_bus_rounded,
-      'iconBg': const Color(0xFFDBEAFE),
-      'iconColor': const Color(0xFF2563EB),
+      'iconBg': AppColors.primaryTint,
+      'iconColor': AppColors.primary,
       'isUnread': true,
-      'cardBg': const Color(0xFFEFF6FF),
-      'borderColor': const Color(0xFFBFDBFE),
+      'cardBg': AppColors.primaryTint,
+      'borderColor': AppColors.primaryTint,
     },
     {
       'id': '2',
@@ -30,11 +31,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'subtitle': 'Due to heavy traffic near City Square.',
       'time': '5 min ago',
       'icon': Icons.warning_amber_rounded,
-      'iconBg': const Color(0xFFFEF3C7),
-      'iconColor': const Color(0xFFD97706),
+      'iconBg': AppColors.warningTint,
+      'iconColor': AppColors.warningText,
       'isUnread': false,
       'cardBg': Colors.white,
-      'borderColor': const Color(0xFFF1F5F9),
+      'borderColor': AppColors.track,
     },
     {
       'id': '3',
@@ -42,11 +43,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'subtitle': 'Consider alternate route via Ring Road.',
       'time': '12 min ago',
       'icon': Icons.error_outline_rounded,
-      'iconBg': const Color(0xFFFEE2E2),
-      'iconColor': const Color(0xFFEF4444),
+      'iconBg': AppColors.dangerTint,
+      'iconColor': AppColors.danger,
       'isUnread': false,
       'cardBg': Colors.white,
-      'borderColor': const Color(0xFFF1F5F9),
+      'borderColor': AppColors.track,
     },
     {
       'id': '4',
@@ -54,11 +55,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'subtitle': 'Your preferred bus now has 32 seats available.',
       'time': '18 min ago',
       'icon': Icons.check_circle_outline_rounded,
-      'iconBg': const Color(0xFFDCFCE7),
-      'iconColor': const Color(0xFF16A34A),
+      'iconBg': AppColors.successTint,
+      'iconColor': AppColors.successText,
       'isUnread': false,
       'cardBg': Colors.white,
-      'borderColor': const Color(0xFFF1F5F9),
+      'borderColor': AppColors.track,
     },
     {
       'id': '5',
@@ -66,11 +67,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'subtitle': 'Plan your travel accordingly. Buses may face delays.',
       'time': '30 min ago',
       'icon': Icons.thunderstorm_outlined,
-      'iconBg': const Color(0xFFF3E8FF),
-      'iconColor': const Color(0xFF9333EA),
+      'iconBg': AppColors.primaryTint,
+      'iconColor': AppColors.teal,
       'isUnread': false,
       'cardBg': Colors.white,
-      'borderColor': const Color(0xFFF1F5F9),
+      'borderColor': AppColors.track,
     },
     {
       'id': '6',
@@ -78,18 +79,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       'subtitle': 'Optimal departure time to catch Bus 177 with low crowd.',
       'time': '1 hr ago',
       'icon': Icons.bolt_rounded,
-      'iconBg': const Color(0xFFE0F2FE),
-      'iconColor': const Color(0xFF0284C7),
+      'iconBg': AppColors.primaryTint,
+      'iconColor': AppColors.primary,
       'isUnread': false,
       'cardBg': Colors.white,
-      'borderColor': const Color(0xFFF1F5F9),
+      'borderColor': AppColors.track,
     },
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -99,7 +100,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
           ),
         ),
         actions: [
@@ -110,7 +111,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 for (var item in _notifications) {
                   item['isUnread'] = false;
                   item['cardBg'] = Colors.white;
-                  item['borderColor'] = const Color(0xFFF1F5F9);
+                  item['borderColor'] = AppColors.track;
                 }
               });
               ScaffoldMessenger.of(context).showSnackBar(
@@ -124,7 +125,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF2563EB),
+                color: AppColors.primary,
               ),
             ),
           ),
@@ -144,10 +145,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             return Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: isUnread ? const Color(0xFFEFF6FF) : item['cardBg'],
-                borderRadius: BorderRadius.circular(18),
+                color: isUnread ? AppColors.primaryTint : item['cardBg'],
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isUnread ? const Color(0xFFBFDBFE) : item['borderColor'],
+                  color: isUnread ? AppColors.primaryTint : item['borderColor'],
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -166,7 +167,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                     height: 44,
                     decoration: BoxDecoration(
                       color: item['iconBg'],
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
                       item['icon'],
@@ -186,7 +187,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           style: const TextStyle(
                             fontSize: 14.5,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                             height: 1.3,
                           ),
                         ),
@@ -195,7 +196,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           item['subtitle'],
                           style: const TextStyle(
                             fontSize: 12.5,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textSecondary,
                             height: 1.35,
                           ),
                         ),
@@ -204,7 +205,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                           item['time'],
                           style: const TextStyle(
                             fontSize: 11,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textSecondary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -220,7 +221,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       height: 8,
                       margin: const EdgeInsets.only(top: 4),
                       decoration: const BoxDecoration(
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -274,8 +275,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFE0EDFF) : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
+          color: isSelected ? AppColors.primaryTint : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -283,7 +284,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             Icon(
               icon,
               size: 22,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+              color: isSelected ? AppColors.primary : AppColors.textMuted,
             ),
             const SizedBox(height: 2),
             Text(
@@ -291,7 +292,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : AppColors.textSecondary,
               ),
             ),
           ],

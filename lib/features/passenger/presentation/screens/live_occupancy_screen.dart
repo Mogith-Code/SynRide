@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../ai_prediction/data/services/eta_prediction_service.dart';
 import '../../data/repositories/passenger_repository.dart';
 
@@ -30,12 +31,12 @@ class LiveOccupancyScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
@@ -44,7 +45,7 @@ class LiveOccupancyScreen extends StatelessWidget {
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
           ),
         ),
       ),
@@ -70,7 +71,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                       child: CircularProgressIndicator(
                         value: (bus.occupancyPercent / 100).clamp(0.0, 1.0),
                         strokeWidth: 14,
-                        backgroundColor: const Color(0xFFF1F5F9),
+                        backgroundColor: AppColors.track,
                         valueColor: AlwaysStoppedAnimation<Color>(
                           level.barColor,
                         ),
@@ -85,7 +86,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                             letterSpacing: -0.5,
                           ),
                         ),
@@ -119,7 +120,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricCard(
                       icon: Icons.groups_outlined,
-                      iconColor: const Color(0xFF2563EB),
+                      iconColor: AppColors.primary,
                       value: '${bus.currentOccupancy}',
                       label: 'Passengers',
                     ),
@@ -128,7 +129,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricCard(
                       icon: Icons.check_circle_outline_rounded,
-                      iconColor: const Color(0xFF16A34A),
+                      iconColor: AppColors.successText,
                       value: '${bus.availableSeats}',
                       label: 'Available',
                     ),
@@ -137,7 +138,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                   Expanded(
                     child: _buildMetricCard(
                       icon: Icons.align_vertical_bottom_rounded,
-                      iconColor: const Color(0xFFD97706),
+                      iconColor: AppColors.warningText,
                       value: '${bus.standingPassengers}',
                       label: 'Standing',
                     ),
@@ -153,8 +154,8 @@ class LiveOccupancyScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9)),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.track),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.02),
@@ -174,14 +175,14 @@ class LiveOccupancyScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         Text(
                           '${bus.currentOccupancy}/${bus.totalCapacity} passengers',
                           style: const TextStyle(
                             fontSize: 12.5,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -194,7 +195,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                       height: 10,
                       width: double.infinity,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F5F9),
+                        color: AppColors.track,
                         borderRadius: BorderRadius.circular(5),
                       ),
                       child: Stack(
@@ -205,9 +206,9 @@ class LiveOccupancyScreen extends StatelessWidget {
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
                                   colors: [
-                                    Color(0xFF22C55E),
-                                    Color(0xFFEAB308),
-                                    Color(0xFFF97316),
+                                    AppColors.success,
+                                    AppColors.warning,
+                                    AppColors.danger,
                                   ],
                                 ),
                                 borderRadius: BorderRadius.circular(5),
@@ -227,7 +228,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                           'Empty',
                           style: TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         Text(
@@ -235,7 +236,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFEF4444),
+                            color: AppColors.danger,
                           ),
                         ),
                       ],
@@ -252,8 +253,8 @@ class LiveOccupancyScreen extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFF1F5F9)),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.track),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(alpha: 0.02),
@@ -270,7 +271,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 18),
@@ -291,7 +292,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                                 width: 16,
                                 height: height,
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFF2563EB),
+                                  color: AppColors.primary,
                                   borderRadius: BorderRadius.vertical(
                                     top: Radius.circular(5),
                                   ),
@@ -302,7 +303,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                                 time,
                                 style: const TextStyle(
                                   fontSize: 9,
-                                  color: Color(0xFF94A3B8),
+                                  color: AppColors.textSecondary,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -322,9 +323,9 @@ class LiveOccupancyScreen extends StatelessWidget {
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF0F9FF),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFBAE6FD)),
+                  color: AppColors.primaryTint,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.primaryTint),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -333,7 +334,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.memory_rounded,
-                          color: Color(0xFF0284C7),
+                          color: AppColors.primary,
                           size: 20,
                         ),
                         SizedBox(width: 8),
@@ -342,7 +343,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0284C7),
+                            color: AppColors.primary,
                           ),
                         ),
                       ],
@@ -353,7 +354,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -363,7 +364,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                           : 'Bus will get busier — board now for comfortable ride',
                       style: const TextStyle(
                         fontSize: 12.5,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                   ],
@@ -388,8 +389,8 @@ class LiveOccupancyScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -407,7 +408,7 @@ class LiveOccupancyScreen extends StatelessWidget {
             style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -415,7 +416,7 @@ class LiveOccupancyScreen extends StatelessWidget {
             label,
             style: const TextStyle(
               fontSize: 11.5,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
         ],

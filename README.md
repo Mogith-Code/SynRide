@@ -73,7 +73,9 @@ share data inside it.
 
 - Dark mode, language, saved routes, and adding routes or staff, or exporting, in
   the dashboard. These only show a message or do nothing.
-- The newer Figma redesign. The app still has the earlier design.
+- The new Figma screens (language choice, code by SMS, seat booking, payment,
+  earnings and others) and the Poppins font. The app uses the Figma colours and
+  button and card shapes ([app_colors.dart](lib/core/constants/app_colors.dart)).
 
 Firebase, Google Maps, location, SQLite, HTTP and WebSocket packages are in
 `pubspec.yaml` for the planned backend, but no screen uses them.

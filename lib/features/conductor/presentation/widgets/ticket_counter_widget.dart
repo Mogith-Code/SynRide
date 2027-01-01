@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class TicketCounterWidget extends StatelessWidget {
   final VoidCallback onIssueSingleTicket;
@@ -22,7 +23,7 @@ class TicketCounterWidget extends StatelessWidget {
           children: [
             const Text(
               'Quick Boarding:',
-              style: TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(width: 8),
             _buildPill(context, '+1', 1),
@@ -39,7 +40,7 @@ class TicketCounterWidget extends StatelessWidget {
             Expanded(
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF4444),
+                  backgroundColor: AppColors.danger,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   shape: RoundedRectangleBorder(
@@ -59,7 +60,7 @@ class TicketCounterWidget extends StatelessWidget {
             Expanded(
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF10B981),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 18),
                   shape: RoundedRectangleBorder(
@@ -90,14 +91,14 @@ class TicketCounterWidget extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
           decoration: BoxDecoration(
-            color: const Color(0xFFECFDF5),
+            color: AppColors.successTint,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFA7F3D0)),
+            border: Border.all(color: AppColors.successTint),
           ),
           child: Text(
             label,
             style: const TextStyle(
-              color: Color(0xFF10B981),
+              color: AppColors.primary,
               fontWeight: FontWeight.bold,
               fontSize: 13,
             ),

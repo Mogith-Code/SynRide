@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/occupancy_level.dart';
 import '../../data/models/bus_model.dart';
 import '../../data/repositories/passenger_repository.dart';
@@ -44,7 +45,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
         .reduce((a, b) => a.occupancyPercent >= b.occupancyPercent ? a : b);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -55,7 +56,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
               // Location & Weather / Actions Header
               Row(
                 children: [
-                  const Icon(Icons.location_on_outlined, color: Color(0xFF2563EB), size: 24),
+                  const Icon(Icons.location_on_outlined, color: AppColors.primary, size: 24),
                   const SizedBox(width: 8),
                   const Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +65,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         'Current Location',
                         style: TextStyle(
                           fontSize: 11,
-                          color: Color(0xFF94A3B8),
+                          color: AppColors.textSecondary,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -76,7 +77,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF0F172A),
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ],
@@ -87,19 +88,19 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFEF3C7),
+                      color: AppColors.warningTint,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Row(
                       children: [
-                        Icon(Icons.wb_sunny_rounded, size: 14, color: Color(0xFFD97706)),
+                        Icon(Icons.wb_sunny_rounded, size: 14, color: AppColors.warningText),
                         SizedBox(width: 4),
                         Text(
                           '28°C',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFFD97706),
+                            color: AppColors.warningText,
                           ),
                         ),
                       ],
@@ -116,13 +117,13 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: const BoxDecoration(
-                            color: Color(0xFFF1F5F9),
+                            color: AppColors.track,
                             shape: BoxShape.circle,
                           ),
                           child: const Icon(
                             Icons.notifications_none_rounded,
                             size: 20,
-                            color: Color(0xFF334155),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         Positioned(
@@ -131,7 +132,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                           child: Container(
                             padding: const EdgeInsets.all(4),
                             decoration: const BoxDecoration(
-                              color: Color(0xFFEF4444),
+                              color: AppColors.danger,
                               shape: BoxShape.circle,
                             ),
                             child: const Text(
@@ -154,7 +155,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     onTap: () => Navigator.pushNamed(context, '/passenger/pass'),
                     child: const CircleAvatar(
                       radius: 18,
-                      backgroundColor: Color(0xFF00C6FF),
+                      backgroundColor: AppColors.aqua,
                       child: Icon(Icons.person, color: Colors.white, size: 20),
                     ),
                   ),
@@ -172,7 +173,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                    border: Border.all(color: AppColors.divider),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.03),
@@ -183,13 +184,13 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.search_rounded, color: Color(0xFF94A3B8), size: 22),
+                      Icon(Icons.search_rounded, color: AppColors.textMuted, size: 22),
                       SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           'Where are you going?',
                           style: TextStyle(
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textSecondary,
                             fontSize: 14,
                           ),
                         ),
@@ -220,10 +221,10 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         margin: const EdgeInsets.only(right: 10),
                         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                         decoration: BoxDecoration(
-                          color: isSelected ? const Color(0xFF2563EB) : Colors.white,
-                          borderRadius: BorderRadius.circular(20),
+                          color: isSelected ? AppColors.primary : Colors.white,
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                            color: isSelected ? AppColors.primary : AppColors.divider,
                           ),
                         ),
                         child: Text(
@@ -231,7 +232,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                            color: isSelected ? Colors.white : const Color(0xFF475569),
+                            color: isSelected ? Colors.white : AppColors.textSecondary,
                           ),
                         ),
                       ),
@@ -245,13 +246,13 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
               // AI Recommendation Card
               InkWell(
                 onTap: () => _open('/passenger/recommendations'),
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(16),
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE0F2FE),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFFBAE6FD)),
+                    color: AppColors.primaryTint,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.primaryTint),
                   ),
                   child: Row(
                     children: [
@@ -259,7 +260,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         width: 42,
                         height: 42,
                         decoration: const BoxDecoration(
-                          color: Color(0xFF0284C7),
+                          color: AppColors.primary,
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(
@@ -278,7 +279,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0284C7),
+                                color: AppColors.primary,
                               ),
                             ),
                             const SizedBox(height: 3),
@@ -287,7 +288,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                               style: const TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -295,7 +296,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                               'Arrives in ${best.predictedEtaMinutes} min · ${best.availableSeats} seats free',
                               style: const TextStyle(
                                 fontSize: 11.5,
-                                color: Color(0xFF64748B),
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
@@ -303,7 +304,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                       ),
                       const Icon(
                         Icons.chevron_right_rounded,
-                        color: Color(0xFF0284C7),
+                        color: AppColors.primary,
                         size: 24,
                       ),
                     ],
@@ -318,18 +319,18 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                 Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFEF2F2),
+                  color: AppColors.dangerTint,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFFCA5A5)),
+                  border: Border.all(color: AppColors.dangerTint),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444), size: 22),
+                    const Icon(Icons.warning_amber_rounded, color: AppColors.danger, size: 22),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text.rich(
                         TextSpan(
-                          style: const TextStyle(fontSize: 12.5, color: Color(0xFF991B1B)),
+                          style: const TextStyle(fontSize: 12.5, color: AppColors.dangerText),
                           children: [
                             TextSpan(
                               text: '${crowded.busId} ',
@@ -360,7 +361,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   GestureDetector(
@@ -370,7 +371,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                       style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                     ),
                   ),
@@ -386,7 +387,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   child: Center(
                     child: Text(
                       'No buses match this filter right now.',
-                      style: TextStyle(color: Color(0xFF64748B), fontSize: 13),
+                      style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
                     ),
                   ),
                 ),
@@ -401,11 +402,11 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   distance: '${bus.distanceKm} km',
                   statusLabel: bus.statusLabel,
                   statusBg: bus.isDelayed
-                      ? const Color(0xFFFEE2E2)
-                      : const Color(0xFFDCFCE7),
+                      ? AppColors.dangerTint
+                      : AppColors.successTint,
                   statusText: bus.isDelayed
-                      ? const Color(0xFFDC2626)
-                      : const Color(0xFF15803D),
+                      ? AppColors.dangerText
+                      : AppColors.successText,
                   onTap: () => _open('/passenger/bus-details', bus.busId),
                 ),
                 const SizedBox(height: 10),
@@ -422,7 +423,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   Text(
@@ -430,7 +431,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w600,
-                      color: Color(0xFF2563EB),
+                      color: AppColors.primary,
                     ),
                   ),
                 ],
@@ -464,18 +465,18 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      Color(0xFF1E293B),
-                      Color(0xFF0F172A),
+                      AppColors.nightSurface,
+                      AppColors.night,
                     ],
                   ),
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: const Color(0xFF38BDF8).withValues(alpha: 0.3),
+                    color: AppColors.aqua.withValues(alpha: 0.3),
                     width: 1.2,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF0F172A).withValues(alpha: 0.4),
+                      color: AppColors.night.withValues(alpha: 0.4),
                       blurRadius: 18,
                       offset: const Offset(0, 6),
                     ),
@@ -486,7 +487,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   children: [
                     const Row(
                       children: [
-                        Icon(Icons.eco_rounded, color: Color(0xFF34D399), size: 18),
+                        Icon(Icons.eco_rounded, color: AppColors.success, size: 18),
                         SizedBox(width: 8),
                         Text(
                           'Your Impact This Month',
@@ -561,8 +562,8 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -573,7 +574,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(14.0),
           child: Row(
@@ -582,12 +583,12 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
-                  borderRadius: BorderRadius.circular(14),
+                  color: AppColors.primaryTint,
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(
                   Icons.directions_bus_rounded,
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                   size: 24,
                 ),
               ),
@@ -601,7 +602,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -609,7 +610,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                       route,
                       style: const TextStyle(
                         fontSize: 11.5,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -639,7 +640,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF16A34A),
+                      color: AppColors.successText,
                     ),
                   ),
                   const SizedBox(height: 1),
@@ -647,7 +648,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     distance,
                     style: const TextStyle(
                       fontSize: 11.5,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -685,7 +686,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: AppColors.track),
       ),
       child: Row(
         children: [
@@ -693,12 +694,12 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFF0FDF4),
+              color: AppColors.successTint,
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
               Icons.swap_calls_rounded,
-              color: Color(0xFF0D9488),
+              color: AppColors.teal,
               size: 22,
             ),
           ),
@@ -712,7 +713,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -720,7 +721,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                   subtext,
                   style: const TextStyle(
                     fontSize: 11.5,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -731,7 +732,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF16A34A),
+              color: AppColors.successText,
             ),
           ),
         ],
@@ -756,7 +757,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
           style: const TextStyle(
             fontSize: 11.5,
             fontWeight: FontWeight.w500,
-            color: Color(0xFFCBD5E1),
+            color: AppColors.textMuted,
           ),
         ),
       ],
@@ -783,8 +784,8 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFE0EDFF) : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
+          color: isSelected ? AppColors.primaryTint : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -792,7 +793,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
             Icon(
               icon,
               size: 22,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+              color: isSelected ? AppColors.primary : AppColors.textMuted,
             ),
             const SizedBox(height: 2),
             Text(
@@ -800,7 +801,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : AppColors.textSecondary,
               ),
             ),
           ],

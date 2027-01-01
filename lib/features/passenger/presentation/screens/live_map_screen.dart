@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../data/repositories/passenger_repository.dart';
 
 class LiveMapScreen extends StatefulWidget {
@@ -80,7 +81,7 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                       ),
                       child: const Icon(
                         Icons.arrow_back_rounded,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                         size: 22,
                       ),
                     ),
@@ -108,14 +109,14 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                         children: [
                           const Icon(
                             Icons.directions_bus_rounded,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                             size: 22,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text.rich(
                               TextSpan(
-                                style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                                style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
                                 children: [
                                   TextSpan(
                                     text: '${bus.busId} ',
@@ -136,11 +137,11 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                             width: 10,
                             height: 10,
                             decoration: const BoxDecoration(
-                              color: Color(0xFF22C55E),
+                              color: AppColors.success,
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Color(0xFF22C55E),
+                                  color: AppColors.success,
                                   blurRadius: 6,
                                   spreadRadius: 1,
                                 ),
@@ -184,7 +185,7 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                         Expanded(
                           child: _buildMapStatCard(
                             value: '${bus.predictedEtaMinutes} min',
-                            valueColor: const Color(0xFF16A34A),
+                            valueColor: AppColors.successText,
                             label: 'ETA',
                           ),
                         ),
@@ -192,7 +193,7 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                         Expanded(
                           child: _buildMapStatCard(
                             value: '${bus.distanceKm} km',
-                            valueColor: const Color(0xFF2563EB),
+                            valueColor: AppColors.primary,
                             label: 'Distance',
                           ),
                         ),
@@ -236,20 +237,15 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                         style: ElevatedButton.styleFrom(
                           padding: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(26),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           elevation: 4,
-                          shadowColor: const Color(0xFF0D9488).withValues(alpha: 0.35),
+                          shadowColor: AppColors.primary.withValues(alpha: 0.35),
                         ),
                         child: Ink(
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [
-                                Color(0xFF2563EB),
-                                Color(0xFF0D9488),
-                              ],
-                            ),
-                            borderRadius: BorderRadius.circular(26),
+                            color: AppColors.primary,
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: Container(
                             alignment: Alignment.center,
@@ -295,9 +291,9 @@ class _LiveMapScreenState extends State<LiveMapScreen>
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        color: AppColors.background,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
       ),
       child: Column(
         children: [
@@ -314,7 +310,7 @@ class _LiveMapScreenState extends State<LiveMapScreen>
             label,
             style: const TextStyle(
               fontSize: 11.5,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -338,11 +334,11 @@ class _LiveMapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Background Fill
-    final bgPaint = Paint()..color = const Color(0xFFE5EEF8);
+    final bgPaint = Paint()..color = AppColors.track;
     canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), bgPaint);
 
     // Water River Body at Bottom
-    final waterPaint = Paint()..color = const Color(0xFFC7E2FE);
+    final waterPaint = Paint()..color = AppColors.primaryTint;
     final waterPath = Path()
       ..moveTo(0, size.height * 0.72)
       ..cubicTo(size.width * 0.3, size.height * 0.70, size.width * 0.7, size.height * 0.74, size.width, size.height * 0.71)
@@ -352,8 +348,8 @@ class _LiveMapPainter extends CustomPainter {
     canvas.drawPath(waterPath, waterPaint);
 
     // City Block Rectangles & Parks
-    final blockPaint = Paint()..color = const Color(0xFFCBD5E1);
-    final parkPaint = Paint()..color = const Color(0xFFBBF7D0);
+    final blockPaint = Paint()..color = AppColors.divider;
+    final parkPaint = Paint()..color = AppColors.successTint;
 
     // Blocks
     canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(size.width * 0.12, 100, size.width * 0.2, 50), const Radius.circular(6)), blockPaint);
@@ -391,13 +387,13 @@ class _LiveMapPainter extends CustomPainter {
 
     // Street Names Text
     _drawText(canvas, busLabel, Offset(verticalX3 - 6, 80), fontSize: 9.5, color: Colors.white70);
-    _drawText(canvas, destination, Offset(verticalX3 - 25, 120), fontSize: 9.5, color: const Color(0xFF64748B));
-    _drawText(canvas, 'MG Road', Offset(verticalX2 + 10, 158), fontSize: 9.5, color: const Color(0xFF64748B));
-    _drawText(canvas, 'FC Road', Offset(verticalX2 + 10, 252), fontSize: 9.5, color: const Color(0xFF64748B));
+    _drawText(canvas, destination, Offset(verticalX3 - 25, 120), fontSize: 9.5, color: AppColors.textSecondary);
+    _drawText(canvas, 'MG Road', Offset(verticalX2 + 10, 158), fontSize: 9.5, color: AppColors.textSecondary);
+    _drawText(canvas, 'FC Road', Offset(verticalX2 + 10, 252), fontSize: 9.5, color: AppColors.textSecondary);
 
     // Dotted Route Polyline (Blue)
     final routePaint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..strokeWidth = 5.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -418,16 +414,16 @@ class _LiveMapPainter extends CustomPainter {
     _drawWaypoint(canvas, Offset(verticalX3, 130));
 
     // User Location Halo Dot
-    final userPaint = Paint()..color = const Color(0xFF2563EB).withValues(alpha: 0.2);
+    final userPaint = Paint()..color = AppColors.primary.withValues(alpha: 0.2);
     canvas.drawCircle(Offset(verticalX3, 300), 16, userPaint);
-    final userInnerPaint = Paint()..color = const Color(0xFF2563EB);
+    final userInnerPaint = Paint()..color = AppColors.primary;
     canvas.drawCircle(Offset(verticalX3, 300), 8, userInnerPaint);
     final userCenterPaint = Paint()..color = Colors.white;
     canvas.drawCircle(Offset(verticalX3, 300), 3.5, userCenterPaint);
 
     // Moving Live Bus Marker (Orange Circle)
     final busY = 260.0 - (animValue * 80.0);
-    final busPaint = Paint()..color = const Color(0xFFF97316);
+    final busPaint = Paint()..color = AppColors.warning;
     canvas.drawCircle(Offset(verticalX3, busY), 13, busPaint);
     final busBorder = Paint()
       ..color = Colors.white
@@ -436,7 +432,7 @@ class _LiveMapPainter extends CustomPainter {
     canvas.drawCircle(Offset(verticalX3, busY), 13, busBorder);
 
     // Destination Pin Marker at Airport
-    final pinPaint = Paint()..color = const Color(0xFFEF4444);
+    final pinPaint = Paint()..color = AppColors.danger;
     canvas.drawCircle(Offset(verticalX3, 122), 7, pinPaint);
   }
 
@@ -444,11 +440,11 @@ class _LiveMapPainter extends CustomPainter {
     final bgPaint = Paint()..color = Colors.white;
     canvas.drawCircle(point, 8, bgPaint);
     final borderPaint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke;
     canvas.drawCircle(point, 8, borderPaint);
-    final innerDot = Paint()..color = const Color(0xFF2563EB);
+    final innerDot = Paint()..color = AppColors.primary;
     canvas.drawCircle(point, 3.5, innerDot);
   }
 

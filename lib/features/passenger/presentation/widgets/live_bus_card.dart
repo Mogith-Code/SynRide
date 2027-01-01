@@ -21,10 +21,10 @@ class LiveBusCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       elevation: 3,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onViewDetails,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Column(
@@ -78,7 +78,7 @@ class LiveBusCard extends StatelessWidget {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(Icons.location_on_outlined, size: 14, color: AppColors.accent),
+                  const Icon(Icons.location_on_outlined, size: 14, color: AppColors.aqua),
                   const SizedBox(width: 4),
                   Text(
                     'Current: ${bus.currentStop} ➔ ${bus.nextStop}',
@@ -99,7 +99,7 @@ class LiveBusCard extends StatelessWidget {
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.textPrimary,
-                        side: const BorderSide(color: AppColors.surfaceLight),
+                        side: const BorderSide(color: AppColors.track),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),

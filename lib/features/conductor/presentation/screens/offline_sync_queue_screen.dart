@@ -18,7 +18,7 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('You are offline. Tickets stay saved on this device.'),
-          backgroundColor: AppColors.warning,
+          backgroundColor: AppColors.warningText,
         ),
       );
       return;
@@ -46,18 +46,18 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
     final isOnline = _repository.isOnline;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Offline Queue Sync Engine',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -73,9 +73,9 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: isOnline ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
+                  color: isOnline ? AppColors.success : AppColors.warningText,
                   width: 1.5,
                 ),
                 boxShadow: [
@@ -91,7 +91,7 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                   Icon(
                     isOnline ? Icons.cloud_done : Icons.cloud_off,
                     size: 36,
-                    color: isOnline ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
+                    color: isOnline ? AppColors.success : AppColors.warningText,
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -103,7 +103,7 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            color: isOnline ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
+                            color: isOnline ? AppColors.success : AppColors.warningText,
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -113,7 +113,7 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                               : '${pendingTickets.length} ticket(s) waiting on this device.',
                           style: const TextStyle(
                             fontSize: 12,
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ],
@@ -130,11 +130,11 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
               children: [
                 const Text(
                   'Pending Queue Payloads',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0F172A)),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.textPrimary),
                 ),
                 Text(
                   '${pendingTickets.length} items',
-                  style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
                 ),
               ],
             ),
@@ -146,16 +146,16 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.check_circle_outline, size: 64, color: Color(0xFF10B981)),
+                          Icon(Icons.check_circle_outline, size: 64, color: AppColors.success),
                           SizedBox(height: 12),
                           Text(
                             'Local Queue is Clear!',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A)),
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
                           ),
                           SizedBox(height: 4),
                           Text(
                             'All issued tickets are safely stored in the cloud.',
-                            style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12),
+                            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
                           ),
                         ],
                       ),
@@ -171,27 +171,27 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
                             side: const BorderSide(
-                              color: Color(0xFFF1F5F9),
+                              color: AppColors.track,
                             ),
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                             leading: const CircleAvatar(
-                              backgroundColor: Color(0xFFFEF3C7),
-                              child: Icon(Icons.sync_problem, color: Color(0xFFD97706), size: 20),
+                              backgroundColor: AppColors.warningTint,
+                              child: Icon(Icons.sync_problem, color: AppColors.warningText, size: 20),
                             ),
                             title: Text(
                               ticket.ticketNumber,
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF0F172A),
+                                color: AppColors.textPrimary,
                                 fontSize: 15,
                               ),
                             ),
                             subtitle: Text(
                               '${ticket.originStop} ➔ ${ticket.destinationStop}',
                               style: const TextStyle(
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.textSecondary,
                                 fontSize: 13,
                               ),
                             ),
@@ -200,7 +200,7 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                               style: const TextStyle(
                                 fontWeight: FontWeight.bold,
                                 fontSize: 15,
-                                color: Color(0xFF2563EB),
+                                color: AppColors.primary,
                               ),
                             ),
                           ),

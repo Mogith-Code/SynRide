@@ -12,8 +12,8 @@ class EtaCardWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.surfaceLight.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.track.withValues(alpha: 0.5),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../data/models/bus_model.dart';
 import '../../data/repositories/passenger_repository.dart';
 
@@ -48,35 +49,35 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
     final buses = _results;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: Container(
           height: 44,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
-            color: const Color(0xFFF8FAFC),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
+            color: AppColors.background,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: AppColors.divider),
           ),
           child: Row(
             children: [
-              const Icon(Icons.search_rounded, color: Color(0xFF2563EB), size: 20),
+              const Icon(Icons.search_rounded, color: AppColors.primary, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: TextField(
                   controller: _searchController,
                   onChanged: (_) => setState(() {}),
-                  style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                  style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
                   decoration: const InputDecoration(
                     hintText: 'Search bus, route, stop...',
                     hintStyle: TextStyle(
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                       fontSize: 14,
                     ),
                     border: InputBorder.none,
@@ -112,10 +113,10 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                       margin: const EdgeInsets.only(right: 8),
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                       decoration: BoxDecoration(
-                        color: isSelected ? const Color(0xFF2563EB) : Colors.white,
-                        borderRadius: BorderRadius.circular(20),
+                        color: isSelected ? AppColors.primary : Colors.white,
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                          color: isSelected ? AppColors.primary : AppColors.divider,
                         ),
                       ),
                       child: Text(
@@ -123,7 +124,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                          color: isSelected ? Colors.white : const Color(0xFF475569),
+                          color: isSelected ? Colors.white : AppColors.textSecondary,
                         ),
                       ),
                     ),
@@ -146,7 +147,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF64748B),
+                    color: AppColors.textSecondary,
                   ),
                 ),
               ),
@@ -168,8 +169,8 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFF1F5F9)),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: AppColors.track),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.02),
@@ -183,7 +184,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                         Navigator.pushNamed(context, '/passenger/bus-details',
                             arguments: bus.busId);
                       },
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(16),
                       child: Column(
                         children: [
                           Row(
@@ -193,12 +194,12 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                 width: 44,
                                 height: 44,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFEFF6FF),
-                                  borderRadius: BorderRadius.circular(14),
+                                  color: AppColors.primaryTint,
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Icon(
                                   Icons.directions_bus_rounded,
-                                  color: Color(0xFF2563EB),
+                                  color: AppColors.primary,
                                   size: 24,
                                 ),
                               ),
@@ -216,7 +217,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                           style: const TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.bold,
-                                            color: Color(0xFF0F172A),
+                                            color: AppColors.textPrimary,
                                           ),
                                         ),
                                         const SizedBox(width: 8),
@@ -224,8 +225,8 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                           decoration: BoxDecoration(
                                             color: bus.isDelayed
-                                                ? const Color(0xFFFEE2E2)
-                                                : const Color(0xFFDCFCE7),
+                                                ? AppColors.dangerTint
+                                                : AppColors.successTint,
                                             borderRadius: BorderRadius.circular(10),
                                           ),
                                           child: Text(
@@ -234,8 +235,8 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                               fontSize: 10.5,
                                               fontWeight: FontWeight.bold,
                                               color: bus.isDelayed
-                                                  ? const Color(0xFFDC2626)
-                                                  : const Color(0xFF15803D),
+                                                  ? AppColors.dangerText
+                                                  : AppColors.successText,
                                             ),
                                           ),
                                         ),
@@ -246,7 +247,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                       bus.routeName,
                                       style: const TextStyle(
                                         fontSize: 12,
-                                        color: Color(0xFF64748B),
+                                        color: AppColors.textSecondary,
                                       ),
                                     ),
                                   ],
@@ -262,7 +263,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF16A34A),
+                                      color: AppColors.successText,
                                     ),
                                   ),
                                   const SizedBox(height: 1),
@@ -270,7 +271,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                     '${bus.distanceKm} km',
                                     style: const TextStyle(
                                       fontSize: 11.5,
-                                      color: Color(0xFF94A3B8),
+                                      color: AppColors.textSecondary,
                                     ),
                                   ),
                                 ],
@@ -304,14 +305,14 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                   const Icon(
                                     Icons.groups_outlined,
                                     size: 15,
-                                    color: Color(0xFF64748B),
+                                    color: AppColors.textSecondary,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
                                     '${bus.availableSeats} seats free',
                                     style: const TextStyle(
                                       fontSize: 11.5,
-                                      color: Color(0xFF64748B),
+                                      color: AppColors.textSecondary,
                                       fontWeight: FontWeight.w500,
                                     ),
                                   ),
@@ -372,8 +373,8 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFE0EDFF) : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
+          color: isSelected ? AppColors.primaryTint : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -381,7 +382,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
             Icon(
               icon,
               size: 22,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+              color: isSelected ? AppColors.primary : AppColors.textMuted,
             ),
             const SizedBox(height: 2),
             Text(
@@ -389,7 +390,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : AppColors.textSecondary,
               ),
             ),
           ],

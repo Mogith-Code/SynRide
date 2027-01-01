@@ -32,9 +32,9 @@ class MultimodalRecommendationCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: recommendation.isRecommended ? AppColors.accent : AppColors.surfaceLight,
+          color: recommendation.isRecommended ? AppColors.aqua : AppColors.track,
           width: recommendation.isRecommended ? 1.5 : 1.0,
         ),
       ),
@@ -49,10 +49,10 @@ class MultimodalRecommendationCard extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: AppColors.accent.withValues(alpha: 0.2),
+                      color: AppColors.aqua.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(_getModeIcon(), color: AppColors.accent, size: 22),
+                    child: Icon(_getModeIcon(), color: AppColors.aqua, size: 22),
                   ),
                   const SizedBox(width: 10),
                   Column(
@@ -74,7 +74,7 @@ class MultimodalRecommendationCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: AppColors.accent.withValues(alpha: 0.15),
+                    color: AppColors.aqua.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text(
@@ -82,7 +82,7 @@ class MultimodalRecommendationCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.accent,
+                      color: AppColors.aqua,
                     ),
                   ),
                 ),
@@ -118,7 +118,7 @@ class MultimodalRecommendationCard extends StatelessWidget {
                     style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios, size: 12, color: AppColors.accent),
+                const Icon(Icons.arrow_forward_ios, size: 12, color: AppColors.aqua),
               ],
             ),
           ),

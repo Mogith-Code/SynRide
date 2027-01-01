@@ -19,7 +19,7 @@ class OccupancyIndicatorWidget extends StatelessWidget {
       case OccupancyStatus.low:
         return AppColors.success;
       case OccupancyStatus.moderate:
-        return AppColors.accent;
+        return AppColors.aqua;
       case OccupancyStatus.high:
         return AppColors.warning;
       case OccupancyStatus.full:
@@ -75,7 +75,7 @@ class OccupancyIndicatorWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: color.withValues(alpha: 0.6), width: 1.2),
       ),
       child: Row(

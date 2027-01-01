@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../data/models/bus_shift_model.dart';
 import '../../data/repositories/ticket_repository.dart';
 
@@ -24,26 +25,26 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Colors.white,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text(
           'End Current Trip?',
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
           ),
         ),
         content: const Text(
           'Are you sure you want to finalize this trip summary? This will record all passenger stats into your shift waybill and end your session.',
-          style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13.5),
         ),
         actions: [
           TextButton(
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w600)),
+            child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
             onPressed: () => Navigator.pop(context),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFEF4444),
+              backgroundColor: AppColors.danger,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -59,7 +60,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('Trip Ended & Session Logged Out!'),
-                  backgroundColor: Color(0xFF10B981),
+                  backgroundColor: AppColors.success,
                 ),
               );
               Navigator.pushNamedAndRemoveUntil(context, '/conductor/login', (route) => false);
@@ -75,18 +76,18 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
     final shift = _repository.activeShift;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Trip Summary',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -105,7 +106,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.textSecondary,
                   letterSpacing: 0.6,
                 ),
               ),
@@ -128,7 +129,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                 style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.textSecondary,
                   letterSpacing: 0.6,
                 ),
               ),
@@ -147,8 +148,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                   child: OutlinedButton.icon(
                     onPressed: _handleArrival,
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFF059669),
-                      side: const BorderSide(color: Color(0xFF10B981)),
+                      foregroundColor: AppColors.primary,
+                      side: const BorderSide(color: AppColors.primary),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
                       ),
@@ -173,7 +174,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                 child: ElevatedButton(
                   onPressed: _handleEndTrip,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFEF4444),
+                    backgroundColor: AppColors.danger,
                     foregroundColor: Colors.white,
                     elevation: 4,
                     shape: RoundedRectangleBorder(
@@ -214,8 +215,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
             Expanded(
               child: _buildPerformanceCard(
                 icon: Icons.people_alt_outlined,
-                iconBgColor: const Color(0xFFEFF6FF),
-                iconColor: const Color(0xFF2563EB),
+                iconBgColor: AppColors.primaryTint,
+                iconColor: AppColors.primary,
                 value: '$totalPassengers',
                 label: 'Total Passengers',
               ),
@@ -224,8 +225,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
             Expanded(
               child: _buildPerformanceCard(
                 icon: Icons.payments_outlined,
-                iconBgColor: const Color(0xFFECFDF5),
-                iconColor: const Color(0xFF10B981),
+                iconBgColor: AppColors.successTint,
+                iconColor: AppColors.success,
                 value: 'LKR ${revenue.toStringAsFixed(0)}',
                 label: 'Revenue',
               ),
@@ -238,8 +239,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
             Expanded(
               child: _buildPerformanceCard(
                 icon: Icons.alt_route_rounded,
-                iconBgColor: const Color(0xFFE0F2FE),
-                iconColor: const Color(0xFF0284C7),
+                iconBgColor: AppColors.primaryTint,
+                iconColor: AppColors.primary,
                 value: '$tripsCompleted',
                 label: 'Trips Completed',
               ),
@@ -248,8 +249,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
             Expanded(
               child: _buildPerformanceCard(
                 icon: Icons.show_chart_rounded,
-                iconBgColor: const Color(0xFFFEF3C7),
-                iconColor: const Color(0xFFD97706),
+                iconBgColor: AppColors.warningTint,
+                iconColor: AppColors.warningText,
                 value: '$occupancyPercent%',
                 label: 'Occupancy',
               ),
@@ -271,8 +272,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -299,7 +300,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
               letterSpacing: -0.5,
             ),
           ),
@@ -309,7 +310,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
             style: const TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -323,8 +324,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
       padding: const EdgeInsets.all(20.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -354,7 +355,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                       isCompleted
                           ? const Icon(
                               Icons.check_circle,
-                              color: Color(0xFF10B981),
+                              color: AppColors.success,
                               size: 20,
                             )
                           : Container(
@@ -362,7 +363,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                               height: 14,
                               margin: const EdgeInsets.only(top: 3),
                               decoration: const BoxDecoration(
-                                color: Color(0xFFE2E8F0),
+                                color: AppColors.divider,
                                 shape: BoxShape.circle,
                               ),
                             ),
@@ -373,8 +374,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                             width: 2,
                             margin: const EdgeInsets.symmetric(vertical: 4),
                             color: isCompleted
-                                ? const Color(0xFF10B981)
-                                : const Color(0xFFE2E8F0),
+                                ? AppColors.success
+                                : AppColors.divider,
                           ),
                         ),
                     ],
@@ -399,8 +400,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                                 ? FontWeight.bold
                                 : FontWeight.w500,
                             color: isCompleted
-                                ? const Color(0xFF0F172A)
-                                : const Color(0xFF94A3B8),
+                                ? AppColors.textPrimary
+                                : AppColors.textSecondary,
                           ),
                         ),
                         Text(
@@ -411,8 +412,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                                 ? FontWeight.bold
                                 : FontWeight.w500,
                             color: isCompleted
-                                ? const Color(0xFF10B981)
-                                : const Color(0xFF94A3B8),
+                                ? AppColors.success
+                                : AppColors.textSecondary,
                           ),
                         ),
                       ],

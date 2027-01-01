@@ -22,25 +22,25 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       'type': 'Adult',
       'price': 25,
       'priceDisplay': 'LKR 25',
-      'color': const Color(0xFF3B82F6), // Blue
+      'color': AppColors.primary,
     },
     {
       'type': 'Child',
       'price': 15,
       'priceDisplay': 'LKR 15',
-      'color': const Color(0xFF10B981), // Teal/Green
+      'color': AppColors.successText,
     },
     {
       'type': 'Student',
       'price': 12,
       'priceDisplay': 'LKR 12',
-      'color': const Color(0xFF06B6D4), // Cyan
+      'color': AppColors.teal,
     },
     {
       'type': 'Senior',
       'price': 10,
       'priceDisplay': 'LKR 10',
-      'color': const Color(0xFFF59E0B), // Amber/Orange
+      'color': AppColors.warningText,
     },
   ];
 
@@ -49,7 +49,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please select a ticket type first.'),
-          backgroundColor: AppColors.warning,
+          backgroundColor: AppColors.warningText,
         ),
       );
       return;
@@ -64,7 +64,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('The bus is at its final stop. End the trip first.'),
-          backgroundColor: AppColors.warning,
+          backgroundColor: AppColors.warningText,
         ),
       );
       return;
@@ -112,18 +112,18 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
     final double totalRevenue = shift.totalRevenue;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Issue Ticket',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -152,7 +152,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.textPrimary,
                 ),
               ),
 
@@ -170,17 +170,9 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
                   width: double.infinity,
                   height: 54,
                   decoration: BoxDecoration(
-                    gradient: _selectedTicketType != null
-                        ? const LinearGradient(
-                            colors: [
-                              Color(0xFF10B981),
-                              Color(0xFF059669),
-                            ],
-                          )
-                        : null,
                     color: _selectedTicketType == null
-                        ? const Color(0xFFE2E8F0)
-                        : null,
+                        ? AppColors.divider
+                        : AppColors.primary,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
@@ -191,7 +183,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
                         size: 20,
                         color: _selectedTicketType != null
                             ? Colors.white
-                            : const Color(0xFF94A3B8),
+                            : AppColors.textMuted,
                       ),
                       const SizedBox(width: 8),
                       Text(
@@ -203,7 +195,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
                           fontWeight: FontWeight.bold,
                           color: _selectedTicketType != null
                               ? Colors.white
-                              : const Color(0xFF94A3B8),
+                              : AppColors.textSecondary,
                         ),
                       ),
                     ],
@@ -259,8 +251,8 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 22.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -275,7 +267,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
           const Text(
             'Current Passengers',
             style: TextStyle(
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
               fontSize: 13,
               fontWeight: FontWeight.w500,
             ),
@@ -284,7 +276,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
           Text(
             '$currentPassengers',
             style: const TextStyle(
-              color: Color(0xFF2563EB),
+              color: AppColors.primary,
               fontSize: 44,
               fontWeight: FontWeight.bold,
               letterSpacing: -1,
@@ -294,7 +286,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
           Text(
             'of $capacity capacity',
             style: const TextStyle(
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
               fontSize: 12.5,
               fontWeight: FontWeight.w400,
             ),
@@ -307,7 +299,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
             height: 7,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: AppColors.track,
               borderRadius: BorderRadius.circular(4),
             ),
             child: FractionallySizedBox(
@@ -315,7 +307,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
               widthFactor: capacityRatio,
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2563EB),
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -327,7 +319,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
           Text(
             '$seatsAvailable seats available',
             style: const TextStyle(
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
               fontSize: 12.5,
               fontWeight: FontWeight.bold,
             ),
@@ -378,11 +370,11 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
         padding: const EdgeInsets.symmetric(vertical: 18.0, horizontal: 16.0),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected
                 ? color
-                : const Color(0xFFE2E8F0),
+                : AppColors.divider,
             width: isSelected ? 2.0 : 1.0,
           ),
           boxShadow: [
@@ -402,7 +394,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF0F172A),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 4),
@@ -430,7 +422,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -446,7 +438,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
               letterSpacing: -0.3,
             ),
           ),
@@ -456,7 +448,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

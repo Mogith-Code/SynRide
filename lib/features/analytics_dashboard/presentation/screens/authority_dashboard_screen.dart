@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../passenger/data/repositories/passenger_repository.dart';
 import '../../../../shared_widgets/app_logo.dart';
 
@@ -151,11 +152,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     final isCompact = MediaQuery.sizeOf(context).width < _compactWidth;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A), // Dark ambient outer theme
+      backgroundColor: AppColors.night, // Dark ambient outer theme
       drawer: isCompact
           ? Drawer(
               width: 240,
-              backgroundColor: const Color(0xFF0B132B),
+              backgroundColor: AppColors.night,
               child: SafeArea(child: _buildSidebar(closeOnSelect: true)),
             )
           : null,
@@ -168,6 +169,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           // Main Container (Sidebar + Dynamic Content)
           Expanded(
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // Left Sidebar Navigation
                 if (!isCompact) _buildSidebar(),
@@ -175,7 +177,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 // Active View Content
                 Expanded(
                   child: Container(
-                    color: const Color(0xFFF8FAFC),
+                    color: AppColors.background,
                     child: _buildMainContentBody(),
                   ),
                 ),
@@ -193,9 +195,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       height: 60,
       padding: const EdgeInsets.symmetric(horizontal: 20),
       decoration: const BoxDecoration(
-        color: Color(0xFF0F172A),
+        color: AppColors.night,
         border: Border(
-          bottom: BorderSide(color: Color(0xFF1E293B), width: 1),
+          bottom: BorderSide(color: AppColors.nightSurface, width: 1),
         ),
       ),
       child: Row(
@@ -213,12 +215,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           // Back to Hub Button
           InkWell(
             onTap: () => Navigator.pushReplacementNamed(context, '/'),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
               ),
               child: const Row(
@@ -244,18 +246,18 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               if (!isCompact) Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
+                  color: AppColors.success.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.success.withValues(alpha: 0.3)),
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.circle, color: Color(0xFF10B981), size: 8),
+                    Icon(Icons.circle, color: AppColors.success, size: 8),
                     SizedBox(width: 8),
                     Text(
                       'All systems operational',
                       style: TextStyle(
-                        color: Color(0xFF10B981),
+                        color: AppColors.success,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                       ),
@@ -267,12 +269,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               const SizedBox(width: 16),
 
               IconButton(
-                icon: const Icon(Icons.notifications_none_rounded, color: Color(0xFF94A3B8), size: 22),
+                icon: const Icon(Icons.notifications_none_rounded, color: AppColors.textMuted, size: 22),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('5 active alert notifications.'),
-                      backgroundColor: Color(0xFF3B82F6),
+                      backgroundColor: AppColors.primary,
                     ),
                   );
                 },
@@ -284,7 +286,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 width: 34,
                 height: 34,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
@@ -301,7 +303,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   // Left Dark Navigation Sidebar
   Widget _buildSidebar({bool closeOnSelect = false}) {
     return Material(
-      color: const Color(0xFF0B132B),
+      color: AppColors.night,
       child: SizedBox(
           width: 240,
           child: Column(
@@ -332,7 +334,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       'Authority Dashboard',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF94A3B8),
+                        color: AppColors.textMuted,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -377,7 +379,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     width: 36,
                     height: 36,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF2563EB),
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: const Center(
@@ -400,7 +402,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                         Text(
                           'Transport Authority',
                           style: TextStyle(
-                            color: Color(0xFF94A3B8),
+                            color: AppColors.textMuted,
                             fontSize: 11,
                           ),
                         ),
@@ -421,7 +423,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: ListTile(
-        tileColor: isSelected ? const Color(0xFF2563EB) : null,
+        tileColor: isSelected ? AppColors.primary : null,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         onTap: () {
           setState(() {
@@ -431,13 +433,13 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
         },
         leading: Icon(
           icon,
-          color: isSelected ? Colors.white : const Color(0xFF94A3B8),
+          color: isSelected ? Colors.white : AppColors.textMuted,
           size: 20,
         ),
         title: Text(
           title,
           style: TextStyle(
-            color: isSelected ? Colors.white : const Color(0xFF94A3B8),
+            color: isSelected ? Colors.white : AppColors.textMuted,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
             fontSize: 13.5,
           ),
@@ -446,7 +448,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ? Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: isSelected ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFEF4444),
+                  color: isSelected ? Colors.white.withValues(alpha: 0.2) : AppColors.danger,
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(
@@ -505,7 +507,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -514,7 +516,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     'Wed, July 9, 2026 · Live data',
                     style: TextStyle(
                       fontSize: 13.5,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -528,21 +530,21 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Dashboard report exported to CSV/PDF.'),
-                          backgroundColor: Color(0xFF10B981),
+                          backgroundColor: AppColors.success,
                         ),
                       );
                     },
                     style: OutlinedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      side: const BorderSide(color: Color(0xFFE2E8F0)),
+                      side: const BorderSide(color: AppColors.divider),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    icon: const Icon(Icons.file_download_outlined, color: Color(0xFF475569), size: 18),
+                    icon: const Icon(Icons.file_download_outlined, color: AppColors.textSecondary, size: 18),
                     label: const Text(
                       'Export',
                       style: TextStyle(
-                        color: Color(0xFF334155),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w600,
                         fontSize: 13.5,
                       ),
@@ -555,12 +557,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text('Refreshed live transit data!'),
-                          backgroundColor: Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                         ),
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                       elevation: 2,
@@ -620,19 +622,19 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           children: [
             SizedBox(
               width: cardWidth,
-              child: _buildKPICard('Active Fleet', '42 / 48', '+4 from yesterday', Icons.directions_bus_rounded, const Color(0xFF2563EB), const Color(0xFFEFF6FF)),
+              child: _buildKPICard('Active Fleet', '42 / 48', '+4 from yesterday', Icons.directions_bus_rounded, AppColors.primary, AppColors.primaryTint),
             ),
             SizedBox(
               width: cardWidth,
-              child: _buildKPICard('Daily Passengers', '24,890', '+12% vs last week', Icons.people_alt_rounded, const Color(0xFF10B981), const Color(0xFFECFDF5)),
+              child: _buildKPICard('Daily Passengers', '24,890', '+12% vs last week', Icons.people_alt_rounded, AppColors.success, AppColors.successTint),
             ),
             SizedBox(
               width: cardWidth,
-              child: _buildKPICard('On-Time Rate', '94.2%', '+1.8% efficiency', Icons.timer_outlined, const Color(0xFF8B5CF6), const Color(0xFFF5F3FF)),
+              child: _buildKPICard('On-Time Rate', '94.2%', '+1.8% efficiency', Icons.timer_outlined, AppColors.teal, AppColors.primaryTint),
             ),
             SizedBox(
               width: cardWidth,
-              child: _buildKPICard('Active Delays', '3 routes', '2 buses maintenance', Icons.warning_amber_rounded, const Color(0xFFF59E0B), const Color(0xFFFFFBEB)),
+              child: _buildKPICard('Active Delays', '3 routes', '2 buses maintenance', Icons.warning_amber_rounded, AppColors.warningText, AppColors.warningTint),
             ),
           ],
         );
@@ -645,8 +647,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -661,7 +663,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Color(0xFF64748B)))),
+              Expanded(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary))),
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
@@ -670,7 +672,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ],
           ),
           const SizedBox(height: 12),
-          Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          Text(value, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
           const SizedBox(height: 4),
           Text(subtext, style: TextStyle(fontSize: 12, color: iconColor, fontWeight: FontWeight.w600)),
         ],
@@ -683,8 +685,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -701,15 +703,15 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Daily Passengers Trend', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  Text('Daily Passengers Trend', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                   SizedBox(height: 2),
-                  Text('Ridership over the last 7 days', style: TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8))),
+                  Text('Ridership over the last 7 days', style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
                 ],
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(12)),
-                child: const Text('Live Feed', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
+                decoration: BoxDecoration(color: AppColors.primaryTint, borderRadius: BorderRadius.circular(12)),
+                child: const Text('Live Feed', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: AppColors.primary)),
               ),
             ],
           ),
@@ -725,13 +727,13 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Mon', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
-              Text('Tue', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
-              Text('Wed', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
-              Text('Thu', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
-              Text('Fri', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
-              Text('Sat', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
-              Text('Sun', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
+              Text('Mon', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+              Text('Tue', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+              Text('Wed', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+              Text('Thu', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+              Text('Fri', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+              Text('Sat', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
+              Text('Sun', style: TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
             ],
           ),
         ],
@@ -744,8 +746,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -757,7 +759,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Fleet Status Breakdown', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          const Text('Fleet Status Breakdown', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
           const SizedBox(height: 24),
           Center(
             child: SizedBox(
@@ -769,8 +771,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('48', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
-                      Text('Total Fleet', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                      Text('48', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+                      Text('Total Fleet', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                     ],
                   ),
                 ),
@@ -778,13 +780,13 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          _buildDonutLegendRow('On Time (38)', const Color(0xFF10B981)),
+          _buildDonutLegendRow('On Time (38)', AppColors.success),
           const SizedBox(height: 8),
-          _buildDonutLegendRow('Delayed (5)', const Color(0xFFF59E0B)),
+          _buildDonutLegendRow('Delayed (5)', AppColors.warning),
           const SizedBox(height: 8),
-          _buildDonutLegendRow('Breakdown (2)', const Color(0xFFEF4444)),
+          _buildDonutLegendRow('Breakdown (2)', AppColors.danger),
           const SizedBox(height: 8),
-          _buildDonutLegendRow('Depot Idle (3)', const Color(0xFF94A3B8)),
+          _buildDonutLegendRow('Depot Idle (3)', AppColors.textMuted),
         ],
       ),
     );
@@ -795,7 +797,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       children: [
         Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 10),
-        Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: Color(0xFF475569))),
+        Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
       ],
     );
   }
@@ -805,8 +807,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -820,17 +822,17 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
         children: [
           const _ResponsiveHeader(
             children: [
-              Text('Live GPS Fleet Map', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
-              Text('City Sector 1 - 4', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+              Text('Live GPS Fleet Map', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+              Text('City Sector 1 - 4', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
             ],
           ),
           const SizedBox(height: 16),
           Container(
             height: 220,
             decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
+              color: AppColors.background,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
+              border: Border.all(color: AppColors.divider),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
@@ -841,10 +843,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.map_rounded, size: 40, color: Color(0xFF94A3B8)),
+                        Icon(Icons.map_rounded, size: 40, color: AppColors.textMuted),
                         SizedBox(height: 8),
-                        Text('Real-time GPS Tracking Radar Active', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF475569), fontSize: 13)),
-                        Text('42 buses broadcasting location telemetry', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12)),
+                        Text('Real-time GPS Tracking Radar Active', style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textSecondary, fontSize: 13)),
+                        Text('42 buses broadcasting location telemetry', style: TextStyle(color: AppColors.textSecondary, fontSize: 12)),
                       ],
                     ),
                   ),
@@ -862,8 +864,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -875,13 +877,13 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Active Dispatch Alerts', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          const Text('Active Dispatch Alerts', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
           const SizedBox(height: 16),
-          _buildAlertItem('Bus B342 Delayed', 'MG Road traffic congestion (+12m)', const Color(0xFFFEF3C7), const Color(0xFFD97706)),
+          _buildAlertItem('Bus B342 Delayed', 'MG Road traffic congestion (+12m)', AppColors.warningTint, AppColors.warningText),
           const SizedBox(height: 10),
-          _buildAlertItem('Bus B056 Engine Check', 'Ring Road Jn breakdown reported', const Color(0xFFFEE2E2), const Color(0xFFEF4444)),
+          _buildAlertItem('Bus B056 Engine Check', 'Ring Road Jn breakdown reported', AppColors.dangerTint, AppColors.danger),
           const SizedBox(height: 10),
-          _buildAlertItem('Route 177 Peak Demand', '91% occupancy reached at 5:00 PM', const Color(0xFFEFF6FF), const Color(0xFF2563EB)),
+          _buildAlertItem('Route 177 Peak Demand', '91% occupancy reached at 5:00 PM', AppColors.primaryTint, AppColors.primary),
         ],
       ),
     );
@@ -900,7 +902,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: textCol)),
-                Text(desc, style: const TextStyle(fontSize: 11.5, color: Color(0xFF475569))),
+                Text(desc, style: const TextStyle(fontSize: 11.5, color: AppColors.textSecondary)),
               ],
             ),
           ),
@@ -934,7 +936,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -943,7 +945,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     '$totalCount buses tracked in real-time',
                     style: const TextStyle(
                       fontSize: 13.5,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -961,7 +963,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   ),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   elevation: 0,
@@ -992,8 +994,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 height: 40,
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.divider),
                 ),
                 child: TextField(
                   controller: _searchController,
@@ -1002,11 +1004,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       _searchQuery = val;
                     });
                   },
-                  style: const TextStyle(fontSize: 13, color: Color(0xFF0F172A)),
+                  style: const TextStyle(fontSize: 13, color: AppColors.textPrimary),
                   decoration: const InputDecoration(
                     hintText: 'Search bus...',
-                    hintStyle: TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-                    prefixIcon: Icon(Icons.search_rounded, color: Color(0xFF94A3B8), size: 18),
+                    hintStyle: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                    prefixIcon: Icon(Icons.search_rounded, color: AppColors.textMuted, size: 18),
                     border: InputBorder.none,
                     contentPadding: EdgeInsets.symmetric(vertical: 9),
                   ),
@@ -1018,8 +1020,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFF1F5F9)),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.track),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.02),
@@ -1029,13 +1031,13 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               child: _ScrollableTable(
                   child: Column(
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                    color: const Color(0xFFFAFAFA),
+                    color: AppColors.background,
                     child: const Row(
                       children: [
                         Expanded(
@@ -1045,7 +1047,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textSecondary,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -1057,7 +1059,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textSecondary,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -1069,7 +1071,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textSecondary,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -1081,7 +1083,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textSecondary,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -1093,7 +1095,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textSecondary,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -1105,7 +1107,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF64748B),
+                              color: AppColors.textSecondary,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -1113,14 +1115,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ],
                     ),
                   ),
-                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                  const Divider(height: 1, color: AppColors.track),
                   if (filtered.isEmpty)
                     const Padding(
                       padding: EdgeInsets.all(40.0),
                       child: Center(
                         child: Text(
                           'No buses match your filter or search criteria',
-                          style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                          style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
                         ),
                       ),
                     )
@@ -1130,7 +1132,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: filtered.length,
                       separatorBuilder: (context, index) =>
-                          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                          const Divider(height: 1, color: AppColors.track),
                       itemBuilder: (context, index) {
                         final bus = filtered[index];
                         return _buildBusTableRow(bus);
@@ -1148,24 +1150,24 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   Widget _buildBusTableRow(_BusModel bus) {
     Color occColor;
     if (bus.occupancyPercent > 70) {
-      occColor = const Color(0xFFEF4444);
+      occColor = AppColors.danger;
     } else if (bus.occupancyPercent >= 40) {
-      occColor = const Color(0xFFF59E0B);
+      occColor = AppColors.warningText;
     } else {
-      occColor = const Color(0xFF10B981);
+      occColor = AppColors.success;
     }
 
     Color statusBgColor;
     Color statusTextColor;
     if (bus.status == 'Delayed') {
-      statusBgColor = const Color(0xFFFEF3C7);
-      statusTextColor = const Color(0xFFD97706);
+      statusBgColor = AppColors.warningTint;
+      statusTextColor = AppColors.warningText;
     } else if (bus.status == 'Breakdown') {
-      statusBgColor = const Color(0xFFFEE2E2);
-      statusTextColor = const Color(0xFFDC2626);
+      statusBgColor = AppColors.dangerTint;
+      statusTextColor = AppColors.dangerText;
     } else {
-      statusBgColor = const Color(0xFFDCFCE7);
-      statusTextColor = const Color(0xFF16A34A);
+      statusBgColor = AppColors.successTint;
+      statusTextColor = AppColors.successText;
     }
 
     return Container(
@@ -1181,12 +1183,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primaryTint,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Icon(
                     Icons.directions_bus_rounded,
-                    color: Color(0xFF3B82F6),
+                    color: AppColors.primary,
                     size: 17,
                   ),
                 ),
@@ -1196,7 +1198,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ],
@@ -1209,7 +1211,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               style: const TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF334155),
+                color: AppColors.textSecondary,
               ),
             ),
           ),
@@ -1219,7 +1221,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               bus.driver,
               style: const TextStyle(
                 fontSize: 13.5,
-                color: Color(0xFF64748B),
+                color: AppColors.textSecondary,
               ),
             ),
           ),
@@ -1231,7 +1233,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   width: 60,
                   height: 6,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F5F9),
+                    color: AppColors.track,
                     borderRadius: BorderRadius.circular(3),
                   ),
                   child: FractionallySizedBox(
@@ -1265,7 +1267,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: statusBgColor,
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
                   bus.status,
@@ -1289,12 +1291,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     width: 28,
                     height: 28,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFEFF6FF),
+                      color: AppColors.primaryTint,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.remove_red_eye_outlined,
-                      color: Color(0xFF3B82F6),
+                      color: AppColors.primary,
                       size: 15,
                     ),
                   ),
@@ -1307,12 +1309,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     width: 28,
                     height: 28,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFECFDF5),
+                      color: AppColors.successTint,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.edit_outlined,
-                      color: Color(0xFF10B981),
+                      color: AppColors.success,
                       size: 15,
                     ),
                   ),
@@ -1325,12 +1327,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     width: 28,
                     height: 28,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFFEE2E2),
+                      color: AppColors.dangerTint,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.close_rounded,
-                      color: Color(0xFFEF4444),
+                      color: AppColors.danger,
                       size: 15,
                     ),
                   ),
@@ -1351,20 +1353,20 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           _selectedFilter = value;
         });
       },
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF2563EB) : Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          border: isSelected ? null : Border.all(color: const Color(0xFFE2E8F0)),
+          color: isSelected ? AppColors.primary : Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: isSelected ? null : Border.all(color: AppColors.divider),
         ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : const Color(0xFF475569),
+            color: isSelected ? Colors.white : AppColors.textSecondary,
           ),
         ),
       ),
@@ -1383,10 +1385,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) {
           return AlertDialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             title: const Row(
               children: [
-                Icon(Icons.directions_bus_rounded, color: Color(0xFF2563EB)),
+                Icon(Icons.directions_bus_rounded, color: AppColors.primary),
                 SizedBox(width: 10),
                 Text('Add New Bus', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
               ],
@@ -1436,11 +1438,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+                child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary)),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
                 onPressed: () {
@@ -1461,7 +1463,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Bus ${newBus.id} added to live fleet tracking!'),
-                      backgroundColor: const Color(0xFF10B981),
+                      backgroundColor: AppColors.success,
                     ),
                   );
                 },
@@ -1478,23 +1480,23 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: AppColors.primaryTint,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.directions_bus_rounded, color: Color(0xFF2563EB)),
+              child: const Icon(Icons.directions_bus_rounded, color: AppColors.primary),
             ),
             const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Bus Telemetry ${bus.id}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
-                Text(bus.route, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                Text(bus.route, style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
               ],
             ),
           ],
@@ -1513,7 +1515,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF2563EB),
+              backgroundColor: AppColors.primary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () => Navigator.pop(ctx),
@@ -1529,10 +1531,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.symmetric(vertical: 6.0),
       child: Row(
         children: [
-          Icon(icon, size: 18, color: const Color(0xFF64748B)),
+          Icon(icon, size: 18, color: AppColors.textSecondary),
           const SizedBox(width: 10),
           Text('$label: ', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-          Text(value, style: const TextStyle(fontSize: 13, color: Color(0xFF334155))),
+          Text(value, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -1549,7 +1551,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (context, setDialogState) {
           return AlertDialog(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             title: Text('Edit Bus ${bus.id}', style: const TextStyle(fontWeight: FontWeight.bold)),
             content: SingleChildScrollView(
               child: Column(
@@ -1594,7 +1596,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 child: const Text('Cancel'),
               ),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2563EB)),
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
                 onPressed: () {
                   setState(() {
                     bus.route = routeController.text.trim();
@@ -1606,7 +1608,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Bus ${bus.id} details updated!'),
-                      backgroundColor: const Color(0xFF2563EB),
+                      backgroundColor: AppColors.primary,
                     ),
                   );
                 },
@@ -1623,7 +1625,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text('Remove Bus ${bus.id}?', style: const TextStyle(fontWeight: FontWeight.bold)),
         content: Text('Are you sure you want to remove Bus ${bus.id} (${bus.route}) from active tracking fleet?'),
         actions: [
@@ -1632,7 +1634,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.danger),
             onPressed: () {
               setState(() {
                 _buses.remove(bus);
@@ -1641,7 +1643,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text('Bus ${bus.id} removed from fleet.'),
-                  backgroundColor: const Color(0xFFEF4444),
+                  backgroundColor: AppColors.danger,
                 ),
               );
             },
@@ -1672,7 +1674,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -1681,7 +1683,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     'Transportation insights & trends',
                     style: TextStyle(
                       fontSize: 13.5,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -1691,8 +1693,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.divider),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -1748,7 +1750,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF2563EB) : Colors.transparent,
+          color: isSelected ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
@@ -1756,7 +1758,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           style: TextStyle(
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : const Color(0xFF64748B),
+            color: isSelected ? Colors.white : AppColors.textSecondary,
           ),
         ),
       ),
@@ -1768,8 +1770,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -1786,7 +1788,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -1794,7 +1796,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             'Peak hours: 8AM & 5PM',
             style: TextStyle(
               fontSize: 12.5,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 24),
@@ -1807,11 +1809,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('10k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('8k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('5k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('3k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('0k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                    Text('10k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('8k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('5k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('3k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('0k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                   ],
                 ),
               ),
@@ -1830,14 +1832,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('6AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('8AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('10AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('12PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('2PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('4PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('6PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('8PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                        Text('6AM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('8AM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('10AM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('12PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('2PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('4PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('6PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('8PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                       ],
                     ),
                   ],
@@ -1855,8 +1857,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -1873,15 +1875,15 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
           const Text(
-            '6-month revenue growth',
+            '6-month revenue growth (LKR)',
             style: TextStyle(
               fontSize: 12.5,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 24),
@@ -1894,11 +1896,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('₹260k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('₹195k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('₹130k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('₹65k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('₹0k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                    Text('260k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('195k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('130k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('65k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('0k', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                   ],
                 ),
               ),
@@ -1917,12 +1919,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('Feb', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('Mar', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('Apr', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('May', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('Jun', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('Jul', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                        Text('Feb', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('Mar', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('Apr', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('May', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('Jun', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('Jul', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                       ],
                     ),
                   ],
@@ -1957,14 +1959,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     Color getShadeColor(int level) {
       switch (level) {
         case 0:
-          return const Color(0xFFE0E7FF);
+          return AppColors.primaryTint;
         case 1:
-          return const Color(0xFF93C5FD);
+          return AppColors.aqua;
         case 2:
-          return const Color(0xFF60A5FA);
+          return AppColors.teal;
         case 3:
         default:
-          return const Color(0xFF2563EB);
+          return AppColors.primary;
       }
     }
 
@@ -1972,8 +1974,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -1990,7 +1992,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -1998,7 +2000,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             'Passenger density across routes — darker = higher density',
             style: TextStyle(
               fontSize: 12.5,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
           const SizedBox(height: 24),
@@ -2011,7 +2013,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     style: const TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ),
@@ -2045,7 +2047,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              const Text('Low', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+              const Text('Low', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
               const SizedBox(width: 8),
               Container(width: 14, height: 14, decoration: BoxDecoration(color: getShadeColor(0), borderRadius: BorderRadius.circular(3))),
               const SizedBox(width: 4),
@@ -2055,7 +2057,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               const SizedBox(width: 4),
               Container(width: 14, height: 14, decoration: BoxDecoration(color: getShadeColor(3), borderRadius: BorderRadius.circular(3))),
               const SizedBox(width: 8),
-              const Text('High', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+              const Text('High', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
             ],
           ),
         ],
@@ -2068,8 +2070,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -2086,35 +2088,35 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 24),
           _buildRouteProgressRow(
             routeName: 'City Center → Airport',
             countStr: '12,480',
-            barColor: const Color(0xFF2563EB),
+            barColor: AppColors.primary,
             factor: 0.85,
           ),
           const SizedBox(height: 16),
           _buildRouteProgressRow(
             routeName: 'University → Downtown',
             countStr: '9,240',
-            barColor: const Color(0xFF14B8A6),
+            barColor: AppColors.aqua,
             factor: 0.65,
           ),
           const SizedBox(height: 16),
           _buildRouteProgressRow(
             routeName: 'Mall → Station',
             countStr: '7,820',
-            barColor: const Color(0xFF10B981),
+            barColor: AppColors.success,
             factor: 0.50,
           ),
           const SizedBox(height: 16),
           _buildRouteProgressRow(
             routeName: 'Hospital → Beach',
             countStr: '5,430',
-            barColor: const Color(0xFFF59E0B),
+            barColor: AppColors.warning,
             factor: 0.35,
           ),
         ],
@@ -2136,7 +2138,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: const TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF334155),
+              color: AppColors.textSecondary,
             ),
           ),
         ),
@@ -2145,7 +2147,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           child: Container(
             height: 8,
             decoration: BoxDecoration(
-              color: const Color(0xFFF1F5F9),
+              color: AppColors.track,
               borderRadius: BorderRadius.circular(4),
             ),
             child: FractionallySizedBox(
@@ -2169,7 +2171,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: const TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
         ),
@@ -2197,7 +2199,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.textPrimary,
                   letterSpacing: -0.5,
                 ),
               ),
@@ -2206,7 +2208,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 'Community reports & maintenance',
                 style: TextStyle(
                   fontSize: 13.5,
-                  color: Color(0xFF64748B),
+                  color: AppColors.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -2217,22 +2219,22 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             children: [
               _buildReportMetricCard(
                   value: '14',
-                  valueColor: const Color(0xFFF59E0B),
+                  valueColor: AppColors.warningText,
                   label: 'Open Reports',
               ),
               _buildReportMetricCard(
                   value: '8',
-                  valueColor: const Color(0xFF10B981),
+                  valueColor: AppColors.success,
                   label: 'Resolved Today',
               ),
               _buildReportMetricCard(
                   value: '3',
-                  valueColor: const Color(0xFFEF4444),
+                  valueColor: AppColors.danger,
                   label: 'Critical',
               ),
               _buildReportMetricCard(
                   value: '12 min',
-                  valueColor: const Color(0xFF2563EB),
+                  valueColor: AppColors.primary,
                   label: 'Avg Response',
               ),
             ],
@@ -2242,8 +2244,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             padding: const EdgeInsets.all(24.0),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFF1F5F9)),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.track),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.02),
@@ -2262,7 +2264,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     Row(
@@ -2284,7 +2286,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     child: Center(
                       child: Text(
                         'No community reports match this filter.',
-                        style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                        style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
                       ),
                     ),
                   )
@@ -2294,7 +2296,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: filtered.length,
                     separatorBuilder: (context, index) =>
-                        const Divider(height: 1, color: Color(0xFFF8FAFC)),
+                        const Divider(height: 1, color: AppColors.background),
                     itemBuilder: (context, index) {
                       final item = filtered[index];
                       return _buildReportRowItem(item);
@@ -2317,8 +2319,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 16.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -2343,7 +2345,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: const TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
         ],
@@ -2363,7 +2365,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF2563EB) : Colors.transparent,
+          color: isSelected ? AppColors.primary : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(
@@ -2371,7 +2373,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           style: TextStyle(
             fontSize: 13,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            color: isSelected ? Colors.white : const Color(0xFF94A3B8),
+            color: isSelected ? Colors.white : AppColors.textSecondary,
           ),
         ),
       ),
@@ -2382,27 +2384,27 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     Color flagBg;
     Color flagIconColor;
     if (item.flagColorType == 'red') {
-      flagBg = const Color(0xFFFEE2E2);
-      flagIconColor = const Color(0xFFEF4444);
+      flagBg = AppColors.dangerTint;
+      flagIconColor = AppColors.danger;
     } else if (item.flagColorType == 'green') {
-      flagBg = const Color(0xFFECFDF5);
-      flagIconColor = const Color(0xFF10B981);
+      flagBg = AppColors.successTint;
+      flagIconColor = AppColors.success;
     } else {
-      flagBg = const Color(0xFFFFFBEB);
-      flagIconColor = const Color(0xFFF59E0B);
+      flagBg = AppColors.warningTint;
+      flagIconColor = AppColors.warning;
     }
 
     Color statusBg;
     Color statusText;
     if (item.status == 'Reviewing') {
-      statusBg = const Color(0xFFEFF6FF);
-      statusText = const Color(0xFF3B82F6);
+      statusBg = AppColors.primaryTint;
+      statusText = AppColors.primary;
     } else if (item.status == 'Resolved') {
-      statusBg = const Color(0xFFDCFCE7);
-      statusText = const Color(0xFF16A34A);
+      statusBg = AppColors.successTint;
+      statusText = AppColors.successText;
     } else {
-      statusBg = const Color(0xFFFEF3C7);
-      statusText = const Color(0xFFD97706);
+      statusBg = AppColors.warningTint;
+      statusText = AppColors.warningText;
     }
 
     return Padding(
@@ -2437,14 +2439,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       style: const TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     if (item.busId != null) ...[
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
+                          color: AppColors.primaryTint,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -2452,7 +2454,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF2563EB),
+                            color: AppColors.primary,
                           ),
                         ),
                       ),
@@ -2464,7 +2466,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   '${item.location} · ${item.timeAgo}',
                   style: const TextStyle(
                     fontSize: 12.5,
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -2475,7 +2477,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
               color: statusBg,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
               item.status,
@@ -2488,7 +2490,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           ),
           const SizedBox(width: 8),
           PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: Color(0xFF94A3B8), size: 20),
+            icon: const Icon(Icons.more_vert, color: AppColors.textMuted, size: 20),
             onSelected: (action) {
               setState(() {
                 if (action == 'resolve') {
@@ -2504,7 +2506,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text('Report "${item.type}" updated.'),
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                 ),
               );
             },
@@ -2543,21 +2545,21 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Route Management', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  Text('Route Management', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                   SizedBox(height: 4),
-                  Text('City routes, stop frequency and live allocations', style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5)),
+                  Text('City routes, stop frequency and live allocations', style: TextStyle(color: AppColors.textSecondary, fontSize: 13.5)),
                 ],
               ),
               ElevatedButton.icon(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('New Route Creation Wizard Opened'), backgroundColor: Color(0xFF2563EB)),
+                    const SnackBar(content: Text('New Route Creation Wizard Opened'), backgroundColor: AppColors.primary),
                   );
                 },
                 icon: const Icon(Icons.add_rounded, size: 18, color: Colors.white),
                 label: const Text('Add Route', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -2567,32 +2569,32 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           const SizedBox(height: 24),
           _ResponsiveCards(
             children: [
-              _buildRouteMetricCard('24', 'Total City Routes', const Color(0xFF2563EB)),
-              _buildRouteMetricCard('186', 'Active Transit Stops', const Color(0xFF10B981)),
-              _buildRouteMetricCard('342 km', 'Covered Network', const Color(0xFF8B5CF6)),
+              _buildRouteMetricCard('24', 'Total City Routes', AppColors.primary),
+              _buildRouteMetricCard('186', 'Active Transit Stops', AppColors.success),
+              _buildRouteMetricCard('342 km', 'Covered Network', AppColors.teal),
             ],
           ),
           const SizedBox(height: 24),
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFF1F5F9)),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.track),
             ),
             child: _ScrollableTable(
                 child: ListView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                _buildRouteRow('Route 177', 'City Center → Airport', '14 Stops', '4 Buses', '15 min freq', 'Active', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildRouteRow('Route 203', 'University → Downtown', '18 Stops', '6 Buses', '10 min freq', 'Active', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildRouteRow('Route 101', 'Mall → Station', '10 Stops', '3 Buses', '20 min freq', 'Active', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildRouteRow('Route 342', 'Station → University', '22 Stops', '5 Buses', '12 min freq', 'High Demand', const Color(0xFFF59E0B)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildRouteRow('Route 056', 'North → South', '16 Stops', '2 Buses', '30 min freq', 'Maintenance', const Color(0xFFEF4444)),
+                _buildRouteRow('Route 177', 'City Center → Airport', '14 Stops', '4 Buses', '15 min freq', 'Active', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildRouteRow('Route 203', 'University → Downtown', '18 Stops', '6 Buses', '10 min freq', 'Active', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildRouteRow('Route 101', 'Mall → Station', '10 Stops', '3 Buses', '20 min freq', 'Active', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildRouteRow('Route 342', 'Station → University', '22 Stops', '5 Buses', '12 min freq', 'High Demand', AppColors.warningText),
+                const Divider(height: 1, color: AppColors.track),
+                _buildRouteRow('Route 056', 'North → South', '16 Stops', '2 Buses', '30 min freq', 'Maintenance', AppColors.danger),
               ],
             )),
           ),
@@ -2604,12 +2606,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   Widget _buildRouteMetricCard(String val, String lbl, Color color) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFF1F5F9))),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.track)),
       child: Column(
         children: [
           Text(val, style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: color)),
           const SizedBox(height: 4),
-          Text(lbl, style: const TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8))),
+          Text(lbl, style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
         ],
       ),
     );
@@ -2622,14 +2624,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(8)),
-            child: Text(code, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2563EB), fontSize: 13)),
+            decoration: BoxDecoration(color: AppColors.primaryTint, borderRadius: BorderRadius.circular(8)),
+            child: Text(code, style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary, fontSize: 13)),
           ),
           const SizedBox(width: 16),
-          Expanded(flex: 3, child: Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A)))),
-          Expanded(flex: 2, child: Text(stops, style: const TextStyle(color: Color(0xFF64748B), fontSize: 13))),
-          Expanded(flex: 2, child: Text(buses, style: const TextStyle(color: Color(0xFF64748B), fontSize: 13))),
-          Expanded(flex: 2, child: Text(freq, style: const TextStyle(color: Color(0xFF64748B), fontSize: 13))),
+          Expanded(flex: 3, child: Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary))),
+          Expanded(flex: 2, child: Text(stops, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
+          Expanded(flex: 2, child: Text(buses, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
+          Expanded(flex: 2, child: Text(freq, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
@@ -2655,21 +2657,21 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Driver & Conductor Roster', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                  Text('Driver & Conductor Roster', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                   SizedBox(height: 4),
-                  Text('Duty allocation, shift roster and safety ratings', style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5)),
+                  Text('Duty allocation, shift roster and safety ratings', style: TextStyle(color: AppColors.textSecondary, fontSize: 13.5)),
                 ],
               ),
               ElevatedButton.icon(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Staff Registration Form Opened'), backgroundColor: Color(0xFF2563EB)),
+                    const SnackBar(content: Text('Staff Registration Form Opened'), backgroundColor: AppColors.primary),
                   );
                 },
                 icon: const Icon(Icons.add_rounded, size: 18, color: Colors.white),
                 label: const Text('Add Staff', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -2679,28 +2681,28 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           const SizedBox(height: 24),
           _ResponsiveCards(
             children: [
-              _buildRouteMetricCard('64', 'Total Active Personnel', const Color(0xFF2563EB)),
-              _buildRouteMetricCard('42', 'Currently On Duty', const Color(0xFF10B981)),
-              _buildRouteMetricCard('12', 'Shift Break / Off', const Color(0xFFF59E0B)),
+              _buildRouteMetricCard('64', 'Total Active Personnel', AppColors.primary),
+              _buildRouteMetricCard('42', 'Currently On Duty', AppColors.success),
+              _buildRouteMetricCard('12', 'Shift Break / Off', AppColors.warningText),
             ],
           ),
           const SizedBox(height: 24),
           Container(
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFF1F5F9))),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.track)),
             child: _ScrollableTable(
                 child: ListView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
-                _buildDriverRow('Rahul Kumar', 'Conductor', 'Bus B177', '6 AM - 2 PM', '4.9 ★', 'On Duty', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildDriverRow('Priya Singh', 'Driver', 'Bus B203', '6 AM - 2 PM', '4.8 ★', 'On Duty', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildDriverRow('Amit Sharma', 'Conductor', 'Bus B101', '2 PM - 10 PM', '4.7 ★', 'On Duty', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildDriverRow('Neha Patel', 'Driver', 'Bus B342', '6 AM - 2 PM', '4.9 ★', 'On Duty', const Color(0xFF10B981)),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                _buildDriverRow('Vikram Singh', 'Driver', 'Bus B056', '10 AM - 6 PM', '4.6 ★', 'On Break', const Color(0xFFF59E0B)),
+                _buildDriverRow('Rahul Kumar', 'Conductor', 'Bus B177', '6 AM - 2 PM', '4.9 ★', 'On Duty', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildDriverRow('Priya Singh', 'Driver', 'Bus B203', '6 AM - 2 PM', '4.8 ★', 'On Duty', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildDriverRow('Amit Sharma', 'Conductor', 'Bus B101', '2 PM - 10 PM', '4.7 ★', 'On Duty', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildDriverRow('Neha Patel', 'Driver', 'Bus B342', '6 AM - 2 PM', '4.9 ★', 'On Duty', AppColors.success),
+                const Divider(height: 1, color: AppColors.track),
+                _buildDriverRow('Vikram Singh', 'Driver', 'Bus B056', '10 AM - 6 PM', '4.6 ★', 'On Break', AppColors.warningText),
               ],
             )),
           ),
@@ -2715,14 +2717,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Row(
         children: [
           CircleAvatar(
-            backgroundColor: const Color(0xFF2563EB).withValues(alpha: 0.12),
-            child: Text(name[0], style: const TextStyle(color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+            backgroundColor: AppColors.primary.withValues(alpha: 0.12),
+            child: Text(name[0], style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
           ),
           const SizedBox(width: 14),
-          Expanded(flex: 3, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A))), Text(role, style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 12))])),
-          Expanded(flex: 2, child: Text(bus, style: const TextStyle(color: Color(0xFF334155), fontSize: 13, fontWeight: FontWeight.w500))),
-          Expanded(flex: 2, child: Text(shift, style: const TextStyle(color: Color(0xFF64748B), fontSize: 13))),
-          Expanded(flex: 2, child: Text(rating, style: const TextStyle(color: Color(0xFFD97706), fontWeight: FontWeight.bold, fontSize: 13))),
+          Expanded(flex: 3, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary)), Text(role, style: const TextStyle(color: AppColors.textSecondary, fontSize: 12))])),
+          Expanded(flex: 2, child: Text(bus, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13, fontWeight: FontWeight.w500))),
+          Expanded(flex: 2, child: Text(shift, style: const TextStyle(color: AppColors.textSecondary, fontSize: 13))),
+          Expanded(flex: 2, child: Text(rating, style: const TextStyle(color: AppColors.warningText, fontWeight: FontWeight.bold, fontSize: 13))),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
@@ -2753,7 +2755,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -2762,7 +2764,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     'Real-time intelligence & demand forecasting',
                     style: TextStyle(
                       fontSize: 13.5,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -2771,19 +2773,19 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEEF2FF),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFC7D2FE)),
+                  color: AppColors.primaryTint,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.primaryTint),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.auto_awesome_rounded, color: Color(0xFF4F46E5), size: 16),
+                    Icon(Icons.auto_awesome_rounded, color: AppColors.primary, size: 16),
                     SizedBox(width: 8),
                     Text(
                       'AI Model: Active · 94.2% accuracy',
                       style: TextStyle(
-                        color: Color(0xFF4F46E5),
+                        color: AppColors.primary,
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
                       ),
@@ -2798,33 +2800,33 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             children: [
               _buildAIPredictionCard(
                   icon: Icons.trending_up_rounded,
-                  iconBgColor: const Color(0xFFFEE2E2),
-                  iconColor: const Color(0xFFEF4444),
-                  cornerColor: const Color(0xFFFEE2E2).withValues(alpha: 0.5),
+                  iconBgColor: AppColors.dangerTint,
+                  iconColor: AppColors.danger,
+                  cornerColor: AppColors.dangerTint.withValues(alpha: 0.5),
                   value: '88%',
                   label: 'Predicted Peak Occupancy',
                   footerText: 'Expected at 5:30 PM',
-                  footerColor: const Color(0xFFEA580C),
+                  footerColor: AppColors.warningText,
               ),
               _buildAIPredictionCard(
                   icon: Icons.access_time_rounded,
-                  iconBgColor: const Color(0xFFFEF3C7),
-                  iconColor: const Color(0xFFD97706),
-                  cornerColor: const Color(0xFFFEF3C7).withValues(alpha: 0.5),
+                  iconBgColor: AppColors.warningTint,
+                  iconColor: AppColors.warningText,
+                  cornerColor: AppColors.warningTint.withValues(alpha: 0.5),
                   value: '14 buses',
                   label: 'Expected Delays',
                   footerText: 'In next 2 hours',
-                  footerColor: const Color(0xFFD97706),
+                  footerColor: AppColors.warningText,
               ),
               _buildAIPredictionCard(
                   icon: Icons.add_rounded,
-                  iconBgColor: const Color(0xFFEFF6FF),
-                  iconColor: const Color(0xFF2563EB),
-                  cornerColor: const Color(0xFFEFF6FF).withValues(alpha: 0.5),
+                  iconBgColor: AppColors.primaryTint,
+                  iconColor: AppColors.primary,
+                  cornerColor: AppColors.primaryTint.withValues(alpha: 0.5),
                   value: '6 buses',
                   label: 'Recommended Additions',
                   footerText: 'Deploy by 4 PM',
-                  footerColor: const Color(0xFF2563EB),
+                  footerColor: AppColors.primary,
               ),
             ],
           ),
@@ -2871,8 +2873,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -2915,7 +2917,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F172A),
+                    color: AppColors.textPrimary,
                     letterSpacing: -0.6,
                   ),
                 ),
@@ -2925,7 +2927,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF94A3B8),
+                    color: AppColors.textSecondary,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -2950,8 +2952,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -2973,7 +2975,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -2981,7 +2983,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     'Today — predicted (dashed) vs actual (solid)',
                     style: TextStyle(
                       fontSize: 12.5,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -2991,17 +2993,17 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.horizontal_rule_rounded, color: Color(0xFF2563EB), size: 20),
+                      Icon(Icons.horizontal_rule_rounded, color: AppColors.primary, size: 20),
                       SizedBox(width: 4),
-                      Text('Actual', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                      Text('Actual', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                     ],
                   ),
                   SizedBox(width: 16),
                   Row(
                     children: [
-                      Icon(Icons.more_horiz_rounded, color: Color(0xFFF59E0B), size: 20),
+                      Icon(Icons.more_horiz_rounded, color: AppColors.warning, size: 20),
                       SizedBox(width: 4),
-                      Text('Predicted', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                      Text('Predicted', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                     ],
                   ),
                 ],
@@ -3018,11 +3020,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text('100%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('75%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('50%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('25%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                    Text('0%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                    Text('100%', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('75%', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('50%', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('25%', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                    Text('0%', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                   ],
                 ),
               ),
@@ -3041,14 +3043,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('10AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('11AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('12PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('1PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('2PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('3PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('4PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
-                        Text('5PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                        Text('10AM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('11AM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('12PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('1PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('2PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('3PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('4PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text('5PM', style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
                       ],
                     ),
                   ],
@@ -3066,8 +3068,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -3084,39 +3086,39 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 20),
           _buildAIInsightTile(
-            bgColor: const Color(0xFFF0F9FF),
-            borderColor: const Color(0xFFBAE6FD),
+            bgColor: AppColors.primaryTint,
+            borderColor: AppColors.primaryTint,
             icon: Icons.trending_up_rounded,
-            iconColor: const Color(0xFF0284C7),
+            iconColor: AppColors.primary,
             text: 'Increase frequency on Route 177 — demand spike predicted',
           ),
           const SizedBox(height: 12),
           _buildAIInsightTile(
-            bgColor: const Color(0xFFF0FDF4),
-            borderColor: const Color(0xFFBBF7D0),
+            bgColor: AppColors.successTint,
+            borderColor: AppColors.successTint,
             icon: Icons.directions_bus_outlined,
-            iconColor: const Color(0xFF16A34A),
+            iconColor: AppColors.successText,
             text: 'Deploy 3 additional buses before 4:30 PM peak',
           ),
           const SizedBox(height: 12),
           _buildAIInsightTile(
-            bgColor: const Color(0xFFFAF5FF),
-            borderColor: const Color(0xFFE9D5FF),
+            bgColor: AppColors.primaryTint,
+            borderColor: AppColors.divider,
             icon: Icons.water_drop_outlined,
-            iconColor: const Color(0xFF9333EA),
+            iconColor: AppColors.teal,
             text: 'Rain impact: expect 15% slower ETAs on outer routes',
           ),
           const SizedBox(height: 12),
           _buildAIInsightTile(
-            bgColor: const Color(0xFFFFFBEB),
-            borderColor: const Color(0xFFFDE68A),
+            bgColor: AppColors.warningTint,
+            borderColor: AppColors.warningTint,
             icon: Icons.alt_route_rounded,
-            iconColor: const Color(0xFFD97706),
+            iconColor: AppColors.warningText,
             text: 'Route 342 needs alternate path — persistent congestion',
           ),
         ],
@@ -3135,7 +3137,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: borderColor),
       ),
       child: Row(
@@ -3148,7 +3150,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF0F172A),
+                color: AppColors.textPrimary,
               ),
             ),
           ),
@@ -3162,8 +3164,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       padding: const EdgeInsets.all(24.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -3180,26 +3182,26 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF0F172A),
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFF0F9FF),
+              color: AppColors.primaryTint,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE0F2FE)),
+              border: Border.all(color: AppColors.primaryTint),
             ),
             child: Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFBAE6FD).withValues(alpha: 0.4),
+                    color: AppColors.primaryTint.withValues(alpha: 0.4),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.water_drop_outlined, color: Color(0xFF0284C7), size: 22),
+                  child: const Icon(Icons.water_drop_outlined, color: AppColors.primary, size: 22),
                 ),
                 const SizedBox(width: 14),
                 const Expanded(child: Column(
@@ -3210,7 +3212,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F172A),
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     SizedBox(height: 2),
@@ -3218,7 +3220,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       '70% chance · 2:00 PM - 6:00 PM',
                       style: TextStyle(
                         fontSize: 12.5,
-                        color: Color(0xFF64748B),
+                        color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -3228,13 +3230,13 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ),
           ),
           const SizedBox(height: 20),
-          _buildWeatherMetricRow('Expected ETA Delay', '+8 min avg', const Color(0xFFD97706)),
+          _buildWeatherMetricRow('Expected ETA Delay', '+8 min avg', AppColors.warningText),
           const SizedBox(height: 14),
-          _buildWeatherMetricRow('Demand Increase', '+23%', const Color(0xFF2563EB)),
+          _buildWeatherMetricRow('Demand Increase', '+23%', AppColors.primary),
           const SizedBox(height: 14),
-          _buildWeatherMetricRow('Routes Affected', '14 routes', const Color(0xFFEF4444)),
+          _buildWeatherMetricRow('Routes Affected', '14 routes', AppColors.danger),
           const SizedBox(height: 14),
-          _buildWeatherMetricRow('Recommended Action', 'Pre-deploy buses', const Color(0xFF16A34A)),
+          _buildWeatherMetricRow('Recommended Action', 'Pre-deploy buses', AppColors.successText),
         ],
       ),
     );
@@ -3250,7 +3252,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           style: const TextStyle(
             fontSize: 13.5,
             fontWeight: FontWeight.w500,
-            color: Color(0xFF64748B),
+            color: AppColors.textSecondary,
           ),
         )),
         const SizedBox(width: 12),
@@ -3276,17 +3278,17 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Authority Settings', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+          const Text('Authority Settings', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
           const SizedBox(height: 4),
-          const Text('System parameters, GPS sync rate and notification alerts', style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5)),
+          const Text('System parameters, GPS sync rate and notification alerts', style: TextStyle(color: AppColors.textSecondary, fontSize: 13.5)),
           const SizedBox(height: 24),
           Container(
             padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFF1F5F9))),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.track)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Telemetry & GPS Sync', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
+                const Text('Telemetry & GPS Sync', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
                 const SizedBox(height: 16),
                 _buildSettingToggleTile('Real-time GPS Fleet Telemetry', 'Sync bus positions every 5 seconds', true),
                 const Divider(height: 24),
@@ -3311,15 +3313,15 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A))),
+                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary)),
                 const SizedBox(height: 2),
-                Text(subtitle, style: const TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8))),
+                Text(subtitle, style: const TextStyle(fontSize: 12.5, color: AppColors.textSecondary)),
               ],
             )),
             const SizedBox(width: 12),
             Switch(
               value: initialVal,
-              activeThumbColor: const Color(0xFF2563EB),
+              activeThumbColor: AppColors.primary,
               onChanged: (val) {
                 setTileState(() => initialVal = val);
               },
@@ -3440,7 +3442,7 @@ class _DemandForecastPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gridPaint = Paint()
-      ..color = const Color(0xFFE2E8F0)
+      ..color = AppColors.divider
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 
@@ -3478,7 +3480,7 @@ class _DemandForecastPainter extends CustomPainter {
     }
 
     final predPaint = Paint()
-      ..color = const Color(0xFFF59E0B)
+      ..color = AppColors.warning
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke;
 
@@ -3495,13 +3497,13 @@ class _DemandForecastPainter extends CustomPainter {
     }
 
     final actPaint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..strokeWidth = 3.0
       ..style = PaintingStyle.stroke;
 
     canvas.drawPath(actPath, actPaint);
 
-    final dotPaint = Paint()..color = const Color(0xFF2563EB);
+    final dotPaint = Paint()..color = AppColors.primary;
     final innerDotPaint = Paint()..color = Colors.white;
     for (final pt in actualPoints) {
       canvas.drawCircle(pt, 5, dotPaint);
@@ -3543,7 +3545,7 @@ class _HourlyPassengerChartPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gridPaint = Paint()
-      ..color = const Color(0xFFE2E8F0)
+      ..color = AppColors.divider
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 
@@ -3562,7 +3564,7 @@ class _HourlyPassengerChartPainter extends CustomPainter {
     final gap = totalSpacing / (barCount - 1);
 
     final barPaint = Paint()
-      ..color = const Color(0xFF14B8A6)
+      ..color = AppColors.aqua
       ..style = PaintingStyle.fill;
 
     for (int i = 0; i < barCount; i++) {
@@ -3601,7 +3603,7 @@ class _RevenueTrendChartPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final gridPaint = Paint()
-      ..color = const Color(0xFFE2E8F0)
+      ..color = AppColors.divider
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke;
 
@@ -3640,15 +3642,15 @@ class _RevenueTrendChartPainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          const Color(0xFF10B981).withValues(alpha: 0.18),
-          const Color(0xFF10B981).withValues(alpha: 0.0),
+          AppColors.success.withValues(alpha: 0.18),
+          AppColors.success.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 
     canvas.drawPath(fillPath, fillPaint);
 
     final linePaint = Paint()
-      ..color = const Color(0xFF10B981)
+      ..color = AppColors.success
       ..strokeWidth = 3.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -3709,15 +3711,15 @@ class _DailyPassengersChartPainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          const Color(0xFF2563EB).withValues(alpha: 0.15),
-          const Color(0xFF2563EB).withValues(alpha: 0.0),
+          AppColors.primary.withValues(alpha: 0.15),
+          AppColors.primary.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 
     canvas.drawPath(fillPath, fillPaint);
 
     final linePaint = Paint()
-      ..color = const Color(0xFF2563EB)
+      ..color = AppColors.primary
       ..strokeWidth = 3
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -3741,7 +3743,7 @@ class _FleetStatusDonutPainter extends CustomPainter {
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.butt;
 
-    paint.color = const Color(0xFF10B981);
+    paint.color = AppColors.success;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius - strokeWidth / 2),
       -1.57,
@@ -3750,7 +3752,7 @@ class _FleetStatusDonutPainter extends CustomPainter {
       paint,
     );
 
-    paint.color = const Color(0xFFF59E0B);
+    paint.color = AppColors.warning;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius - strokeWidth / 2),
       2.95,
@@ -3759,7 +3761,7 @@ class _FleetStatusDonutPainter extends CustomPainter {
       paint,
     );
 
-    paint.color = const Color(0xFFEF4444);
+    paint.color = AppColors.danger;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius - strokeWidth / 2),
       3.70,
@@ -3768,7 +3770,7 @@ class _FleetStatusDonutPainter extends CustomPainter {
       paint,
     );
 
-    paint.color = const Color(0xFF94A3B8);
+    paint.color = AppColors.textMuted;
     canvas.drawArc(
       Rect.fromCircle(center: center, radius: radius - strokeWidth / 2),
       4.01,
@@ -3786,7 +3788,7 @@ class _MapGridPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFCBD5E1).withValues(alpha: 0.6)
+      ..color = AppColors.divider.withValues(alpha: 0.6)
       ..strokeWidth = 12
       ..style = PaintingStyle.stroke;
 

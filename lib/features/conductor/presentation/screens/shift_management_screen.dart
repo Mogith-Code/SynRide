@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../data/repositories/ticket_repository.dart';
 import 'package:intl/intl.dart';
 
@@ -23,18 +24,18 @@ class ShiftManagementScreen extends StatelessWidget {
       if (t.paymentMethod == 'Contactless Card') cardTotal += t.fareAmount;
     }
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Shift & Waybill Report',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -50,8 +51,8 @@ class ShiftManagementScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFF1F5F9)),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.track),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.03),
@@ -64,8 +65,8 @@ class ShiftManagementScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 28,
-                    backgroundColor: const Color(0xFF10B981).withValues(alpha: 0.15),
-                    child: const Icon(Icons.badge, color: Color(0xFF10B981), size: 30),
+                    backgroundColor: AppColors.primary.withValues(alpha: 0.15),
+                    child: const Icon(Icons.badge, color: AppColors.primary, size: 30),
                   ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -77,18 +78,18 @@ class ShiftManagementScreen extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         Text(
                           'ID: ${shift.conductorId} • Bus: ${shift.busId}',
-                          style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+                          style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
                         ),
                         const SizedBox(height: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFECFDF5),
+                            color: AppColors.successTint,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Text(
@@ -96,7 +97,7 @@ class ShiftManagementScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF10B981),
+                              color: AppColors.success,
                             ),
                           ),
                         ),
@@ -111,23 +112,23 @@ class ShiftManagementScreen extends StatelessWidget {
             // Trip & Shift Overview Metrics
             const Text(
               'Live Shift Financial Summary',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF0F172A)),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.textPrimary),
             ),
             const SizedBox(height: 12),
 
             Row(
               children: [
-                _buildStatCard('Total Revenue', 'LKR ${shift.totalRevenue.toStringAsFixed(0)}', const Color(0xFF10B981)),
+                _buildStatCard('Total Revenue', 'LKR ${shift.totalRevenue.toStringAsFixed(0)}', AppColors.success),
                 const SizedBox(width: 12),
-                _buildStatCard('Tickets Issued', '${shift.totalTicketsIssued}', const Color(0xFF2563EB)),
+                _buildStatCard('Tickets Issued', '${shift.totalTicketsIssued}', AppColors.primary),
               ],
             ),
             const SizedBox(height: 12),
             Row(
               children: [
-                _buildStatCard('Shift Start', dateFormat.format(shift.startTime), const Color(0xFF0F172A), isSmall: true),
+                _buildStatCard('Shift Start', dateFormat.format(shift.startTime), AppColors.night, isSmall: true),
                 const SizedBox(width: 12),
-                _buildStatCard('Current Route', shift.routeNumber, const Color(0xFF0284C7), isSmall: true),
+                _buildStatCard('Current Route', shift.routeNumber, AppColors.primary, isSmall: true),
               ],
             ),
             const SizedBox(height: 24),
@@ -137,8 +138,8 @@ class ShiftManagementScreen extends StatelessWidget {
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFFF1F5F9)),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.track),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.03),
@@ -152,14 +153,14 @@ class ShiftManagementScreen extends StatelessWidget {
                 children: [
                   const Text(
                     'Revenue Breakdown by Payment Channel',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary),
                   ),
                   const SizedBox(height: 16),
-                  _buildPaymentRow(Icons.payments_outlined, 'Cash Collected', cashTotal, const Color(0xFF10B981)),
-                  const Divider(height: 24, color: Color(0xFFF1F5F9)),
-                  _buildPaymentRow(Icons.qr_code_2_rounded, 'SyncPass QR', qrTotal, const Color(0xFF2563EB)),
-                  const Divider(height: 24, color: Color(0xFFF1F5F9)),
-                  _buildPaymentRow(Icons.contactless_outlined, 'Contactless Card', cardTotal, const Color(0xFF8B5CF6)),
+                  _buildPaymentRow(Icons.payments_outlined, 'Cash Collected', cashTotal, AppColors.success),
+                  const Divider(height: 24, color: AppColors.track),
+                  _buildPaymentRow(Icons.qr_code_2_rounded, 'SyncPass QR', qrTotal, AppColors.primary),
+                  const Divider(height: 24, color: AppColors.track),
+                  _buildPaymentRow(Icons.contactless_outlined, 'Contactless Card', cardTotal, AppColors.teal),
                 ],
               ),
             ),
@@ -171,7 +172,7 @@ class ShiftManagementScreen extends StatelessWidget {
               height: 56,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFEF4444),
+                  backgroundColor: AppColors.danger,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
@@ -183,23 +184,23 @@ class ShiftManagementScreen extends StatelessWidget {
                     context: context,
                     builder: (context) => AlertDialog(
                       backgroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       title: const Text(
                         'End Shift & Submit Waybill?',
-                        style: TextStyle(color: Color(0xFF0F172A), fontWeight: FontWeight.bold),
+                        style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.bold),
                       ),
                       content: Text(
                         'Total tickets issued: ${shift.totalTicketsIssued}\nTotal revenue: LKR ${shift.totalRevenue.toStringAsFixed(2)}\n\nThis action will finalize your daily conductor waybill report and log you out of the session.',
-                        style: const TextStyle(color: Color(0xFF64748B), fontSize: 13.5),
+                        style: const TextStyle(color: AppColors.textSecondary, fontSize: 13.5),
                       ),
                       actions: [
                         TextButton(
-                          child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.w600)),
+                          child: const Text('Cancel', style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w600)),
                           onPressed: () => Navigator.pop(context),
                         ),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFFEF4444),
+                            backgroundColor: AppColors.danger,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -212,7 +213,7 @@ class ShiftManagementScreen extends StatelessWidget {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Shift Ended & Official Waybill Submitted! Logged Out.'),
-                                backgroundColor: Color(0xFF10B981),
+                                backgroundColor: AppColors.success,
                               ),
                             );
                             Navigator.pushNamedAndRemoveUntil(context, '/conductor/login', (route) => false);
@@ -242,7 +243,7 @@ class ShiftManagementScreen extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFF1F5F9)),
+          border: Border.all(color: AppColors.track),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -265,7 +266,7 @@ class ShiftManagementScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                Text(label, style: const TextStyle(color: Color(0xFF64748B), fontSize: 11.5, fontWeight: FontWeight.w500)),
+                Text(label, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11.5, fontWeight: FontWeight.w500)),
               ],
             ),
             const SizedBox(height: 6),
@@ -300,7 +301,7 @@ class ShiftManagementScreen extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: const TextStyle(fontWeight: FontWeight.w600, color: Color(0xFF0F172A), fontSize: 14),
+            style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textPrimary, fontSize: 14),
           ),
         ),
         Text(

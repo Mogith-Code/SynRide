@@ -35,5 +35,5 @@ The project proposal.
 - `figma/` – overview pictures of the passenger and conductor pages of the
   [Figma file](https://www.figma.com/design/TphcHxkEOip3zomkjT0tqu/Syncride?node-id=0-1)
 
-The Figma file is a newer redesign (navy and teal, about 48 screens). The app in
-this repository still has the earlier design.
+The Figma file is a newer redesign of about 48 screens. The app in this
+repository uses its colours and shapes, but not its new screens yet.

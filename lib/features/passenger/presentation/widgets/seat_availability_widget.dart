@@ -15,14 +15,14 @@ class SeatAvailabilityWidget extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(
             children: [
-              Icon(Icons.insights_rounded, color: AppColors.accent, size: 20),
+              Icon(Icons.insights_rounded, color: AppColors.aqua, size: 20),
               SizedBox(width: 8),
               Text(
                 'AI Smart Boarding - Seat Availability Forecast',
@@ -52,7 +52,7 @@ class SeatAvailabilityWidget extends StatelessWidget {
                     color: isGood
                         ? AppColors.success.withValues(alpha: 0.12)
                         : AppColors.warning.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isGood ? AppColors.success.withValues(alpha: 0.4) : AppColors.warning.withValues(alpha: 0.4),
                     ),

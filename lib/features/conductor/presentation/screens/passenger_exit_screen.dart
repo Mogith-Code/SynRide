@@ -56,18 +56,18 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
         .clamp(0, shift.totalCapacity);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Passenger Exit',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -116,19 +116,11 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 28.0, horizontal: 20.0),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF2563EB),
-            Color(0xFF0EA5E9),
-            Color(0xFF0D9488),
-          ],
-        ),
+        gradient: AppColors.brandGradient,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0D9488).withValues(alpha: 0.25),
+            color: AppColors.teal.withValues(alpha: 0.25),
             blurRadius: 18,
             spreadRadius: 1,
             offset: const Offset(0, 8),
@@ -187,14 +179,14 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: const Color(0xFFFEF2F2),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFFECACA)),
+              color: AppColors.dangerTint,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.dangerTint),
             ),
             child: const Center(
               child: Icon(
                 Icons.remove_rounded,
-                color: Color(0xFFEF4444),
+                color: AppColors.danger,
                 size: 32,
               ),
             ),
@@ -209,7 +201,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w500,
-                color: Color(0xFF94A3B8),
+                color: AppColors.textSecondary,
               ),
             ),
             const SizedBox(height: 4),
@@ -218,7 +210,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               style: const TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF10B981),
+                color: AppColors.success,
               ),
             ),
           ],
@@ -231,14 +223,14 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
             width: 72,
             height: 72,
             decoration: BoxDecoration(
-              color: const Color(0xFFECFDF5),
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: const Color(0xFFA7F3D0)),
+              color: AppColors.successTint,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.successTint),
             ),
             child: const Center(
               child: Icon(
                 Icons.add_rounded,
-                color: Color(0xFF10B981),
+                color: AppColors.success,
                 size: 32,
               ),
             ),
@@ -255,8 +247,8 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
       padding: const EdgeInsets.all(18.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -275,7 +267,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF0F172A),
+                  color: AppColors.textPrimary,
                 ),
               ),
               Text(
@@ -283,7 +275,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
                 style: const TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF94A3B8),
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],
@@ -294,7 +286,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
             child: LinearProgressIndicator(
               value: (percent / 100).clamp(0.0, 1.0),
               minHeight: 10,
-              backgroundColor: const Color(0xFFF1F5F9),
+              backgroundColor: AppColors.track,
               valueColor: AlwaysStoppedAnimation<Color>(
                 shift.occupancyLevel.barColor,
               ),
@@ -315,7 +307,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               child: _buildMetricCard(
                 value: '${shift.boardedCount}',
                 label: 'Boarded This Shift',
-                valueColor: const Color(0xFF2563EB),
+                valueColor: AppColors.primary,
               ),
             ),
             const SizedBox(width: 12),
@@ -323,7 +315,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               child: _buildMetricCard(
                 value: '${shift.exitedCount}',
                 label: 'Exited This Shift',
-                valueColor: const Color(0xFF10B981),
+                valueColor: AppColors.success,
               ),
             ),
           ],
@@ -335,7 +327,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               child: _buildMetricCard(
                 value: shift.isAtFinalStop ? 'End of route' : shift.nextStop,
                 label: 'Next Stop',
-                valueColor: const Color(0xFFF59E0B),
+                valueColor: AppColors.warningText,
               ),
             ),
             const SizedBox(width: 12),
@@ -343,7 +335,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               child: _buildMetricCard(
                 value: '${shift.stopsReached}/${shift.stops.length}',
                 label: 'Stops Done',
-                valueColor: const Color(0xFF10B981),
+                valueColor: AppColors.success,
               ),
             ),
           ],
@@ -361,8 +353,8 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -391,7 +383,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
             style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF94A3B8),
+              color: AppColors.textSecondary,
             ),
           ),
         ],

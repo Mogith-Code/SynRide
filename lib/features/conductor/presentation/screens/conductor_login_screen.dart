@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../../../core/data/demo_fleet.dart';
 import '../../../../shared_widgets/app_logo.dart';
 import '../../data/repositories/ticket_repository.dart';
@@ -59,11 +60,11 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close, color: Color(0xFF64748B)),
+                    icon: const Icon(Icons.close, color: AppColors.textSecondary),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -75,13 +76,13 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                   margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF10B981).withValues(alpha: 0.08)
-                        : const Color(0xFFF8FAFC),
-                    borderRadius: BorderRadius.circular(14),
+                        ? AppColors.primary.withValues(alpha: 0.08)
+                        : AppColors.background,
+                    borderRadius: BorderRadius.circular(12),
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFF10B981)
-                          : const Color(0xFFE2E8F0),
+                          ? AppColors.primary
+                          : AppColors.divider,
                       width: isSelected ? 1.5 : 1.0,
                     ),
                   ),
@@ -89,8 +90,8 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                     leading: Icon(
                       Icons.directions_bus_rounded,
                       color: isSelected
-                          ? const Color(0xFF10B981)
-                          : const Color(0xFF64748B),
+                          ? AppColors.primary
+                          : AppColors.textSecondary,
                     ),
                     title: Text(
                       bus,
@@ -99,13 +100,13 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                         fontWeight:
                             isSelected ? FontWeight.bold : FontWeight.w500,
                         color: isSelected
-                            ? const Color(0xFF0F172A)
-                            : const Color(0xFF334155),
+                            ? AppColors.textPrimary
+                            : AppColors.textSecondary,
                       ),
                     ),
                     trailing: isSelected
                         ? const Icon(Icons.check_circle_rounded,
-                            color: Color(0xFF10B981))
+                            color: AppColors.primary)
                         : null,
                     onTap: () {
                       setState(() {
@@ -130,7 +131,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Please enter your Conductor ID and password'),
-          backgroundColor: Color(0xFFEF4444),
+          backgroundColor: AppColors.danger,
         ),
       );
       return;
@@ -146,7 +147,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
       SnackBar(
         content: Text(
             'Signed in as $conductorId (${_selectedBus.split("—").first.trim()})'),
-        backgroundColor: const Color(0xFF10B981),
+        backgroundColor: AppColors.success,
       ),
     );
 
@@ -156,12 +157,12 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -173,7 +174,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
         title: const Text(
           'Conductor Portal',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -192,7 +193,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFFE2E8F0)),
+                border: Border.all(color: AppColors.divider),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.04),
@@ -210,18 +211,11 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                     width: 76,
                     height: 76,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Color(0xFF00E676),
-                          Color(0xFF10B981),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(22),
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF10B981).withValues(alpha: 0.35),
+                          color: AppColors.primary.withValues(alpha: 0.35),
                           blurRadius: 20,
                           spreadRadius: 1,
                           offset: const Offset(0, 8),
@@ -244,7 +238,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.3,
                     ),
                   ),
@@ -257,7 +251,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                     ),
                   ),
 
@@ -273,7 +267,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF334155),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -282,7 +276,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFE2E8F0),
+                            color: AppColors.divider,
                           ),
                         ),
                         child: TextField(
@@ -290,17 +284,17 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                           style: const TextStyle(
                             fontSize: 14.5,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                           ),
                           decoration: const InputDecoration(
                             hintText: 'e.g. CND-2045',
                             hintStyle: TextStyle(
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.textSecondary,
                               fontSize: 14,
                             ),
                             prefixIcon: Icon(
                               Icons.person_outline_rounded,
-                              color: Color(0xFF10B981),
+                              color: AppColors.primary,
                               size: 20,
                             ),
                             border: InputBorder.none,
@@ -320,7 +314,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF334155),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -329,7 +323,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: const Color(0xFFE2E8F0),
+                            color: AppColors.divider,
                           ),
                         ),
                         child: TextField(
@@ -338,17 +332,17 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                           style: const TextStyle(
                             fontSize: 14.5,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                           ),
                           decoration: InputDecoration(
                             hintText: '••••••••',
                             hintStyle: const TextStyle(
-                              color: Color(0xFF94A3B8),
+                              color: AppColors.textSecondary,
                               fontSize: 14,
                             ),
                             prefixIcon: const Icon(
                               Icons.lock_outline_rounded,
-                              color: Color(0xFF10B981),
+                              color: AppColors.primary,
                               size: 20,
                             ),
                             suffixIcon: IconButton(
@@ -356,7 +350,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                                 _obscurePassword
                                     ? Icons.visibility_off_outlined
                                     : Icons.visibility_outlined,
-                                color: const Color(0xFF94A3B8),
+                                color: AppColors.textMuted,
                                 size: 20,
                               ),
                               onPressed: () {
@@ -382,7 +376,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF334155),
+                          color: AppColors.textSecondary,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -397,14 +391,14 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: const Color(0xFFE2E8F0),
+                              color: AppColors.divider,
                             ),
                           ),
                           child: Row(
                             children: [
                               const Icon(
                                 Icons.directions_bus_outlined,
-                                color: Color(0xFF10B981),
+                                color: AppColors.primary,
                                 size: 20,
                               ),
                               const SizedBox(width: 12),
@@ -414,7 +408,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                                   style: const TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
-                                    color: Color(0xFF0F172A),
+                                    color: AppColors.textPrimary,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -422,7 +416,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                               ),
                               const Icon(
                                 Icons.chevron_right_rounded,
-                                color: Color(0xFF94A3B8),
+                                color: AppColors.textMuted,
                                 size: 22,
                               ),
                             ],
@@ -446,16 +440,11 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                         elevation: 6,
-                        shadowColor: const Color(0xFF10B981).withValues(alpha: 0.4),
+                        shadowColor: AppColors.primary.withValues(alpha: 0.4),
                       ),
                       child: Ink(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFF00E676),
-                              Color(0xFF10B981),
-                            ],
-                          ),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Container(

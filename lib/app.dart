@@ -29,7 +29,7 @@ class SyncRideApp extends StatelessWidget {
     return MaterialApp(
       title: 'SyncRide',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
+      theme: AppTheme.lightTheme,
       initialRoute: '/',
       routes: {
         '/': (context) => const WelcomeSplashScreen(),

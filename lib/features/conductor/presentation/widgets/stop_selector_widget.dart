@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class StopSelectorWidget extends StatelessWidget {
   final List<String> stops;
@@ -20,8 +21,8 @@ class StopSelectorWidget extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -38,17 +39,17 @@ class StopSelectorWidget extends StatelessWidget {
             children: [
               const Row(
                 children: [
-                  Icon(Icons.location_on, color: Color(0xFF10B981), size: 20),
+                  Icon(Icons.location_on, color: AppColors.primary, size: 20),
                   SizedBox(width: 8),
                   Text(
                     'Route Stop Progress',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A)),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppColors.textPrimary),
                   ),
                 ],
               ),
               Text(
                 'Stop ${currentStopIndex + 1} of ${stops.length}',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF94A3B8)),
+                style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -69,15 +70,15 @@ class StopSelectorWidget extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: isCurrent
-                          ? const Color(0xFF10B981)
-                          : (isPast ? const Color(0xFFECFDF5) : const Color(0xFFF8FAFC)),
+                          ? AppColors.primary
+                          : (isPast ? AppColors.successTint : AppColors.background),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isCurrent
-                            ? const Color(0xFF10B981)
+                            ? AppColors.primary
                             : (isPast
-                                ? const Color(0xFFA7F3D0)
-                                : const Color(0xFFE2E8F0)),
+                                ? AppColors.successTint
+                                : AppColors.divider),
                       ),
                     ),
                     child: Row(
@@ -88,7 +89,7 @@ class StopSelectorWidget extends StatelessWidget {
                               ? Icons.directions_bus
                               : (isPast ? Icons.check_circle : Icons.circle_outlined),
                           size: 16,
-                          color: isCurrent ? Colors.white : (isPast ? const Color(0xFF10B981) : const Color(0xFF94A3B8)),
+                          color: isCurrent ? Colors.white : (isPast ? AppColors.primary : AppColors.textMuted),
                         ),
                         const SizedBox(width: 6),
                         Text(
@@ -96,7 +97,7 @@ class StopSelectorWidget extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
-                            color: isCurrent ? Colors.white : const Color(0xFF0F172A),
+                            color: isCurrent ? Colors.white : AppColors.textPrimary,
                           ),
                         ),
                       ],

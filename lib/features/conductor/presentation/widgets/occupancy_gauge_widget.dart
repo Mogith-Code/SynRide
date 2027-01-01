@@ -15,8 +15,7 @@ class OccupancyGaugeWidget extends StatelessWidget {
       totalCapacity > 0 ? (currentOccupancy / totalCapacity).clamp(0.0, 1.5) : 0.0;
 
   Color get statusColor {
-    if (percentage >= 1.0) return AppColors.danger;
-    if (percentage >= 0.85) return const Color(0xFFF97316); // Standing only / Orange
+    if (percentage >= 0.85) return AppColors.danger;
     if (percentage >= 0.60) return AppColors.warning;
     return AppColors.success;
   }
@@ -60,7 +59,7 @@ class OccupancyGaugeWidget extends StatelessWidget {
                 child: CircularProgressIndicator(
                   value: percentage.clamp(0.0, 1.0),
                   strokeWidth: 14,
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  backgroundColor: AppColors.track,
                   valueColor: AlwaysStoppedAnimation<Color>(statusColor),
                   strokeCap: StrokeCap.round,
                 ),
@@ -81,7 +80,7 @@ class OccupancyGaugeWidget extends StatelessWidget {
                     'of $totalCapacity Seats',
                     style: const TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF94A3B8),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -110,7 +109,7 @@ class OccupancyGaugeWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               color: statusColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,

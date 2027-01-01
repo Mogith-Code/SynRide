@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/constants/app_colors.dart';
 
 class AppLogo extends StatelessWidget {
   final double size;
@@ -28,7 +29,7 @@ class AppLogo extends StatelessWidget {
             width: size,
             height: size,
             decoration: BoxDecoration(
-              color: const Color(0xFF2563EB),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(borderRadius),
             ),
             child: Icon(

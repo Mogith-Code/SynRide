@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../data/models/ticket_model.dart';
 import 'package:intl/intl.dart';
 
@@ -17,9 +18,9 @@ class DigitalReceiptDialog extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: const Color(0xFFE2E8F0),
+            color: AppColors.divider,
             width: 1,
           ),
           boxShadow: const [
@@ -37,12 +38,12 @@ class DigitalReceiptDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: const BoxDecoration(
-                color: Color(0xFFF8FAFC),
+                color: AppColors.background,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.confirmation_number, color: Color(0xFF10B981)),
+                  const Icon(Icons.confirmation_number, color: AppColors.primary),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -51,7 +52,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                         const Text(
                           'SYNCRIDE DIGITAL TICKET',
                           style: TextStyle(
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
                             letterSpacing: 1.0,
@@ -60,7 +61,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                         Text(
                           'Ticket #: ${ticket.ticketNumber}',
                           style: const TextStyle(
-                            color: Color(0xFF64748B),
+                            color: AppColors.textSecondary,
                             fontSize: 12,
                           ),
                         ),
@@ -68,7 +69,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close, color: Color(0xFF64748B)),
+                    icon: const Icon(Icons.close, color: AppColors.textSecondary),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -83,7 +84,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                   const Text(
                     '--- OFFICIAL BUS PASS ---',
                     style: TextStyle(
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                       fontWeight: FontWeight.w600,
                       letterSpacing: 1.2,
                       fontSize: 12,
@@ -97,7 +98,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                   _buildReceiptRow('Conductor ID', ticket.conductorId),
                   _buildReceiptRow('Date & Time', dateFormat.format(ticket.issuedAt)),
 
-                  const Divider(height: 24, color: Color(0xFFF1F5F9), thickness: 1),
+                  const Divider(height: 24, color: AppColors.track, thickness: 1),
 
                   // Travel Details
                   _buildReceiptRow('Origin', ticket.originStop),
@@ -106,7 +107,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                   _buildReceiptRow('Passengers', '${ticket.passengerCount} Person(s)'),
                   _buildReceiptRow('Payment Method', ticket.paymentMethod),
 
-                  const Divider(height: 24, color: Color(0xFFF1F5F9), thickness: 1),
+                  const Divider(height: 24, color: AppColors.track, thickness: 1),
 
                   // Total Fare
                   Row(
@@ -115,7 +116,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                       const Text(
                         'TOTAL FARE',
                         style: TextStyle(
-                          color: Color(0xFF0F172A),
+                          color: AppColors.textPrimary,
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                         ),
@@ -123,7 +124,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                       Text(
                         'LKR ${ticket.fareAmount.toStringAsFixed(2)}',
                         style: const TextStyle(
-                          color: Color(0xFF10B981),
+                          color: AppColors.primary,
                           fontWeight: FontWeight.bold,
                           fontSize: 22,
                         ),
@@ -139,9 +140,9 @@ class DigitalReceiptDialog extends StatelessWidget {
                     height: 130,
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
+                      color: AppColors.background,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                      border: Border.all(color: AppColors.divider),
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -165,7 +166,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
-                      color: ticket.isSynced ? const Color(0xFF10B981) : const Color(0xFFD97706),
+                      color: ticket.isSynced ? AppColors.success : AppColors.warningText,
                     ),
                   ),
                 ],
@@ -176,7 +177,7 @@ class DigitalReceiptDialog extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               decoration: const BoxDecoration(
-                color: Color(0xFFF8FAFC),
+                color: AppColors.background,
                 borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
               ),
               child: Row(
@@ -184,8 +185,8 @@ class DigitalReceiptDialog extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF0F172A),
-                        side: const BorderSide(color: Color(0xFFE2E8F0)),
+                        foregroundColor: AppColors.night,
+                        side: const BorderSide(color: AppColors.divider),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -207,7 +208,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                   Expanded(
                     child: ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF10B981),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -235,12 +236,12 @@ class DigitalReceiptDialog extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(color: Color(0xFF64748B), fontSize: 13),
+            style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
           Text(
             value,
             style: TextStyle(
-              color: const Color(0xFF0F172A),
+              color: AppColors.textPrimary,
               fontSize: 13,
               fontWeight: isBold ? FontWeight.bold : FontWeight.w600,
             ),

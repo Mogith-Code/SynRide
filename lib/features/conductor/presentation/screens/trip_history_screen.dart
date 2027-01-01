@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 import '../../data/repositories/ticket_repository.dart';
 import '../widgets/digital_receipt_dialog.dart';
 import 'package:intl/intl.dart';
@@ -38,18 +39,18 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
     final pendingCount = tickets.where((t) => !t.isSynced).length;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8FAFC),
+        backgroundColor: AppColors.primary,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: Color(0xFF0F172A)),
+          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Trip Ticket Log',
           style: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -62,13 +63,13 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
               color: Colors.white,
-              border: Border(bottom: BorderSide(color: Color(0xFFF1F5F9))),
+              border: Border(bottom: BorderSide(color: AppColors.track)),
             ),
             child: Row(
               children: [
-                _buildMetricItem('Total Tickets', '${tickets.length}', const Color(0xFF2563EB)),
-                _buildMetricItem('Total Revenue', 'LKR ${totalRev.toStringAsFixed(0)}', const Color(0xFF10B981)),
-                _buildMetricItem('Unsynced Queue', '$pendingCount', pendingCount > 0 ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8)),
+                _buildMetricItem('Total Tickets', '${tickets.length}', AppColors.primary),
+                _buildMetricItem('Total Revenue', 'LKR ${totalRev.toStringAsFixed(0)}', AppColors.success),
+                _buildMetricItem('Unsynced Queue', '$pendingCount', pendingCount > 0 ? AppColors.warningText : AppColors.textMuted),
               ],
             ),
           ),
@@ -80,20 +81,20 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
               children: [
                 TextField(
                   onChanged: (val) => setState(() => _searchQuery = val),
-                  style: const TextStyle(color: Color(0xFF0F172A)),
+                  style: const TextStyle(color: AppColors.textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Search ticket # or stop name...',
-                    hintStyle: const TextStyle(color: Color(0xFF94A3B8)),
-                    prefixIcon: const Icon(Icons.search, color: Color(0xFF94A3B8)),
+                    hintStyle: const TextStyle(color: AppColors.textSecondary),
+                    prefixIcon: const Icon(Icons.search, color: AppColors.textMuted),
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: AppColors.divider),
                     ),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: AppColors.divider),
                     ),
                     contentPadding: const EdgeInsets.symmetric(vertical: 12),
                   ),
@@ -107,15 +108,16 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8.0),
                       child: ChoiceChip(
+                        checkmarkColor: Colors.white,
                         label: Text(f),
                         selected: isSelected,
-                        selectedColor: const Color(0xFF10B981),
+                        selectedColor: AppColors.primary,
                         backgroundColor: Colors.white,
                         side: BorderSide(
-                          color: isSelected ? const Color(0xFF10B981) : const Color(0xFFE2E8F0),
+                          color: isSelected ? AppColors.primary : AppColors.divider,
                         ),
                         labelStyle: TextStyle(
-                          color: isSelected ? Colors.white : const Color(0xFF64748B),
+                          color: isSelected ? Colors.white : AppColors.textSecondary,
                           fontWeight: FontWeight.bold,
                         ),
                         onSelected: (selected) {
@@ -135,7 +137,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                 ? const Center(
                     child: Text(
                       'No tickets found.',
-                      style: TextStyle(color: Color(0xFF94A3B8)),
+                      style: TextStyle(color: AppColors.textSecondary),
                     ),
                   )
                 : ListView.builder(
@@ -151,7 +153,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                           side: const BorderSide(
-                            color: Color(0xFFF1F5F9),
+                            color: AppColors.track,
                           ),
                         ),
                         child: InkWell(
@@ -175,7 +177,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 15,
-                                        color: Color(0xFF2563EB),
+                                        color: AppColors.primary,
                                       ),
                                     ),
                                     Container(
@@ -185,8 +187,8 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                                       ),
                                       decoration: BoxDecoration(
                                         color: ticket.isSynced
-                                            ? const Color(0xFFECFDF5)
-                                            : const Color(0xFFFEF3C7),
+                                            ? AppColors.successTint
+                                            : AppColors.warningTint,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
@@ -195,8 +197,8 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,
                                           color: ticket.isSynced
-                                              ? const Color(0xFF10B981)
-                                              : const Color(0xFFD97706),
+                                              ? AppColors.success
+                                              : AppColors.warningText,
                                         ),
                                       ),
                                     ),
@@ -205,28 +207,28 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                                 const SizedBox(height: 8),
                                 Row(
                                   children: [
-                                    const Icon(Icons.trip_origin, size: 14, color: Color(0xFF10B981)),
+                                    const Icon(Icons.trip_origin, size: 14, color: AppColors.primary),
                                     const SizedBox(width: 6),
                                     Text(
                                       ticket.originStop,
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 13,
-                                        color: Color(0xFF0F172A),
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                     const Padding(
                                       padding: EdgeInsets.symmetric(horizontal: 6.0),
-                                      child: Icon(Icons.arrow_forward, size: 12, color: Color(0xFF94A3B8)),
+                                      child: Icon(Icons.arrow_forward, size: 12, color: AppColors.textMuted),
                                     ),
-                                    const Icon(Icons.location_on, size: 14, color: Color(0xFFEF4444)),
+                                    const Icon(Icons.location_on, size: 14, color: AppColors.danger),
                                     const SizedBox(width: 6),
                                     Text(
                                       ticket.destinationStop,
                                       style: const TextStyle(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 13,
-                                        color: Color(0xFF0F172A),
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                   ],
@@ -239,7 +241,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                                       '${ticket.passengerType} (${ticket.paymentMethod}) • ${dateFormat.format(ticket.issuedAt)}',
                                       style: const TextStyle(
                                         fontSize: 11,
-                                        color: Color(0xFF94A3B8),
+                                        color: AppColors.textSecondary,
                                       ),
                                     ),
                                     Text(
@@ -247,7 +249,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
                                       style: const TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 16,
-                                        color: Color(0xFF0F172A),
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                   ],
@@ -269,7 +271,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
     return Expanded(
       child: Column(
         children: [
-          Text(label, style: const TextStyle(color: Color(0xFF94A3B8), fontSize: 11)),
+          Text(label, style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
           const SizedBox(height: 4),
           Text(
             value,

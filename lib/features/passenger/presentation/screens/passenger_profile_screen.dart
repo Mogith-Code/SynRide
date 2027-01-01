@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class PassengerProfileScreen extends StatefulWidget {
   const PassengerProfileScreen({super.key});
@@ -14,7 +15,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -23,7 +24,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
               decoration: const BoxDecoration(
-                color: Color(0xFFEBF3FC),
+                color: AppColors.primaryTint,
                 borderRadius: BorderRadius.vertical(
                   bottom: Radius.circular(28),
                 ),
@@ -47,8 +48,8 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                               colors: [
-                                Color(0xFF00C6FF),
-                                Color(0xFF0072FF),
+                                AppColors.aqua,
+                                AppColors.primary,
                               ],
                             ),
                           ),
@@ -69,7 +70,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                             width: 26,
                             height: 26,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF22C55E),
+                              color: AppColors.success,
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 2),
                               boxShadow: [
@@ -99,7 +100,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF0F172A),
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -111,7 +112,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                     'mogith@gmail.com',
                     style: TextStyle(
                       fontSize: 13,
-                      color: Color(0xFF64748B),
+                      color: AppColors.textSecondary,
                     ),
                   ),
 
@@ -122,9 +123,9 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
                       _buildProfileStat('47', 'Trips'),
-                      Container(width: 1, height: 28, color: const Color(0xFFCBD5E1)),
+                      Container(width: 1, height: 28, color: AppColors.divider),
                       _buildProfileStat('428', 'km Saved'),
-                      Container(width: 1, height: 28, color: const Color(0xFFCBD5E1)),
+                      Container(width: 1, height: 28, color: AppColors.divider),
                       _buildProfileStat('4.9 ★', 'Rating'),
                     ],
                   ),
@@ -143,8 +144,8 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                   // 1. Saved Routes
                   _buildMenuItem(
                     icon: Icons.favorite_border_rounded,
-                    iconBg: const Color(0xFFFEE2E2),
-                    iconColor: const Color(0xFFEF4444),
+                    iconBg: AppColors.dangerTint,
+                    iconColor: AppColors.danger,
                     title: 'Saved Routes',
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -157,8 +158,8 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                   // 2. Notification Settings
                   _buildMenuItem(
                     icon: Icons.notifications_none_rounded,
-                    iconBg: const Color(0xFFFEF3C7),
-                    iconColor: const Color(0xFFD97706),
+                    iconBg: AppColors.warningTint,
+                    iconColor: AppColors.warningText,
                     title: 'Notification Settings',
                     onTap: () {
                       Navigator.pushNamed(context, '/passenger/notifications');
@@ -169,8 +170,8 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                   // 3. Language
                   _buildMenuItem(
                     icon: Icons.map_outlined,
-                    iconBg: const Color(0xFFDBEAFE),
-                    iconColor: const Color(0xFF2563EB),
+                    iconBg: AppColors.primaryTint,
+                    iconColor: AppColors.primary,
                     title: 'Language',
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -183,12 +184,12 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                   // 4. Dark Mode
                   _buildMenuItem(
                     icon: Icons.show_chart_rounded,
-                    iconBg: const Color(0xFFF3E8FF),
-                    iconColor: const Color(0xFF9333EA),
+                    iconBg: AppColors.primaryTint,
+                    iconColor: AppColors.teal,
                     title: 'Dark Mode',
                     trailingWidget: Switch.adaptive(
                       value: _isDarkMode,
-                      activeTrackColor: const Color(0xFF2563EB),
+                      activeTrackColor: AppColors.primary,
                       onChanged: (val) {
                         setState(() {
                           _isDarkMode = val;
@@ -206,8 +207,8 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                   // 5. Help Center
                   _buildMenuItem(
                     icon: Icons.chat_bubble_outline_rounded,
-                    iconBg: const Color(0xFFE0F2FE),
-                    iconColor: const Color(0xFF0284C7),
+                    iconBg: AppColors.primaryTint,
+                    iconColor: AppColors.primary,
                     title: 'Help Center',
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -220,10 +221,10 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
                   // 6. Logout
                   _buildMenuItem(
                     icon: Icons.arrow_back_rounded,
-                    iconBg: const Color(0xFFFEE2E2),
-                    iconColor: const Color(0xFFEF4444),
+                    iconBg: AppColors.dangerTint,
+                    iconColor: AppColors.danger,
                     title: 'Logout',
-                    titleColor: const Color(0xFF0F172A),
+                    titleColor: AppColors.night,
                     onTap: () {
                       Navigator.pushNamedAndRemoveUntil(
                         context,
@@ -273,7 +274,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
+            color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 2),
@@ -281,7 +282,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
           label,
           style: const TextStyle(
             fontSize: 11.5,
-            color: Color(0xFF64748B),
+            color: AppColors.textSecondary,
           ),
         ),
       ],
@@ -293,15 +294,15 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
     required Color iconBg,
     required Color iconColor,
     required String title,
-    Color titleColor = const Color(0xFF0F172A),
+    Color titleColor = AppColors.night,
     Widget? trailingWidget,
     required VoidCallback onTap,
   }) {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F5F9)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.track),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.015),
@@ -312,7 +313,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
@@ -345,7 +346,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
               trailingWidget ??
                   const Icon(
                     Icons.chevron_right_rounded,
-                    color: Color(0xFFCBD5E1),
+                    color: AppColors.textMuted,
                     size: 22,
                   ),
             ],
@@ -372,8 +373,8 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFE0EDFF) : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
+          color: isSelected ? AppColors.primaryTint : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -381,7 +382,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
             Icon(
               icon,
               size: 22,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+              color: isSelected ? AppColors.primary : AppColors.textMuted,
             ),
             const SizedBox(height: 2),
             Text(
@@ -389,7 +390,7 @@ class _PassengerProfileScreenState extends State<PassengerProfileScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : AppColors.textSecondary,
               ),
             ),
           ],

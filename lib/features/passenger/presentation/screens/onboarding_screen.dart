@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -17,24 +18,24 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description:
           'Track every bus live on the map. Know exactly where your bus is and when it will arrive at your stop.',
       icon: Icons.location_on_rounded,
-      iconBgColor: Color(0xFF2563EB),
-      outerContainerColor: Color(0xFFE2EDFF),
+      iconBgColor: AppColors.primary,
+      outerContainerColor: AppColors.primaryTint,
     ),
     _OnboardingItem(
       title: 'AI Seat & Crowd Forecast',
       description:
           'Predict seat availability and crowd density live at each stop before you board.',
       icon: Icons.insights_rounded,
-      iconBgColor: Color(0xFF0284C7),
-      outerContainerColor: Color(0xFFE0F2FE),
+      iconBgColor: AppColors.primary,
+      outerContainerColor: AppColors.primaryTint,
     ),
     _OnboardingItem(
       title: 'Digital Tickets & Pass',
       description:
           'Seamless QR check-in, offline sync receipts, and instant ticket purchases on the go.',
       icon: Icons.qr_code_scanner_rounded,
-      iconBgColor: Color(0xFF4F46E5),
-      outerContainerColor: Color(0xFFEEF2FF),
+      iconBgColor: AppColors.primary,
+      outerContainerColor: AppColors.primaryTint,
     ),
   ];
 
@@ -72,7 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             child: const Text(
               'Skip',
               style: TextStyle(
-                color: Color(0xFF64748B),
+                color: AppColors.textSecondary,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -144,7 +145,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
-                            color: Color(0xFF0F172A),
+                            color: AppColors.textPrimary,
                             letterSpacing: -0.3,
                           ),
                         ),
@@ -158,7 +159,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           style: const TextStyle(
                             fontSize: 14,
                             height: 1.45,
-                            color: Color(0xFF64748B),
+                            color: AppColors.textSecondary,
                             fontWeight: FontWeight.w400,
                           ),
                         ),
@@ -188,8 +189,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         height: 6,
                         decoration: BoxDecoration(
                           color: _currentPage == index
-                              ? const Color(0xFF2563EB)
-                              : const Color(0xFFCBD5E1),
+                              ? AppColors.primary
+                              : AppColors.divider,
                           borderRadius: BorderRadius.circular(3),
                         ),
                       ),
@@ -207,20 +208,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       style: ElevatedButton.styleFrom(
                         padding: EdgeInsets.zero,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(26),
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         elevation: 6,
-                        shadowColor: const Color(0xFF0D9488).withValues(alpha: 0.35),
+                        shadowColor: AppColors.primary.withValues(alpha: 0.35),
                       ),
                       child: Ink(
                         decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFF2563EB),
-                              Color(0xFF0D9488),
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(26),
+                          color: AppColors.primary,
+                          borderRadius: BorderRadius.circular(12),
                         ),
                         child: Container(
                           alignment: Alignment.center,
