@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../data/models/ticket_model.dart';
 import 'package:intl/intl.dart';
 
@@ -162,7 +161,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    ticket.isSynced ? '✓ Cloud Synced Live' : '⏳ Pending Offline Queue',
+                    ticket.isSynced ? 'Cloud Synced Live' : 'Pending Offline Queue',
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -201,7 +200,7 @@ class DigitalReceiptDialog extends StatelessWidget {
                         Navigator.pop(context);
                       },
                       icon: const Icon(Icons.print_rounded, size: 18),
-                      label: const Text('Print Receipt'),
+                      label: const Text('Print'),
                     ),
                   ),
                   const SizedBox(width: 12),

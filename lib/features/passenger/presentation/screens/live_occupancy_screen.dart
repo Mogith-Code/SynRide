@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
+import '../../../ai_prediction/data/services/eta_prediction_service.dart';
+import '../../data/repositories/passenger_repository.dart';
 
 class LiveOccupancyScreen extends StatelessWidget {
   const LiveOccupancyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final bus = PassengerRepository()
+        .getBusById(ModalRoute.of(context)?.settings.arguments as String?);
+    final level = bus.occupancyLevel;
+    final forecast =
+        EtaPredictionService.forecastOccupancyPercent(bus.occupancyPercent);
+
     // Data points for Today's Occupancy Trend Chart
     final trendData = [
       {'time': '6AM', 'height': 28.0},
@@ -31,9 +39,9 @@ class LiveOccupancyScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
-        title: const Text(
-          'Live Occupancy',
-          style: TextStyle(
+        title: Text(
+          '${bus.busId} Occupancy',
+          style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
             color: Color(0xFF0F172A),
@@ -56,15 +64,15 @@ class LiveOccupancyScreen extends StatelessWidget {
                   alignment: Alignment.center,
                   children: [
                     // Circular Progress Indicator Ring
-                    const SizedBox(
+                    SizedBox(
                       width: 150,
                       height: 150,
                       child: CircularProgressIndicator(
-                        value: 0.45,
+                        value: (bus.occupancyPercent / 100).clamp(0.0, 1.0),
                         strokeWidth: 14,
-                        backgroundColor: Color(0xFFF1F5F9),
+                        backgroundColor: const Color(0xFFF1F5F9),
                         valueColor: AlwaysStoppedAnimation<Color>(
-                          Color(0xFFF59E0B),
+                          level.barColor,
                         ),
                       ),
                     ),
@@ -72,9 +80,9 @@ class LiveOccupancyScreen extends StatelessWidget {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          '45%',
-                          style: TextStyle(
+                        Text(
+                          '${bus.occupancyPercent}%',
+                          style: const TextStyle(
                             fontSize: 32,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF0F172A),
@@ -85,15 +93,15 @@ class LiveOccupancyScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFEF3C7),
+                            color: level.background,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Text(
-                            'Medium',
+                          child: Text(
+                            level.label,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFD97706),
+                              color: level.foreground,
                             ),
                           ),
                         ),
@@ -112,7 +120,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                     child: _buildMetricCard(
                       icon: Icons.groups_outlined,
                       iconColor: const Color(0xFF2563EB),
-                      value: '23',
+                      value: '${bus.currentOccupancy}',
                       label: 'Passengers',
                     ),
                   ),
@@ -121,7 +129,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                     child: _buildMetricCard(
                       icon: Icons.check_circle_outline_rounded,
                       iconColor: const Color(0xFF16A34A),
-                      value: '22',
+                      value: '${bus.availableSeats}',
                       label: 'Available',
                     ),
                   ),
@@ -130,7 +138,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                     child: _buildMetricCard(
                       icon: Icons.align_vertical_bottom_rounded,
                       iconColor: const Color(0xFFD97706),
-                      value: '8',
+                      value: '${bus.standingPassengers}',
                       label: 'Standing',
                     ),
                   ),
@@ -158,10 +166,10 @@ class LiveOccupancyScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        const Text(
                           'Capacity Usage',
                           style: TextStyle(
                             fontSize: 14,
@@ -170,8 +178,8 @@ class LiveOccupancyScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '45/50 passengers',
-                          style: TextStyle(
+                          '${bus.currentOccupancy}/${bus.totalCapacity} passengers',
+                          style: const TextStyle(
                             fontSize: 12.5,
                             color: Color(0xFF64748B),
                           ),
@@ -192,7 +200,7 @@ class LiveOccupancyScreen extends StatelessWidget {
                       child: Stack(
                         children: [
                           FractionallySizedBox(
-                            widthFactor: 0.45,
+                            widthFactor: (bus.occupancyPercent / 100).clamp(0.0, 1.0),
                             child: Container(
                               decoration: BoxDecoration(
                                 gradient: const LinearGradient(
@@ -269,7 +277,7 @@ class LiveOccupancyScreen extends StatelessWidget {
 
                     // Bar Chart Row
                     SizedBox(
-                      height: 100,
+                      height: 110,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -318,10 +326,10 @@ class LiveOccupancyScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFBAE6FD)),
                 ),
-                child: const Column(
+                child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    const Row(
                       children: [
                         Icon(
                           Icons.memory_rounded,
@@ -339,19 +347,21 @@ class LiveOccupancyScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Text(
-                      'In 10 minutes: ~68% full',
-                      style: TextStyle(
+                      'In 10 minutes: ~$forecast% full',
+                      style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF0F172A),
                       ),
                     ),
-                    SizedBox(height: 3),
+                    const SizedBox(height: 3),
                     Text(
-                      'Bus will get busier — board now for comfortable ride',
-                      style: TextStyle(
+                      forecast >= 100
+                          ? 'Likely to be standing room only'
+                          : 'Bus will get busier — board now for comfortable ride',
+                      style: const TextStyle(
                         fontSize: 12.5,
                         color: Color(0xFF64748B),
                       ),

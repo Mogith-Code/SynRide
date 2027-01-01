@@ -1,3 +1,5 @@
+import '../../../../core/utils/occupancy_level.dart';
+
 enum OccupancyStatus { low, moderate, high, full }
 
 class BusModel {
@@ -6,59 +8,48 @@ class BusModel {
   final String routeName;
   final int totalCapacity;
   final int currentOccupancy;
-  final double latitude;
-  final double longitude;
   final int predictedEtaMinutes;
-  final bool hasAvailableSeats;
-  final String operatorName;
-  final String busType;
-  final String currentStop;
+  final String driverName;
   final String nextStop;
-  final int seatPredictionScore; // 0 to 100% chance of seat at next stop
   final double distanceKm;
   final double speedKmh;
+  final int delayMinutes;
+  final bool isExpress;
+  final bool isFavorite;
   final List<String> stops;
   final Map<String, int> stopOccupancies;
 
-  BusModel({
+  const BusModel({
     required this.busId,
     required this.routeNumber,
     required this.routeName,
     required this.totalCapacity,
     required this.currentOccupancy,
-    required this.latitude,
-    required this.longitude,
     required this.predictedEtaMinutes,
-    required this.hasAvailableSeats,
-    this.operatorName = 'SLTB Express',
-    this.busType = 'Semi-Comfortable AC',
-    this.currentStop = 'Borella Junction',
-    this.nextStop = 'Nawala Junction',
-    this.seatPredictionScore = 85,
-    this.distanceKm = 1.4,
-    this.speedKmh = 32.5,
-    this.stops = const [
-      'Pettah Fort',
-      'Torenton Square',
-      'Borella Junction',
-      'Nawala Junction',
-      'Nugegoda Town',
-      'Delkanda Junction',
-      'Maharagama Depot',
-    ],
-    this.stopOccupancies = const {
-      'Pettah Fort': 45,
-      'Torenton Square': 48,
-      'Borella Junction': 52,
-      'Nawala Junction': 38,
-      'Nugegoda Town': 25,
-      'Delkanda Junction': 18,
-      'Maharagama Depot': 5,
-    },
+    required this.driverName,
+    required this.nextStop,
+    required this.distanceKm,
+    required this.speedKmh,
+    required this.stops,
+    this.stopOccupancies = const {},
+    this.delayMinutes = 0,
+    this.isExpress = false,
+    this.isFavorite = false,
   });
 
+  int get occupancyPercent =>
+      totalCapacity > 0 ? (currentOccupancy / totalCapacity * 100).round() : 0;
+
+  int get availableSeats =>
+      (totalCapacity - currentOccupancy).clamp(0, totalCapacity);
+
+  int get standingPassengers =>
+      currentOccupancy > totalCapacity ? currentOccupancy - totalCapacity : 0;
+
+  bool get hasAvailableSeats => availableSeats > 0;
+
   double get occupancyPercentage =>
-      totalCapacity > 0 ? (currentOccupancy / totalCapacity) * 100 : 0.0;
+      totalCapacity > 0 ? currentOccupancy / totalCapacity * 100 : 0.0;
 
   OccupancyStatus get status {
     if (occupancyPercentage < 50) return OccupancyStatus.low;
@@ -67,45 +58,48 @@ class BusModel {
     return OccupancyStatus.full;
   }
 
+  /// Chance (0-100) of finding a seat, taken from the share of free seats.
+  int get seatPredictionScore => (100 - occupancyPercent).clamp(0, 100);
+
+  /// The stop the bus most recently left.
+  String get currentStop {
+    final index = stops.indexOf(nextStop);
+    return index > 0 ? stops[index - 1] : stops.first;
+  }
+
+  OccupancyLevel get occupancyLevel =>
+      OccupancyLevel.fromPercent(occupancyPercent);
+
+  String get occupancyLabel => '${occupancyLevel.label} $occupancyPercent%';
+
+  bool get isDelayed => delayMinutes > 0;
+
+  String get statusLabel {
+    if (isDelayed) return 'Delayed';
+    return predictedEtaMinutes <= 3 ? 'Approaching' : 'On Time';
+  }
+
   BusModel copyWith({
-    String? busId,
-    String? routeNumber,
-    String? routeName,
     int? totalCapacity,
     int? currentOccupancy,
-    double? latitude,
-    double? longitude,
-    int? predictedEtaMinutes,
-    bool? hasAvailableSeats,
-    String? operatorName,
-    String? busType,
-    String? currentStop,
     String? nextStop,
-    int? seatPredictionScore,
-    double? distanceKm,
-    double? speedKmh,
-    List<String>? stops,
-    Map<String, int>? stopOccupancies,
   }) {
     return BusModel(
-      busId: busId ?? this.busId,
-      routeNumber: routeNumber ?? this.routeNumber,
-      routeName: routeName ?? this.routeName,
+      busId: busId,
+      routeNumber: routeNumber,
+      routeName: routeName,
       totalCapacity: totalCapacity ?? this.totalCapacity,
       currentOccupancy: currentOccupancy ?? this.currentOccupancy,
-      latitude: latitude ?? this.latitude,
-      longitude: longitude ?? this.longitude,
-      predictedEtaMinutes: predictedEtaMinutes ?? this.predictedEtaMinutes,
-      hasAvailableSeats: hasAvailableSeats ?? this.hasAvailableSeats,
-      operatorName: operatorName ?? this.operatorName,
-      busType: busType ?? this.busType,
-      currentStop: currentStop ?? this.currentStop,
+      predictedEtaMinutes: predictedEtaMinutes,
+      driverName: driverName,
       nextStop: nextStop ?? this.nextStop,
-      seatPredictionScore: seatPredictionScore ?? this.seatPredictionScore,
-      distanceKm: distanceKm ?? this.distanceKm,
-      speedKmh: speedKmh ?? this.speedKmh,
-      stops: stops ?? this.stops,
-      stopOccupancies: stopOccupancies ?? this.stopOccupancies,
+      distanceKm: distanceKm,
+      speedKmh: speedKmh,
+      stops: stops,
+      stopOccupancies: stopOccupancies,
+      delayMinutes: delayMinutes,
+      isExpress: isExpress,
+      isFavorite: isFavorite,
     );
   }
 }

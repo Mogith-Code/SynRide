@@ -32,7 +32,37 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _handleAuthSubmit() {
+  /// Checks the form, then continues. There is no account server yet, so any
+  /// well-formed details are accepted.
+  void _submitForm() {
+    final error = _validate();
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error),
+          backgroundColor: const Color(0xFFEF4444),
+        ),
+      );
+      return;
+    }
+    _enterApp();
+  }
+
+  String? _validate() {
+    if (!_isLoginTab && _nameController.text.trim().isEmpty) {
+      return 'Please enter your full name';
+    }
+    if (!_isValidEmail) return 'Please enter a valid email address';
+    if (_passwordController.text.length < 6) {
+      return 'Password must be at least 6 characters';
+    }
+    return null;
+  }
+
+  bool get _isValidEmail => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+      .hasMatch(_emailController.text.trim());
+
+  void _enterApp() {
     Navigator.pushReplacementNamed(context, '/passenger/home');
   }
 
@@ -54,14 +84,14 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(height: 12),
 
               // Header Logo & App Name
-              Row(
+              const Row(
                 children: [
-                  const AppLogo(
+                  AppLogo(
                     size: 36,
                     borderRadius: 10,
                   ),
-                  const SizedBox(width: 10),
-                  const Text(
+                  SizedBox(width: 10),
+                  Text(
                     'SyncRide',
                     style: TextStyle(
                       fontSize: 20,
@@ -302,7 +332,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     onTap: () {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Password reset link sent to your email.'),
+                          content: Text('Password reset is not available in this demo.'),
                         ),
                       );
                     },
@@ -325,7 +355,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: _handleAuthSubmit,
+                  onPressed: _submitForm,
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(
@@ -384,7 +414,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               // Google Sign In Button
               OutlinedButton(
-                onPressed: _handleAuthSubmit,
+                onPressed: _enterApp,
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   side: const BorderSide(color: Color(0xFFE2E8F0)),

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/occupancy_level.dart';
+import '../../data/models/bus_model.dart';
+import '../../data/repositories/passenger_repository.dart';
 
 class PassengerHomeScreen extends StatefulWidget {
   const PassengerHomeScreen({super.key});
@@ -13,8 +16,33 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
 
   final List<String> _filters = ['Nearby', 'Express', 'No Crowd', 'Favorites'];
 
+  final PassengerRepository _repository = PassengerRepository();
+
+  List<BusModel> get _filteredBuses {
+    final buses = _repository.liveBuses
+      ..sort((a, b) => a.predictedEtaMinutes.compareTo(b.predictedEtaMinutes));
+    return switch (_filters[_selectedFilterIndex]) {
+      'Express' => buses.where((b) => b.isExpress).toList(),
+      'No Crowd' =>
+        buses.where((b) => b.occupancyLevel == OccupancyLevel.low).toList(),
+      'Favorites' => buses.where((b) => b.isFavorite).toList(),
+      _ => buses.take(3).toList(),
+    };
+  }
+
+  /// Opens [route] and refreshes on return, since bus data may have changed.
+  Future<void> _open(String route, [String? busId]) async {
+    await Navigator.pushNamed(context, route, arguments: busId);
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
+    final nearby = _filteredBuses;
+    final best = _repository.rankedBuses.first;
+    final crowded = _repository.liveBuses
+        .reduce((a, b) => a.occupancyPercent >= b.occupancyPercent ? a : b);
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       body: SafeArea(
@@ -29,7 +57,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                 children: [
                   const Icon(Icons.location_on_outlined, color: Color(0xFF2563EB), size: 24),
                   const SizedBox(width: 8),
-                  const Column(
+                  const Expanded(child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -43,6 +71,8 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                       SizedBox(height: 1),
                       Text(
                         'Batticaloa, Sri Lanka',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -50,8 +80,8 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         ),
                       ),
                     ],
-                  ),
-                  const Spacer(),
+                  )),
+                  const SizedBox(width: 8),
 
                   // Weather Badge
                   Container(
@@ -214,7 +244,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
 
               // AI Recommendation Card
               InkWell(
-                onTap: () => Navigator.pushNamed(context, '/passenger/recommendations'),
+                onTap: () => _open('/passenger/recommendations'),
                 borderRadius: BorderRadius.circular(18),
                 child: Container(
                   padding: const EdgeInsets.all(16),
@@ -239,11 +269,11 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                         ),
                       ),
                       const SizedBox(width: 14),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            const Text(
                               'AI Recommendation',
                               style: TextStyle(
                                 fontSize: 11,
@@ -251,19 +281,19 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                                 color: Color(0xFF0284C7),
                               ),
                             ),
-                            SizedBox(height: 3),
+                            const SizedBox(height: 3),
                             Text(
-                              'Bus 177 is 45% full — perfect time to travel!',
-                              style: TextStyle(
+                              '${best.busId} is ${best.occupancyPercent}% full — best choice right now',
+                              style: const TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.bold,
                                 color: Color(0xFF0F172A),
                               ),
                             ),
-                            SizedBox(height: 2),
+                            const SizedBox(height: 2),
                             Text(
-                              'Saves ~8 min vs current traffic',
-                              style: TextStyle(
+                              'Arrives in ${best.predictedEtaMinutes} min · ${best.availableSeats} seats free',
+                              style: const TextStyle(
                                 fontSize: 11.5,
                                 color: Color(0xFF64748B),
                               ),
@@ -284,32 +314,33 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
               const SizedBox(height: 14),
 
               // Crowd Alert Card
-              Container(
+              if (crowded.occupancyLevel == OccupancyLevel.veryCrowded)
+                Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFEF2F2),
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: const Color(0xFFFCA5A5)),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
-                    Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444), size: 22),
-                    SizedBox(width: 12),
+                    const Icon(Icons.warning_amber_rounded, color: Color(0xFFEF4444), size: 22),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text.rich(
                         TextSpan(
-                          style: TextStyle(fontSize: 12.5, color: Color(0xFF991B1B)),
+                          style: const TextStyle(fontSize: 12.5, color: Color(0xFF991B1B)),
                           children: [
                             TextSpan(
-                              text: 'Bus 342 ',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                              text: '${crowded.busId} ',
+                              style: const TextStyle(fontWeight: FontWeight.bold),
                             ),
-                            TextSpan(text: 'is very crowded (91%) — consider '),
+                            TextSpan(text: 'is very crowded (${crowded.occupancyPercent}%) — consider '),
                             TextSpan(
-                              text: 'Bus 177 ',
-                              style: TextStyle(fontWeight: FontWeight.bold),
+                              text: '${best.busId} ',
+                              style: const TextStyle(fontWeight: FontWeight.bold),
                             ),
-                            TextSpan(text: 'instead'),
+                            const TextSpan(text: 'instead'),
                           ],
                         ),
                       ),
@@ -333,7 +364,7 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => Navigator.pushNamed(context, '/passenger/map'),
+                    onTap: () => _open('/passenger/search'),
                     child: const Text(
                       'See all',
                       style: TextStyle(
@@ -349,49 +380,36 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
               const SizedBox(height: 14),
 
               // Nearby Bus List Items
-              _buildBusCard(
-                busNumber: 'Bus 177',
-                route: 'City Center → Airport',
-                occupancyLabel: 'Medium 45%',
-                occupancyBg: const Color(0xFFFEF3C7),
-                occupancyText: const Color(0xFFD97706),
-                arrivalTime: '3 min',
-                distance: '1.2 km',
-                statusLabel: 'Approaching',
-                statusBg: const Color(0xFFDBEAFE),
-                statusText: const Color(0xFF1E40AF),
-                onTap: () => Navigator.pushNamed(context, '/passenger/bus-details'),
-              ),
-              const SizedBox(height: 10),
-
-              _buildBusCard(
-                busNumber: 'Bus 203',
-                route: 'University → Downtown',
-                occupancyLabel: 'High 78%',
-                occupancyBg: const Color(0xFFFEE2E2),
-                occupancyText: const Color(0xFFDC2626),
-                arrivalTime: '8 min',
-                distance: '3.4 km',
-                statusLabel: 'On Time',
-                statusBg: const Color(0xFFDCFCE7),
-                statusText: const Color(0xFF15803D),
-                onTap: () => Navigator.pushNamed(context, '/passenger/bus-details'),
-              ),
-              const SizedBox(height: 10),
-
-              _buildBusCard(
-                busNumber: 'Bus 101',
-                route: 'Mall → Central Station',
-                occupancyLabel: 'Low 22%',
-                occupancyBg: const Color(0xFFDCFCE7),
-                occupancyText: const Color(0xFF15803D),
-                arrivalTime: '12 min',
-                distance: '5.1 km',
-                statusLabel: 'On Time',
-                statusBg: const Color(0xFFDCFCE7),
-                statusText: const Color(0xFF15803D),
-                onTap: () => Navigator.pushNamed(context, '/passenger/bus-details'),
-              ),
+              if (nearby.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20),
+                  child: Center(
+                    child: Text(
+                      'No buses match this filter right now.',
+                      style: TextStyle(color: Color(0xFF64748B), fontSize: 13),
+                    ),
+                  ),
+                ),
+              for (final bus in nearby) ...[
+                _buildBusCard(
+                  busNumber: bus.busId,
+                  route: bus.routeName,
+                  occupancyLabel: bus.occupancyLabel,
+                  occupancyBg: bus.occupancyLevel.background,
+                  occupancyText: bus.occupancyLevel.foreground,
+                  arrivalTime: '${bus.predictedEtaMinutes} min',
+                  distance: '${bus.distanceKm} km',
+                  statusLabel: bus.statusLabel,
+                  statusBg: bus.isDelayed
+                      ? const Color(0xFFFEE2E2)
+                      : const Color(0xFFDCFCE7),
+                  statusText: bus.isDelayed
+                      ? const Color(0xFFDC2626)
+                      : const Color(0xFF15803D),
+                  onTap: () => _open('/passenger/bus-details', bus.busId),
+                ),
+                const SizedBox(height: 10),
+              ],
 
               const SizedBox(height: 22),
 
@@ -466,8 +484,8 @@ class _PassengerHomeScreenState extends State<PassengerHomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: const [
+                    const Row(
+                      children: [
                         Icon(Icons.eco_rounded, color: Color(0xFF34D399), size: 18),
                         SizedBox(width: 8),
                         Text(

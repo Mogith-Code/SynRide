@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../data/repositories/ticket_repository.dart';
 import '../widgets/digital_receipt_dialog.dart';
 import 'package:intl/intl.dart';
@@ -12,7 +11,7 @@ class TripHistoryScreen extends StatefulWidget {
 }
 
 class _TripHistoryScreenState extends State<TripHistoryScreen> {
-  final TicketRepository _repository = TicketRepository();
+  final TicketRepository _repository = TicketRepository.instance;
   String _filter = 'All'; // 'All', 'Synced', 'Pending'
   String _searchQuery = '';
 

@@ -1,6 +1,7 @@
 class TicketModel {
   final String ticketId;
   final String ticketNumber;
+  final String shiftId;
   final String busId;
   final String routeNumber;
   final String conductorId;
@@ -16,6 +17,7 @@ class TicketModel {
   TicketModel({
     required this.ticketId,
     required this.ticketNumber,
+    required this.shiftId,
     required this.busId,
     required this.routeNumber,
     required this.conductorId,
@@ -33,6 +35,7 @@ class TicketModel {
     return {
       'ticketId': ticketId,
       'ticketNumber': ticketNumber,
+      'shiftId': shiftId,
       'busId': busId,
       'routeNumber': routeNumber,
       'conductorId': conductorId,
@@ -51,6 +54,7 @@ class TicketModel {
     return TicketModel(
       ticketId: json['ticketId'] ?? '',
       ticketNumber: json['ticketNumber'] ?? '',
+      shiftId: json['shiftId'] ?? '',
       busId: json['busId'] ?? '',
       routeNumber: json['routeNumber'] ?? '',
       conductorId: json['conductorId'] ?? '',
@@ -70,6 +74,7 @@ class TicketModel {
   TicketModel copyWith({
     String? ticketId,
     String? ticketNumber,
+    String? shiftId,
     String? busId,
     String? routeNumber,
     String? conductorId,
@@ -85,6 +90,7 @@ class TicketModel {
     return TicketModel(
       ticketId: ticketId ?? this.ticketId,
       ticketNumber: ticketNumber ?? this.ticketNumber,
+      shiftId: shiftId ?? this.shiftId,
       busId: busId ?? this.busId,
       routeNumber: routeNumber ?? this.routeNumber,
       conductorId: conductorId ?? this.conductorId,

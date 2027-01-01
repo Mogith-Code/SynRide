@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/repositories/passenger_repository.dart';
 
 class LiveMapScreen extends StatefulWidget {
   const LiveMapScreen({super.key});
@@ -29,6 +30,9 @@ class _LiveMapScreenState extends State<LiveMapScreen>
 
   @override
   Widget build(BuildContext context) {
+    final bus = PassengerRepository()
+        .getBusById(ModalRoute.of(context)?.settings.arguments as String?);
+
     return Scaffold(
       body: SafeArea(
         child: Stack(
@@ -42,6 +46,8 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                     size: Size.infinite,
                     painter: _LiveMapPainter(
                       animValue: _animController.value,
+                      busLabel: bus.busId.split(' ').last,
+                      destination: bus.stops.last,
                     ),
                   );
                 },
@@ -106,18 +112,18 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                             size: 22,
                           ),
                           const SizedBox(width: 10),
-                          const Expanded(
+                          Expanded(
                             child: Text.rich(
                               TextSpan(
-                                style: TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
+                                style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
                                 children: [
                                   TextSpan(
-                                    text: 'Bus 177 ',
-                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    text: '${bus.busId} ',
+                                    style: const TextStyle(fontWeight: FontWeight.bold),
                                   ),
                                   TextSpan(
-                                    text: '— 3 min away',
-                                    style: TextStyle(fontWeight: FontWeight.w500),
+                                    text: '— ${bus.predictedEtaMinutes} min away',
+                                    style: const TextStyle(fontWeight: FontWeight.w500),
                                   ),
                                 ],
                               ),
@@ -177,7 +183,7 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                       children: [
                         Expanded(
                           child: _buildMapStatCard(
-                            value: '3 min',
+                            value: '${bus.predictedEtaMinutes} min',
                             valueColor: const Color(0xFF16A34A),
                             label: 'ETA',
                           ),
@@ -185,7 +191,7 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                         const SizedBox(width: 12),
                         Expanded(
                           child: _buildMapStatCard(
-                            value: '1.2 km',
+                            value: '${bus.distanceKm} km',
                             valueColor: const Color(0xFF2563EB),
                             label: 'Distance',
                           ),
@@ -193,8 +199,8 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                         const SizedBox(width: 12),
                         Expanded(
                           child: _buildMapStatCard(
-                            value: '45%',
-                            valueColor: const Color(0xFFD97706),
+                            value: '${bus.occupancyPercent}%',
+                            valueColor: bus.occupancyLevel.foreground,
                             label: 'Occupancy',
                           ),
                         ),
@@ -212,11 +218,16 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                           setState(() {
                             _isTracking = !_isTracking;
                           });
+                          if (_isTracking) {
+                            _animController.repeat(reverse: true);
+                          } else {
+                            _animController.stop();
+                          }
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
                                 _isTracking
-                                    ? 'Live GPS tracking active for Bus 177.'
+                                    ? 'Live tracking on for ${bus.busId}.'
                                     : 'Tracking paused.',
                               ),
                             ),
@@ -246,13 +257,13 @@ class _LiveMapScreenState extends State<LiveMapScreen>
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(
-                                  _isTracking ? Icons.sensors_rounded : Icons.play_arrow_rounded,
+                                  _isTracking ? Icons.pause_rounded : Icons.play_arrow_rounded,
                                   color: Colors.white,
                                   size: 22,
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  _isTracking ? 'Start Tracking' : 'Resume Tracking',
+                                  _isTracking ? 'Pause Tracking' : 'Start Tracking',
                                   style: const TextStyle(
                                     fontSize: 16.5,
                                     fontWeight: FontWeight.bold,
@@ -315,8 +326,14 @@ class _LiveMapScreenState extends State<LiveMapScreen>
 // Vector Live Map Painter
 class _LiveMapPainter extends CustomPainter {
   final double animValue;
+  final String busLabel;
+  final String destination;
 
-  _LiveMapPainter({required this.animValue});
+  _LiveMapPainter({
+    required this.animValue,
+    required this.busLabel,
+    required this.destination,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -373,8 +390,8 @@ class _LiveMapPainter extends CustomPainter {
     canvas.drawLine(const Offset(0, 260), Offset(size.width, 260), roadPaint);
 
     // Street Names Text
-    _drawText(canvas, '177', Offset(verticalX3 - 6, 80), fontSize: 9.5, color: Colors.white70);
-    _drawText(canvas, 'Airport', Offset(verticalX3 - 25, 120), fontSize: 9.5, color: const Color(0xFF64748B));
+    _drawText(canvas, busLabel, Offset(verticalX3 - 6, 80), fontSize: 9.5, color: Colors.white70);
+    _drawText(canvas, destination, Offset(verticalX3 - 25, 120), fontSize: 9.5, color: const Color(0xFF64748B));
     _drawText(canvas, 'MG Road', Offset(verticalX2 + 10, 158), fontSize: 9.5, color: const Color(0xFF64748B));
     _drawText(canvas, 'FC Road', Offset(verticalX2 + 10, 252), fontSize: 9.5, color: const Color(0xFF64748B));
 
@@ -462,6 +479,7 @@ class _LiveMapPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _LiveMapPainter oldDelegate) {
-    return oldDelegate.animValue != animValue;
+    return oldDelegate.animValue != animValue ||
+        oldDelegate.busLabel != busLabel;
   }
 }

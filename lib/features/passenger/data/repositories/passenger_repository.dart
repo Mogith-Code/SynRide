@@ -1,82 +1,14 @@
+import '../../../../core/data/demo_fleet.dart';
+import '../../../conductor/data/repositories/ticket_repository.dart';
 import '../models/bus_model.dart';
 import '../models/route_model.dart';
 import '../models/recommendation_model.dart';
 
 class PassengerRepository {
-  final List<BusModel> _mockBuses = [
-    BusModel(
-      busId: 'BUS-101',
-      routeNumber: 'Route 138',
-      routeName: 'Pettah - Maharagama Express',
-      totalCapacity: 54,
-      currentOccupancy: 22,
-      latitude: 6.9271,
-      longitude: 79.8612,
-      predictedEtaMinutes: 4,
-      hasAvailableSeats: true,
-      operatorName: 'SLTB Colombo Depot',
-      busType: 'Semi-Luxury AC',
-      currentStop: 'Borella Junction',
-      nextStop: 'Nawala Junction',
-      seatPredictionScore: 88,
-      distanceKm: 1.2,
-      speedKmh: 34.0,
-    ),
-    BusModel(
-      busId: 'BUS-204',
-      routeNumber: 'Route 100',
-      routeName: 'Panadura - Colombo Fort',
-      totalCapacity: 54,
-      currentOccupancy: 52,
-      latitude: 6.8480,
-      longitude: 79.9265,
-      predictedEtaMinutes: 12,
-      hasAvailableSeats: false,
-      operatorName: 'Western Provincial Transit',
-      busType: 'Standard City Commuter',
-      currentStop: 'Mount Lavinia',
-      nextStop: 'Dehiwala Flyover',
-      seatPredictionScore: 15,
-      distanceKm: 4.8,
-      speedKmh: 28.0,
-    ),
-    BusModel(
-      busId: 'BUS-318',
-      routeNumber: 'Route 120',
-      routeName: 'Horana - Pettah Central',
-      totalCapacity: 60,
-      currentOccupancy: 36,
-      latitude: 6.8650,
-      longitude: 79.8980,
-      predictedEtaMinutes: 7,
-      hasAvailableSeats: true,
-      operatorName: 'SLTB Horana Depot',
-      busType: 'Air-Conditioned Express',
-      currentStop: 'Pamankada Bridge',
-      nextStop: 'Havelock Town',
-      seatPredictionScore: 65,
-      distanceKm: 2.3,
-      speedKmh: 38.5,
-    ),
-    BusModel(
-      busId: 'BUS-409',
-      routeNumber: 'Route 177',
-      routeName: 'Kaduwela - Kollupitiya',
-      totalCapacity: 50,
-      currentOccupancy: 50,
-      latitude: 6.9010,
-      longitude: 79.9120,
-      predictedEtaMinutes: 18,
-      hasAvailableSeats: false,
-      operatorName: 'City Link Ltd',
-      busType: 'Regular Transit',
-      currentStop: 'Battaramulla',
-      nextStop: 'Rajagiriya Junction',
-      seatPredictionScore: 5,
-      distanceKm: 6.1,
-      speedKmh: 22.0,
-    ),
-  ];
+  PassengerRepository({TicketRepository? tickets})
+      : _tickets = tickets ?? TicketRepository.instance;
+
+  final TicketRepository _tickets;
 
   final List<RouteModel> _mockRoutes = [
     RouteModel(
@@ -136,34 +68,57 @@ class PassengerRepository {
     ),
   ];
 
-  List<BusModel> get liveBuses => List.unmodifiable(_mockBuses);
   List<RouteModel> get routes => List.unmodifiable(_mockRoutes);
-  List<RecommendationModel> get recommendations => List.unmodifiable(_mockRecommendations);
+  List<RecommendationModel> get recommendations =>
+      List.unmodifiable(_mockRecommendations);
 
-  // Search live buses by query or stop
+  /// The fleet, with the bus a conductor is operating showing the passenger
+  /// count that conductor last synced.
+  List<BusModel> get liveBuses => [
+        for (final bus in demoFleet)
+          if (_tickets.publishedCountFor(bus.busId) case final int onBoard)
+            bus.copyWith(
+              currentOccupancy: onBoard,
+              nextStop: _tickets.activeShift.nextStop,
+            )
+          else
+            bus,
+      ];
+
+  /// Buses ordered from best to worst choice, see [recommendationScore].
+  List<BusModel> get rankedBuses => liveBuses
+    ..sort((a, b) => recommendationScore(b).compareTo(recommendationScore(a)));
+
+  /// Score out of 100: sooner, emptier and punctual buses rank higher.
+  static int recommendationScore(BusModel bus) => (100 -
+          bus.predictedEtaMinutes * 1.5 -
+          bus.occupancyPercent * 0.2 -
+          bus.delayMinutes * 2)
+      .round()
+      .clamp(0, 100);
+
+  // Search live buses by number, route or stop
   List<BusModel> searchBuses(String query) {
-    if (query.trim().isEmpty) return liveBuses;
-    final q = query.toLowerCase();
-    return _mockBuses.where((b) {
-      final matchesRoute = b.routeNumber.toLowerCase().contains(q);
-      final matchesName = b.routeName.toLowerCase().contains(q);
-      final matchesStop = b.currentStop.toLowerCase().contains(q) ||
-          b.nextStop.toLowerCase().contains(q);
-      return matchesRoute || matchesName || matchesStop;
-    }).toList();
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return liveBuses;
+    return liveBuses
+        .where((b) =>
+            b.busId.toLowerCase().contains(q) ||
+            b.routeNumber.toLowerCase().contains(q) ||
+            b.routeName.toLowerCase().contains(q) ||
+            b.stops.any((stop) => stop.toLowerCase().contains(q)))
+        .toList();
   }
 
   // Filter buses with available seating
-  List<BusModel> getBusesWithSeats() {
-    return _mockBuses.where((b) => b.hasAvailableSeats).toList();
-  }
+  List<BusModel> getBusesWithSeats() =>
+      liveBuses.where((b) => b.hasAvailableSeats).toList();
 
-  // Get specific bus details by ID
-  BusModel? getBusById(String busId) {
-    try {
-      return _mockBuses.firstWhere((b) => b.busId == busId);
-    } catch (_) {
-      return _mockBuses.isNotEmpty ? _mockBuses.first : null;
-    }
+  /// The bus with [busId], or the first bus when a screen is opened directly
+  /// (for example from a web address) without one.
+  BusModel getBusById(String? busId) {
+    final buses = liveBuses;
+    return buses.firstWhere((b) => b.busId == busId,
+        orElse: () => buses.first);
   }
 }

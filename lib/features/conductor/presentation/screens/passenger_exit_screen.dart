@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../data/models/bus_shift_model.dart';
 import '../../data/repositories/ticket_repository.dart';
 
 class PassengerExitScreen extends StatefulWidget {
@@ -10,28 +11,15 @@ class PassengerExitScreen extends StatefulWidget {
 }
 
 class _PassengerExitScreenState extends State<PassengerExitScreen> {
-  final TicketRepository _repository = TicketRepository();
-
-  late int _onBoard;
-  late int _capacity;
-  int _boardedToday = 89;
-  int _exitedToday = 66;
-
-  @override
-  void initState() {
-    super.initState();
-    final shift = _repository.activeShift;
-    _onBoard = shift.currentOccupancy;
-    _capacity = shift.totalCapacity;
-  }
+  final TicketRepository _repository = TicketRepository.instance;
 
   void _incrementPassenger() {
-    if (_onBoard < _capacity * 2) { // Allow slight overcrowding or cap at capacity
+    final shift = _repository.activeShift;
+    // Allow standing passengers, but stop runaway taps at double capacity.
+    if (shift.currentOccupancy < shift.totalCapacity * 2) {
       setState(() {
-        _onBoard++;
-        _boardedToday++;
+        _repository.incrementPassengerCount(1);
       });
-      _repository.incrementPassengerCount(1);
 
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -45,12 +33,10 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
   }
 
   void _decrementPassenger() {
-    if (_onBoard > 0) {
+    if (_repository.activeShift.currentOccupancy > 0) {
       setState(() {
-        _onBoard--;
-        _exitedToday++;
+        _repository.alightPassengers(1);
       });
-      _repository.alightPassengers(1);
 
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
@@ -65,9 +51,9 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final int availableSeats = (_capacity - _onBoard).clamp(0, _capacity);
-    final int occupancyPercent =
-        _capacity > 0 ? ((_onBoard / _capacity) * 100).round() : 0;
+    final shift = _repository.activeShift;
+    final int availableSeats = (shift.totalCapacity - shift.currentOccupancy)
+        .clamp(0, shift.totalCapacity);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -95,7 +81,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Top Blue-Teal Hero Gradient Card: On Board Passengers
-              _buildOnBoardCard(_onBoard),
+              _buildOnBoardCard(shift.currentOccupancy),
 
               const SizedBox(height: 24),
 
@@ -109,12 +95,12 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               const SizedBox(height: 24),
 
               // Occupancy Progress Card
-              _buildOccupancyBarCard(occupancyPercent),
+              _buildOccupancyBarCard(shift),
 
               const SizedBox(height: 20),
 
               // Bottom 2x2 Metrics Grid Cards
-              _buildMetricsGrid(),
+              _buildMetricsGrid(shift),
 
               const SizedBox(height: 20),
             ],
@@ -263,7 +249,8 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
   }
 
   // Occupancy Progress Bar Card
-  Widget _buildOccupancyBarCard(int percent) {
+  Widget _buildOccupancyBarCard(BusShiftModel shift) {
+    final percent = shift.occupancyPercent;
     return Container(
       padding: const EdgeInsets.all(18.0),
       decoration: BoxDecoration(
@@ -308,8 +295,8 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
               value: (percent / 100).clamp(0.0, 1.0),
               minHeight: 10,
               backgroundColor: const Color(0xFFF1F5F9),
-              valueColor: const AlwaysStoppedAnimation<Color>(
-                Color(0xFFF59E0B),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                shift.occupancyLevel.barColor,
               ),
             ),
           ),
@@ -319,23 +306,23 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
   }
 
   // 2x2 Metrics Grid Cards
-  Widget _buildMetricsGrid() {
+  Widget _buildMetricsGrid(BusShiftModel shift) {
     return Column(
       children: [
         Row(
           children: [
             Expanded(
               child: _buildMetricCard(
-                value: '$_boardedToday',
-                label: 'Boarded Today',
+                value: '${shift.boardedCount}',
+                label: 'Boarded This Shift',
                 valueColor: const Color(0xFF2563EB),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: _buildMetricCard(
-                value: '$_exitedToday',
-                label: 'Exited Today',
+                value: '${shift.exitedCount}',
+                label: 'Exited This Shift',
                 valueColor: const Color(0xFF10B981),
               ),
             ),
@@ -346,7 +333,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
           children: [
             Expanded(
               child: _buildMetricCard(
-                value: 'University',
+                value: shift.isAtFinalStop ? 'End of route' : shift.nextStop,
                 label: 'Next Stop',
                 valueColor: const Color(0xFFF59E0B),
               ),
@@ -354,7 +341,7 @@ class _PassengerExitScreenState extends State<PassengerExitScreen> {
             const SizedBox(width: 12),
             Expanded(
               child: _buildMetricCard(
-                value: '3/6',
+                value: '${shift.stopsReached}/${shift.stops.length}',
                 label: 'Stops Done',
                 valueColor: const Color(0xFF10B981),
               ),

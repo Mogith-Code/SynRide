@@ -150,14 +150,14 @@ class WelcomeSplashScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Logo & Name
-          Row(
+          const Row(
             children: [
-              const AppLogo(
+              AppLogo(
                 size: 36,
                 borderRadius: 10,
               ),
-              const SizedBox(width: 10),
-              const Text(
+              SizedBox(width: 10),
+              Text(
                 'SyncRide',
                 style: TextStyle(
                   fontSize: 20,
@@ -177,8 +177,8 @@ class WelcomeSplashScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
             ),
-            child: Row(
-              children: const [
+            child: const Row(
+              children: [
                 Icon(Icons.circle, color: Color(0xFF10B981), size: 7),
                 SizedBox(width: 6),
                 Text(
@@ -199,11 +199,11 @@ class WelcomeSplashScreen extends StatelessWidget {
 
   // Stats Metrics Row
   Widget _buildStatsMetricsRow() {
-    return Wrap(
+    return const Wrap(
       alignment: WrapAlignment.center,
       spacing: 24,
       runSpacing: 12,
-      children: const [
+      children: [
         _StatItem(icon: Icons.directions_bus_outlined, value: '1,240', label: 'Active Buses'),
         _StatItem(icon: Icons.people_outline_rounded, value: '2.4M', label: 'Daily Riders'),
         _StatItem(icon: Icons.map_outlined, value: '387', label: 'Routes Covered'),

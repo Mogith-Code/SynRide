@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'app.dart';
+import 'features/conductor/data/repositories/ticket_repository.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Initialize cloud services & state repositories
+  await TicketRepository.instance.load();
   runApp(const SyncRideApp());
 }

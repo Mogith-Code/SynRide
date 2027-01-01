@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 import '../../data/repositories/ticket_repository.dart';
 import 'package:intl/intl.dart';
 
@@ -8,7 +7,7 @@ class ShiftManagementScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final repository = TicketRepository();
+    final repository = TicketRepository.instance;
     final shift = repository.activeShift;
     final tickets = repository.tickets;
     final dateFormat = DateFormat('EEE, dd MMM yyyy • HH:mm');
@@ -18,7 +17,7 @@ class ShiftManagementScreen extends StatelessWidget {
     double qrTotal = 0;
     double cardTotal = 0;
 
-    for (var t in tickets) {
+    for (final t in tickets) {
       if (t.paymentMethod == 'Cash') cashTotal += t.fareAmount;
       if (t.paymentMethod == 'SyncPass QR') qrTotal += t.fareAmount;
       if (t.paymentMethod == 'Contactless Card') cardTotal += t.fareAmount;
@@ -166,7 +165,6 @@ class ShiftManagementScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            // End Shift & Submit Waybill Button
             // End Shift & Submit Waybill Button
             SizedBox(
               width: double.infinity,

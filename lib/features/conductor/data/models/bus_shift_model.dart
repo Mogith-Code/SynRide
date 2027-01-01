@@ -1,3 +1,5 @@
+import '../../../../core/utils/occupancy_level.dart';
+
 class BusShiftModel {
   final String shiftId;
   final String busId;
@@ -13,6 +15,9 @@ class BusShiftModel {
   final bool isActive;
   final double totalRevenue;
   final int totalTicketsIssued;
+  final int boardedCount;
+  final int exitedCount;
+  final int tripNumber;
 
   BusShiftModel({
     required this.shiftId,
@@ -29,6 +34,9 @@ class BusShiftModel {
     this.isActive = true,
     this.totalRevenue = 0.0,
     this.totalTicketsIssued = 0,
+    this.boardedCount = 0,
+    this.exitedCount = 0,
+    this.tripNumber = 1,
   });
 
   String get currentStop => stops.isNotEmpty && currentStopIndex < stops.length
@@ -42,12 +50,64 @@ class BusShiftModel {
   double get occupancyPercentage =>
       totalCapacity > 0 ? (currentOccupancy / totalCapacity) * 100 : 0.0;
 
-  String get occupancyStatus {
-    if (occupancyPercentage >= 100) return 'Overcrowded';
-    if (occupancyPercentage >= 85) return 'Standing Only';
-    if (occupancyPercentage >= 60) return 'Moderate';
-    return 'Seats Available';
+  int get occupancyPercent => occupancyPercentage.round();
+
+  OccupancyLevel get occupancyLevel =>
+      OccupancyLevel.fromPercent(occupancyPercent);
+
+  bool get isAtFinalStop => currentStopIndex >= stops.length - 1;
+
+  int get stopsReached => currentStopIndex + 1;
+
+  int get progressPercent =>
+      stops.isEmpty ? 0 : (stopsReached / stops.length * 100).round();
+
+  /// Timetabled time (HH:mm) for a stop: first stop 07:30, then every 18 min.
+  String scheduledTimeAt(int stopIndex) {
+    final minutes = 7 * 60 + 30 + stopIndex * 18;
+    String pad(int n) => n.toString().padLeft(2, '0');
+    return '${pad(minutes ~/ 60)}:${pad(minutes % 60)}';
   }
+
+  Map<String, dynamic> toJson() => {
+        'shiftId': shiftId,
+        'busId': busId,
+        'routeNumber': routeNumber,
+        'routeName': routeName,
+        'conductorId': conductorId,
+        'conductorName': conductorName,
+        'totalCapacity': totalCapacity,
+        'currentOccupancy': currentOccupancy,
+        'currentStopIndex': currentStopIndex,
+        'stops': stops,
+        'startTime': startTime.toIso8601String(),
+        'isActive': isActive,
+        'totalRevenue': totalRevenue,
+        'totalTicketsIssued': totalTicketsIssued,
+        'boardedCount': boardedCount,
+        'exitedCount': exitedCount,
+        'tripNumber': tripNumber,
+      };
+
+  factory BusShiftModel.fromJson(Map<String, dynamic> json) => BusShiftModel(
+        shiftId: json['shiftId'] as String,
+        busId: json['busId'] as String,
+        routeNumber: json['routeNumber'] as String,
+        routeName: json['routeName'] as String,
+        conductorId: json['conductorId'] as String,
+        conductorName: json['conductorName'] as String,
+        totalCapacity: json['totalCapacity'] as int,
+        currentOccupancy: json['currentOccupancy'] as int,
+        currentStopIndex: json['currentStopIndex'] as int,
+        stops: (json['stops'] as List).cast<String>(),
+        startTime: DateTime.parse(json['startTime'] as String),
+        isActive: json['isActive'] as bool,
+        totalRevenue: (json['totalRevenue'] as num).toDouble(),
+        totalTicketsIssued: json['totalTicketsIssued'] as int,
+        boardedCount: json['boardedCount'] as int,
+        exitedCount: json['exitedCount'] as int,
+        tripNumber: json['tripNumber'] as int,
+      );
 
   BusShiftModel copyWith({
     String? shiftId,
@@ -64,6 +124,8 @@ class BusShiftModel {
     bool? isActive,
     double? totalRevenue,
     int? totalTicketsIssued,
+    int? boardedCount,
+    int? exitedCount,
   }) {
     return BusShiftModel(
       shiftId: shiftId ?? this.shiftId,
@@ -80,6 +142,9 @@ class BusShiftModel {
       isActive: isActive ?? this.isActive,
       totalRevenue: totalRevenue ?? this.totalRevenue,
       totalTicketsIssued: totalTicketsIssued ?? this.totalTicketsIssued,
+      boardedCount: boardedCount ?? this.boardedCount,
+      exitedCount: exitedCount ?? this.exitedCount,
+      tripNumber: tripNumber,
     );
   }
 }

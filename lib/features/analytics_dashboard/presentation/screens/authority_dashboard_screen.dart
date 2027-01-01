@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../passenger/data/repositories/passenger_repository.dart';
 import '../../../../shared_widgets/app_logo.dart';
 
 class AuthorityDashboardScreen extends StatefulWidget {
@@ -11,29 +12,21 @@ class AuthorityDashboardScreen extends StatefulWidget {
 
 class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   int _selectedNavIndex = 6; // Default active tab: AI Predictions
+  static const double _compactWidth = 900;
+
   String _selectedFilter = 'All';
   String _searchQuery = '';
   String _selectedAnalyticsPeriod = 'Weekly';
   String _selectedReportFilter = 'All';
   final TextEditingController _searchController = TextEditingController();
 
-  final List<String> _navTitles = [
-    'Dashboard',
-    'Live Buses',
-    'Analytics',
-    'Reports',
-    'Routes',
-    'Drivers',
-    'AI Predictions',
-    'Settings',
-  ];
-
-  final List<_BusModel> _buses = [
+  late final List<_BusModel> _buses = [
     _BusModel(
         id: 'B177',
         route: 'City Center → Airport',
         driver: 'Rahul Kumar',
-        occupancyPercent: 45,
+        occupancyPercent:
+            PassengerRepository().getBusById('Bus 177').occupancyPercent,
         status: 'On Time'),
     _BusModel(
         id: 'B203',
@@ -155,19 +148,29 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isCompact = MediaQuery.sizeOf(context).width < _compactWidth;
+
     return Scaffold(
       backgroundColor: const Color(0xFF0F172A), // Dark ambient outer theme
-      body: Column(
+      drawer: isCompact
+          ? Drawer(
+              width: 240,
+              backgroundColor: const Color(0xFF0B132B),
+              child: SafeArea(child: _buildSidebar(closeOnSelect: true)),
+            )
+          : null,
+      body: SafeArea(
+          child: Column(
         children: [
           // Top Navigation Bar
-          _buildTopBar(context),
+          _buildTopBar(isCompact: isCompact),
 
           // Main Container (Sidebar + Dynamic Content)
           Expanded(
             child: Row(
               children: [
                 // Left Sidebar Navigation
-                _buildSidebar(context),
+                if (!isCompact) _buildSidebar(),
 
                 // Active View Content
                 Expanded(
@@ -180,12 +183,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 
   // Top Navigation Bar
-  Widget _buildTopBar(BuildContext context) {
+  Widget _buildTopBar({required bool isCompact}) {
     return Container(
       height: 60,
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -198,6 +201,15 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          if (isCompact)
+            Builder(
+              builder: (context) => IconButton(
+                icon: const Icon(Icons.menu_rounded, color: Colors.white),
+                tooltip: 'Open menu',
+                onPressed: () => Scaffold.of(context).openDrawer(),
+              ),
+            ),
+
           // Back to Hub Button
           InkWell(
             onTap: () => Navigator.pushReplacementNamed(context, '/'),
@@ -209,8 +221,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
               ),
-              child: Row(
-                children: const [
+              child: const Row(
+                children: [
                   Icon(Icons.arrow_back_rounded, color: Colors.white, size: 15),
                   SizedBox(width: 6),
                   Text(
@@ -229,15 +241,15 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           // System Operational Badge & Avatar
           Row(
             children: [
-              Container(
+              if (!isCompact) Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
                   color: const Color(0xFF10B981).withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFF10B981).withValues(alpha: 0.3)),
                 ),
-                child: Row(
-                  children: const [
+                child: const Row(
+                  children: [
                     Icon(Icons.circle, color: Color(0xFF10B981), size: 8),
                     SizedBox(width: 8),
                     Text(
@@ -287,25 +299,26 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   }
 
   // Left Dark Navigation Sidebar
-  Widget _buildSidebar(BuildContext context) {
-    return Container(
-      width: 240,
+  Widget _buildSidebar({bool closeOnSelect = false}) {
+    return Material(
       color: const Color(0xFF0B132B),
-      child: Column(
+      child: SizedBox(
+          width: 240,
+          child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 20),
 
           // Logo Branding
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.0),
             child: Row(
               children: [
-                const AppLogo(size: 38, borderRadius: 10),
-                const SizedBox(width: 12),
+                AppLogo(size: 38, borderRadius: 10),
+                SizedBox(width: 12),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
                       'SyncRide',
                       style: TextStyle(
@@ -336,14 +349,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
               children: [
-                _buildNavItem(0, Icons.grid_view_rounded, 'Dashboard'),
-                _buildNavItem(1, Icons.directions_bus_outlined, 'Live Buses', badgeCount: 12),
-                _buildNavItem(2, Icons.show_chart_rounded, 'Analytics'),
-                _buildNavItem(3, Icons.insert_drive_file_outlined, 'Reports', badgeCount: 5),
-                _buildNavItem(4, Icons.alt_route_rounded, 'Routes'),
-                _buildNavItem(5, Icons.badge_outlined, 'Drivers'),
-                _buildNavItem(6, Icons.psychology_outlined, 'AI Predictions'),
-                _buildNavItem(7, Icons.settings_outlined, 'Settings'),
+                _buildNavItem(0, Icons.grid_view_rounded, 'Dashboard', closeOnSelect: closeOnSelect),
+                _buildNavItem(1, Icons.directions_bus_outlined, 'Live Buses', badgeCount: _buses.length, closeOnSelect: closeOnSelect),
+                _buildNavItem(2, Icons.show_chart_rounded, 'Analytics', closeOnSelect: closeOnSelect),
+                _buildNavItem(3, Icons.insert_drive_file_outlined, 'Reports', badgeCount: _reports.length, closeOnSelect: closeOnSelect),
+                _buildNavItem(4, Icons.alt_route_rounded, 'Routes', closeOnSelect: closeOnSelect),
+                _buildNavItem(5, Icons.badge_outlined, 'Drivers', closeOnSelect: closeOnSelect),
+                _buildNavItem(6, Icons.psychology_outlined, 'AI Predictions', closeOnSelect: closeOnSelect),
+                _buildNavItem(7, Icons.settings_outlined, 'Settings', closeOnSelect: closeOnSelect),
               ],
             ),
           ),
@@ -372,10 +385,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Expanded(
+                  const Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: const [
+                      children: [
                         Text(
                           'Admin',
                           style: TextStyle(
@@ -385,7 +398,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                           ),
                         ),
                         Text(
-                          'Pune Transport Auth',
+                          'Transport Authority',
                           style: TextStyle(
                             color: Color(0xFF94A3B8),
                             fontSize: 11,
@@ -399,23 +412,22 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 
-  Widget _buildNavItem(int index, IconData icon, String title, {int? badgeCount}) {
+  Widget _buildNavItem(int index, IconData icon, String title, {int? badgeCount, bool closeOnSelect = false}) {
     final isSelected = _selectedNavIndex == index;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 4),
-      decoration: BoxDecoration(
-        color: isSelected ? const Color(0xFF2563EB) : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4),
       child: ListTile(
+        tileColor: isSelected ? const Color(0xFF2563EB) : null,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         onTap: () {
           setState(() {
             _selectedNavIndex = index;
           });
+          if (closeOnSelect) Navigator.pop(context);
         },
         leading: Icon(
           icon,
@@ -483,13 +495,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          _ResponsiveHeader(
             children: [
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'Operations Dashboard',
                     style: TextStyle(
@@ -511,6 +521,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 ],
               ),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   OutlinedButton.icon(
                     onPressed: () {
@@ -568,25 +579,33 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           const SizedBox(height: 28),
           _buildKPICardsGrid(),
           const SizedBox(height: 24),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 7, child: _buildDailyPassengersChartCard()),
-              const SizedBox(width: 24),
-              Expanded(flex: 4, child: _buildFleetStatusDonutCard()),
-            ],
-          ),
+          _buildWideAndNarrow(_buildDailyPassengersChartCard(), _buildFleetStatusDonutCard()),
           const SizedBox(height: 24),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(flex: 7, child: _buildLiveFleetMapCard()),
-              const SizedBox(width: 24),
-              Expanded(flex: 4, child: _buildActiveAlertsCard()),
-            ],
-          ),
+          _buildWideAndNarrow(_buildLiveFleetMapCard(), _buildActiveAlertsCard()),
         ],
       ),
+    );
+  }
+
+  /// A wide card beside a narrow one, stacked when there is little room.
+  Widget _buildWideAndNarrow(Widget wide, Widget narrow) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < 760) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [wide, const SizedBox(height: 24), narrow],
+          );
+        }
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(flex: 7, child: wide),
+            const SizedBox(width: 24),
+            Expanded(flex: 4, child: narrow),
+          ],
+        );
+      },
     );
   }
 
@@ -642,7 +661,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Color(0xFF64748B))),
+              Expanded(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Color(0xFF64748B)))),
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(color: bgColor, shape: BoxShape.circle),
@@ -677,12 +696,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          _ResponsiveHeader(
             children: [
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text('Daily Passengers Trend', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
                   SizedBox(height: 2),
                   Text('Ridership over the last 7 days', style: TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8))),
@@ -704,9 +722,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+            children: [
               Text('Mon', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
               Text('Tue', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
               Text('Wed', style: TextStyle(fontSize: 11.5, color: Color(0xFF94A3B8))),
@@ -747,10 +765,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               height: 140,
               child: CustomPaint(
                 painter: _FleetStatusDonutPainter(),
-                child: Center(
+                child: const Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: const [
+                    children: [
                       Text('48', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
                       Text('Total Fleet', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     ],
@@ -800,11 +818,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+          const _ResponsiveHeader(
+            children: [
               Text('Live GPS Fleet Map', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
-              Text('Pune City Sector 1 - 4', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+              Text('City Sector 1 - 4', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
             ],
           ),
           const SizedBox(height: 16),
@@ -907,9 +924,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          _ResponsiveHeader(
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -1015,13 +1030,14 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
-              child: Column(
+              child: _ScrollableTable(
+                  child: Column(
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                     color: const Color(0xFFFAFAFA),
-                    child: Row(
-                      children: const [
+                    child: const Row(
+                      children: [
                         Expanded(
                           flex: 2,
                           child: Text(
@@ -1121,7 +1137,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       },
                     ),
                 ],
-              ),
+              )),
             ),
           ),
         ],
@@ -1368,8 +1384,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
         builder: (context, setDialogState) {
           return AlertDialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            title: Row(
-              children: const [
+            title: const Row(
+              children: [
                 Icon(Icons.directions_bus_rounded, color: Color(0xFF2563EB)),
                 SizedBox(width: 10),
                 Text('Add New Bus', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
@@ -1401,7 +1417,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
-                    value: selectedStatus,
+                    initialValue: selectedStatus,
                     decoration: const InputDecoration(labelText: 'Status', border: OutlineInputBorder()),
                     items: const [
                       DropdownMenuItem(value: 'On Time', child: Text('On Time')),
@@ -1556,7 +1572,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(
-                    value: selectedStatus,
+                    initialValue: selectedStatus,
                     decoration: const InputDecoration(labelText: 'Status', border: OutlineInputBorder()),
                     items: const [
                       DropdownMenuItem(value: 'On Time', child: Text('On Time')),
@@ -1646,13 +1662,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          _ResponsiveHeader(
             children: [
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'Analytics',
                     style: TextStyle(
@@ -1681,6 +1695,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     _buildAnalyticsPeriodPill('Daily'),
                     _buildAnalyticsPeriodPill('Weekly'),
@@ -1786,12 +1801,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 160,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: const [
+                  children: [
                     Text('10k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     Text('8k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     Text('5k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
@@ -1812,9 +1827,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Row(
+                    const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
+                      children: [
                         Text('6AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         Text('8AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         Text('10AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
@@ -1873,12 +1888,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 160,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: const [
+                  children: [
                     Text('₹260k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     Text('₹195k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     Text('₹130k', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
@@ -1899,9 +1914,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Row(
+                    const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
+                      children: [
                         Text('Feb', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         Text('Mar', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         Text('Apr', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
@@ -2115,8 +2130,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   }) {
     return Row(
       children: [
-        SizedBox(
-          width: 180,
+        Expanded(
           child: Text(
             routeName,
             style: const TextStyle(
@@ -2175,9 +2189,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
+          const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text(
                 'Reports',
                 style: TextStyle(
@@ -2199,38 +2213,27 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          Row(
+          _ResponsiveCards(
             children: [
-              Expanded(
-                child: _buildReportMetricCard(
+              _buildReportMetricCard(
                   value: '14',
                   valueColor: const Color(0xFFF59E0B),
                   label: 'Open Reports',
-                ),
               ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: _buildReportMetricCard(
+              _buildReportMetricCard(
                   value: '8',
                   valueColor: const Color(0xFF10B981),
                   label: 'Resolved Today',
-                ),
               ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: _buildReportMetricCard(
+              _buildReportMetricCard(
                   value: '3',
                   valueColor: const Color(0xFFEF4444),
                   label: 'Critical',
-                ),
               ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: _buildReportMetricCard(
+              _buildReportMetricCard(
                   value: '12 min',
                   valueColor: const Color(0xFF2563EB),
                   label: 'Avg Response',
-                ),
               ),
             ],
           ),
@@ -2252,8 +2255,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                _ResponsiveHeader(
                   children: [
                     const Text(
                       'Community Reports',
@@ -2264,6 +2266,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ),
                     ),
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         _buildReportFilterPill('All'),
                         const SizedBox(width: 8),
@@ -2424,7 +2427,10 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       item.type,
@@ -2435,7 +2441,6 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ),
                     ),
                     if (item.busId != null) ...[
-                      const SizedBox(width: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
@@ -2533,12 +2538,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          _ResponsiveHeader(
             children: [
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text('Route Management', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
                   SizedBox(height: 4),
                   Text('City routes, stop frequency and live allocations', style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5)),
@@ -2561,13 +2565,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          Row(
+          _ResponsiveCards(
             children: [
-              Expanded(child: _buildRouteMetricCard('24', 'Total City Routes', const Color(0xFF2563EB))),
-              const SizedBox(width: 20),
-              Expanded(child: _buildRouteMetricCard('186', 'Active Transit Stops', const Color(0xFF10B981))),
-              const SizedBox(width: 20),
-              Expanded(child: _buildRouteMetricCard('342 km', 'Covered Network', const Color(0xFF8B5CF6))),
+              _buildRouteMetricCard('24', 'Total City Routes', const Color(0xFF2563EB)),
+              _buildRouteMetricCard('186', 'Active Transit Stops', const Color(0xFF10B981)),
+              _buildRouteMetricCard('342 km', 'Covered Network', const Color(0xFF8B5CF6)),
             ],
           ),
           const SizedBox(height: 24),
@@ -2577,7 +2579,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: const Color(0xFFF1F5F9)),
             ),
-            child: ListView(
+            child: _ScrollableTable(
+                child: ListView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
@@ -2591,7 +2594,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 _buildRouteRow('Route 056', 'North → South', '16 Stops', '2 Buses', '30 min freq', 'Maintenance', const Color(0xFFEF4444)),
               ],
-            ),
+            )),
           ),
         ],
       ),
@@ -2647,12 +2650,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          _ResponsiveHeader(
             children: [
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text('Driver & Conductor Roster', style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
                   SizedBox(height: 4),
                   Text('Duty allocation, shift roster and safety ratings', style: TextStyle(color: Color(0xFF64748B), fontSize: 13.5)),
@@ -2675,19 +2677,18 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          Row(
+          _ResponsiveCards(
             children: [
-              Expanded(child: _buildRouteMetricCard('64', 'Total Active Personnel', const Color(0xFF2563EB))),
-              const SizedBox(width: 20),
-              Expanded(child: _buildRouteMetricCard('42', 'Currently On Duty', const Color(0xFF10B981))),
-              const SizedBox(width: 20),
-              Expanded(child: _buildRouteMetricCard('12', 'Shift Break / Off', const Color(0xFFF59E0B))),
+              _buildRouteMetricCard('64', 'Total Active Personnel', const Color(0xFF2563EB)),
+              _buildRouteMetricCard('42', 'Currently On Duty', const Color(0xFF10B981)),
+              _buildRouteMetricCard('12', 'Shift Break / Off', const Color(0xFFF59E0B)),
             ],
           ),
           const SizedBox(height: 24),
           Container(
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFF1F5F9))),
-            child: ListView(
+            child: _ScrollableTable(
+                child: ListView(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
@@ -2701,7 +2702,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 _buildDriverRow('Vikram Singh', 'Driver', 'Bus B056', '10 AM - 6 PM', '4.6 ★', 'On Break', const Color(0xFFF59E0B)),
               ],
-            ),
+            )),
           ),
         ],
       ),
@@ -2742,13 +2743,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          _ResponsiveHeader(
             children: [
-              Column(
+              const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'AI Prediction Dashboard',
                     style: TextStyle(
@@ -2776,8 +2775,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(color: const Color(0xFFC7D2FE)),
                 ),
-                child: Row(
-                  children: const [
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                     Icon(Icons.auto_awesome_rounded, color: Color(0xFF4F46E5), size: 16),
                     SizedBox(width: 8),
                     Text(
@@ -2794,10 +2794,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          Row(
+          _ResponsiveCards(
             children: [
-              Expanded(
-                child: _buildAIPredictionCard(
+              _buildAIPredictionCard(
                   icon: Icons.trending_up_rounded,
                   iconBgColor: const Color(0xFFFEE2E2),
                   iconColor: const Color(0xFFEF4444),
@@ -2806,11 +2805,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   label: 'Predicted Peak Occupancy',
                   footerText: 'Expected at 5:30 PM',
                   footerColor: const Color(0xFFEA580C),
-                ),
               ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: _buildAIPredictionCard(
+              _buildAIPredictionCard(
                   icon: Icons.access_time_rounded,
                   iconBgColor: const Color(0xFFFEF3C7),
                   iconColor: const Color(0xFFD97706),
@@ -2819,11 +2815,8 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   label: 'Expected Delays',
                   footerText: 'In next 2 hours',
                   footerColor: const Color(0xFFD97706),
-                ),
               ),
-              const SizedBox(width: 20),
-              Expanded(
-                child: _buildAIPredictionCard(
+              _buildAIPredictionCard(
                   icon: Icons.add_rounded,
                   iconBgColor: const Color(0xFFEFF6FF),
                   iconColor: const Color(0xFF2563EB),
@@ -2832,7 +2825,6 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   label: 'Recommended Additions',
                   footerText: 'Deploy by 4 PM',
                   footerColor: const Color(0xFF2563EB),
-                ),
               ),
             ],
           ),
@@ -2971,12 +2963,11 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          const _ResponsiveHeader(
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
                     'Demand Forecast vs Actual',
                     style: TextStyle(
@@ -2996,17 +2987,18 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                 ],
               ),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
-                    children: const [
+                    children: [
                       Icon(Icons.horizontal_rule_rounded, color: Color(0xFF2563EB), size: 20),
                       SizedBox(width: 4),
                       Text('Actual', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
                     ],
                   ),
-                  const SizedBox(width: 16),
+                  SizedBox(width: 16),
                   Row(
-                    children: const [
+                    children: [
                       Icon(Icons.more_horiz_rounded, color: Color(0xFFF59E0B), size: 20),
                       SizedBox(width: 4),
                       Text('Predicted', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
@@ -3020,12 +3012,12 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 180,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
-                  children: const [
+                  children: [
                     Text('100%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     Text('75%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                     Text('50%', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
@@ -3046,9 +3038,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
-                    Row(
+                    const Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
+                      children: [
                         Text('10AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         Text('11AM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
                         Text('12PM', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
@@ -3210,9 +3202,9 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                   child: const Icon(Icons.water_drop_outlined, color: Color(0xFF0284C7), size: 22),
                 ),
                 const SizedBox(width: 14),
-                Column(
+                const Expanded(child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
                       'Rain Forecast',
                       style: TextStyle(
@@ -3231,7 +3223,7 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
                       ),
                     ),
                   ],
-                ),
+                )),
               ],
             ),
           ),
@@ -3252,14 +3244,16 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
+        Expanded(
+            child: Text(
           label,
           style: const TextStyle(
             fontSize: 13.5,
             fontWeight: FontWeight.w500,
             color: Color(0xFF64748B),
           ),
-        ),
+        )),
+        const SizedBox(width: 12),
         Text(
           value,
           style: TextStyle(
@@ -3313,17 +3307,19 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
         return Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Column(
+            Expanded(
+                child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF0F172A))),
                 const SizedBox(height: 2),
                 Text(subtitle, style: const TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8))),
               ],
-            ),
+            )),
+            const SizedBox(width: 12),
             Switch(
               value: initialVal,
-              activeColor: const Color(0xFF2563EB),
+              activeThumbColor: const Color(0xFF2563EB),
               onChanged: (val) {
                 setTileState(() => initialVal = val);
               },
@@ -3335,7 +3331,76 @@ class _AuthorityDashboardScreenState extends State<AuthorityDashboardScreen> {
   }
 }
 
-// Models
+/// Page title on the left and actions on the right, wrapping when narrow.
+class _ResponsiveHeader extends StatelessWidget {
+  const _ResponsiveHeader({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 16,
+        runSpacing: 16,
+        children: children,
+      ),
+    );
+  }
+}
+
+/// Equal-width cards side by side, stacked when there is little room.
+class _ResponsiveCards extends StatelessWidget {
+  const _ResponsiveCards({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = constraints.maxWidth < 600 ? 1 : children.length;
+        final width =
+            (constraints.maxWidth - 20 * (columns - 1)) / columns;
+        return Wrap(
+          spacing: 20,
+          runSpacing: 16,
+          children: [
+            for (final child in children) SizedBox(width: width, child: child),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Lets a wide table scroll sideways instead of squashing its columns.
+class _ScrollableTable extends StatelessWidget {
+  const _ScrollableTable({required this.child});
+
+  static const double _minWidth = 860;
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: SizedBox(
+          width: constraints.maxWidth < _minWidth
+              ? _minWidth
+              : constraints.maxWidth,
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
 class _BusModel {
   String id;
   String route;
@@ -3462,7 +3527,7 @@ class _DemandForecastPainter extends CustomPainter {
     for (final metric in path.computeMetrics()) {
       double distance = 0.0;
       while (distance < metric.length) {
-        final length = 6.0;
+        const length = 6.0;
         final extractPath = metric.extractPath(distance, distance + length);
         canvas.drawPath(extractPath, paint);
         distance += length + 4.0;

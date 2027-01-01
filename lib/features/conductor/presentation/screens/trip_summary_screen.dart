@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
+import '../../data/models/bus_shift_model.dart';
 import '../../data/repositories/ticket_repository.dart';
 
 class TripSummaryScreen extends StatefulWidget {
@@ -10,40 +10,14 @@ class TripSummaryScreen extends StatefulWidget {
 }
 
 class _TripSummaryScreenState extends State<TripSummaryScreen> {
-  final TicketRepository _repository = TicketRepository();
+  final TicketRepository _repository = TicketRepository.instance;
 
-  final List<Map<String, dynamic>> _routeStops = [
-    {
-      'name': 'City Center',
-      'time': '07:30',
-      'isCompleted': true,
-    },
-    {
-      'name': 'Main Station',
-      'time': '07:48',
-      'isCompleted': true,
-    },
-    {
-      'name': 'Hospital Gate',
-      'time': '08:05',
-      'isCompleted': true,
-    },
-    {
-      'name': 'University',
-      'time': '08:20',
-      'isCompleted': false,
-    },
-    {
-      'name': 'Mall Junction',
-      'time': '08:38',
-      'isCompleted': false,
-    },
-    {
-      'name': 'Airport',
-      'time': '09:00',
-      'isCompleted': false,
-    },
-  ];
+  void _handleArrival() {
+    final shift = _repository.activeShift;
+    setState(() {
+      _repository.setCurrentStopIndex(shift.currentStopIndex + 1);
+    });
+  }
 
   void _handleEndTrip() {
     showDialog(
@@ -140,10 +114,10 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
 
               // 2x2 Performance Metrics Grid
               _buildPerformanceGrid(
-                totalPassengers: 89,
+                totalPassengers: shift.boardedCount,
                 revenue: shift.totalRevenue,
-                tripsCompleted: 3,
-                avgOccupancyPercent: 64,
+                tripsCompleted: shift.tripNumber - 1,
+                occupancyPercent: shift.occupancyPercent,
               ),
 
               const SizedBox(height: 24),
@@ -162,9 +136,35 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
               const SizedBox(height: 12),
 
               // Route Progress Stepper List Card
-              _buildRouteProgressCard(),
+              _buildRouteProgressCard(shift),
 
               const SizedBox(height: 24),
+
+              if (!shift.isAtFinalStop) ...[
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: OutlinedButton.icon(
+                    onPressed: _handleArrival,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF059669),
+                      side: const BorderSide(color: Color(0xFF10B981)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    icon: const Icon(Icons.location_on_outlined, size: 20),
+                    label: Text(
+                      'Arrived at ${shift.nextStop}',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+              ],
 
               // End Trip Action Button
               SizedBox(
@@ -205,7 +205,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
     required int totalPassengers,
     required double revenue,
     required int tripsCompleted,
-    required int avgOccupancyPercent,
+    required int occupancyPercent,
   }) {
     return Column(
       children: [
@@ -250,8 +250,8 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                 icon: Icons.show_chart_rounded,
                 iconBgColor: const Color(0xFFFEF3C7),
                 iconColor: const Color(0xFFD97706),
-                value: '$avgOccupancyPercent%',
-                label: 'Avg Occupancy',
+                value: '$occupancyPercent%',
+                label: 'Occupancy',
               ),
             ),
           ],
@@ -318,7 +318,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
   }
 
   // Route Progress Timeline Stepper List
-  Widget _buildRouteProgressCard() {
+  Widget _buildRouteProgressCard(BusShiftModel shift) {
     return Container(
       padding: const EdgeInsets.all(20.0),
       decoration: BoxDecoration(
@@ -336,11 +336,10 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
       child: ListView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemCount: _routeStops.length,
+        itemCount: shift.stops.length,
         itemBuilder: (context, index) {
-          final stop = _routeStops[index];
-          final bool isCompleted = stop['isCompleted'] as bool;
-          final bool isLast = index == _routeStops.length - 1;
+          final bool isCompleted = index <= shift.currentStopIndex;
+          final bool isLast = index == shift.stops.length - 1;
 
           return IntrinsicHeight(
             child: Row(
@@ -393,7 +392,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          stop['name'] as String,
+                          shift.stops[index],
                           style: TextStyle(
                             fontSize: 14.5,
                             fontWeight: isCompleted
@@ -405,7 +404,7 @@ class _TripSummaryScreenState extends State<TripSummaryScreen> {
                           ),
                         ),
                         Text(
-                          stop['time'] as String,
+                          shift.scheduledTimeAt(index),
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: isCompleted

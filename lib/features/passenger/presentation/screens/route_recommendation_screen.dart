@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import '../../data/repositories/passenger_repository.dart';
 
 class RouteRecommendationScreen extends StatelessWidget {
   const RouteRecommendationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final ranked = PassengerRepository().rankedBuses;
+    final best = ranked.first;
+    final alternatives = ranked.skip(1).take(2).toList();
+    final minutesSooner =
+        alternatives.first.predictedEtaMinutes - best.predictedEtaMinutes;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -108,9 +115,9 @@ class RouteRecommendationScreen extends StatelessWidget {
                           color: Colors.white.withValues(alpha: 0.2),
                         ),
                       ),
-                      child: const Text(
-                        '"Bus 177 is less crowded and will save approximately 8 minutes compared to your usual route."',
-                        style: TextStyle(
+                      child: Text(
+                        '"${best.busId} is the best balance of arrival time, free seats and punctuality right now."',
+                        style: const TextStyle(
                           fontSize: 13,
                           fontStyle: FontStyle.italic,
                           color: Colors.white,
@@ -145,8 +152,13 @@ class RouteRecommendationScreen extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              // Main Best Option Card (Bus 177)
-              Container(
+              // Main Best Option Card
+              InkWell(
+                onTap: () => Navigator.pushNamed(
+                    context, '/passenger/bus-details',
+                    arguments: best.busId),
+                borderRadius: BorderRadius.circular(22),
+                child: Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -165,7 +177,7 @@ class RouteRecommendationScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    // Top Row inside Bus 177 Card
+                    // Bus name and score
                     Row(
                       children: [
                         Container(
@@ -187,22 +199,22 @@ class RouteRecommendationScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 14),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Bus 177',
-                                style: TextStyle(
+                                best.busId,
+                                style: const TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.bold,
                                   color: Color(0xFF0F172A),
                                 ),
                               ),
-                              SizedBox(height: 3),
+                              const SizedBox(height: 3),
                               Text(
-                                'City Center → Airport',
-                                style: TextStyle(
+                                best.routeName,
+                                style: const TextStyle(
                                   fontSize: 12.5,
                                   color: Color(0xFF64748B),
                                 ),
@@ -212,7 +224,7 @@ class RouteRecommendationScreen extends StatelessWidget {
                         ),
 
                         // Score display
-                        const Column(
+                        Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Row(
@@ -220,14 +232,14 @@ class RouteRecommendationScreen extends StatelessWidget {
                               textBaseline: TextBaseline.alphabetic,
                               children: [
                                 Text(
-                                  '94',
-                                  style: TextStyle(
+                                  '${PassengerRepository.recommendationScore(best)}',
+                                  style: const TextStyle(
                                     fontSize: 24,
                                     fontWeight: FontWeight.bold,
                                     color: Color(0xFF16A34A),
                                   ),
                                 ),
-                                Text(
+                                const Text(
                                   ' /100',
                                   style: TextStyle(
                                     fontSize: 12,
@@ -236,8 +248,8 @@ class RouteRecommendationScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            SizedBox(height: 1),
-                            Text(
+                            const SizedBox(height: 1),
+                            const Text(
                               'AI Score',
                               style: TextStyle(
                                 fontSize: 10.5,
@@ -258,7 +270,7 @@ class RouteRecommendationScreen extends StatelessWidget {
                         Expanded(
                           child: _buildMetricPill(
                             icon: Icons.access_time_rounded,
-                            value: '3 min',
+                            value: '${best.predictedEtaMinutes} min',
                             label: 'ETA',
                           ),
                         ),
@@ -266,23 +278,23 @@ class RouteRecommendationScreen extends StatelessWidget {
                         Expanded(
                           child: _buildMetricPill(
                             icon: Icons.groups_outlined,
-                            value: '45%',
+                            value: '${best.occupancyPercent}%',
                             label: 'Crowd',
                           ),
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: _buildMetricPill(
-                            icon: Icons.trending_up_rounded,
-                            value: '8 min',
-                            label: 'Saves',
+                            icon: Icons.event_seat_outlined,
+                            value: '${best.availableSeats}',
+                            label: 'Free seats',
                           ),
                         ),
                       ],
                     ),
                   ],
                 ),
-              ),
+              )),
 
               const SizedBox(height: 24),
 
@@ -299,26 +311,22 @@ class RouteRecommendationScreen extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              // Alternative 1: Bus 203
-              _buildAlternativeCard(
-                busNumber: 'Bus 203',
-                details: '8 min · 78% full',
-                score: '78',
-                onTap: () => Navigator.pushNamed(context, '/passenger/bus-details'),
-              ),
-              const SizedBox(height: 10),
-
-              // Alternative 2: Bus 215
-              _buildAlternativeCard(
-                busNumber: 'Bus 215',
-                details: '15 min · 35% full',
-                score: '72',
-                onTap: () => Navigator.pushNamed(context, '/passenger/bus-details'),
-              ),
+              for (final bus in alternatives) ...[
+                _buildAlternativeCard(
+                  busNumber: bus.busId,
+                  details:
+                      '${bus.predictedEtaMinutes} min · ${bus.occupancyPercent}% full',
+                  score: '${PassengerRepository.recommendationScore(bus)}',
+                  onTap: () => Navigator.pushNamed(
+                      context, '/passenger/bus-details',
+                      arguments: bus.busId),
+                ),
+                const SizedBox(height: 10),
+              ],
 
               const SizedBox(height: 24),
 
-              // Why Bus 177? Card
+              // Why this bus? Card
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
@@ -337,9 +345,9 @@ class RouteRecommendationScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Why Bus 177?',
-                      style: TextStyle(
+                    Text(
+                      'Why ${best.busId}?',
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF0F172A),
@@ -349,17 +357,21 @@ class RouteRecommendationScreen extends StatelessWidget {
 
                     _buildReasonBullet(
                       icon: Icons.groups_outlined,
-                      text: 'Lowest occupancy (45%) among all options',
+                      text: '${best.occupancyPercent}% full with ${best.availableSeats} free seats',
                     ),
                     const SizedBox(height: 12),
                     _buildReasonBullet(
                       icon: Icons.access_time_rounded,
-                      text: 'Saves 8 minutes vs current traffic',
+                      text: minutesSooner > 0
+                          ? 'Arrives $minutesSooner min before ${alternatives.first.busId}'
+                          : 'Arrives in ${best.predictedEtaMinutes} min',
                     ),
                     const SizedBox(height: 12),
                     _buildReasonBullet(
                       icon: Icons.verified_outlined,
-                      text: '98% on-time record for this route',
+                      text: best.isDelayed
+                          ? 'Running ${best.delayMinutes} min late'
+                          : 'Running on time',
                     ),
                     const SizedBox(height: 12),
                     _buildReasonBullet(

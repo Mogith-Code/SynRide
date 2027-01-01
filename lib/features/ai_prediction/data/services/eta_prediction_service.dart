@@ -19,6 +19,11 @@ class EtaPredictionService {
     return max(1, totalEtaMinutes.round());
   }
 
+  /// Simulated 10-minute occupancy forecast: assumes boardings keep outpacing
+  /// exits, as in the morning peak. Replace with a trained model when one exists.
+  static int forecastOccupancyPercent(int currentPercent) =>
+      min(100, (currentPercent * 1.5).round());
+
   /// Predict seat availability status at downstream stop given current occupancy and historical boarding rate.
   static String predictSeatAvailability({
     required int currentOccupancy,

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/constants/app_colors.dart';
 
 class TicketCounterWidget extends StatelessWidget {
   final VoidCallback onIssueSingleTicket;
@@ -98,7 +97,7 @@ class TicketCounterWidget extends StatelessWidget {
           child: Text(
             label,
             style: const TextStyle(
-              color: const Color(0xFF10B981),
+              color: Color(0xFF10B981),
               fontWeight: FontWeight.bold,
               fontSize: 13,
             ),

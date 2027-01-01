@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../../../core/utils/occupancy_level.dart';
 import '../../logic/conductor_cubit/conductor_cubit.dart';
 import '../../logic/conductor_cubit/conductor_state.dart';
+import '../../data/models/bus_shift_model.dart';
 import '../../data/repositories/ticket_repository.dart';
 
 class ConductorHomeScreen extends StatelessWidget {
@@ -12,7 +14,8 @@ class ConductorHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          ConductorCubit(repository: TicketRepository())..loadConductorData(),
+          ConductorCubit(repository: TicketRepository.instance)
+            ..loadConductorData(),
       child: const _ConductorHomeScreenView(),
     );
   }
@@ -47,8 +50,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
         final int onBoardCount = shift.currentOccupancy;
         final int capacity = shift.totalCapacity;
         final int available = (capacity - onBoardCount).clamp(0, capacity);
-        final int occupancyPercent =
-            capacity > 0 ? ((onBoardCount / capacity) * 100).round() : 0;
+        final int occupancyPercent = shift.occupancyPercent;
 
         return Scaffold(
           backgroundColor: const Color(0xFFF8FAFC),
@@ -58,9 +60,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                 // Top Green Header Section
                 _buildGreenHeaderSection(
                   context: context,
-                  conductorName: shift.conductorName,
-                  busId: shift.busId,
-                  routeNumber: shift.routeNumber,
+                  shift: shift,
                   state: state,
                   cubit: cubit,
                 ),
@@ -78,7 +78,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                         _buildMetricsGrid(
                           passengersCount: onBoardCount,
                           ticketsIssuedCount: shift.totalTicketsIssued,
-                          tripProgressPercent: 50,
+                          tripProgressPercent: shift.progressPercent,
                           revenue: shift.totalRevenue,
                         ),
 
@@ -205,9 +205,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
   // Top Emerald Green Header Section
   Widget _buildGreenHeaderSection({
     required BuildContext context,
-    required String conductorName,
-    required String busId,
-    required String routeNumber,
+    required BusShiftModel shift,
     required ConductorState state,
     required ConductorCubit cubit,
   }) {
@@ -270,12 +268,13 @@ class _ConductorHomeScreenView extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Column(
+              Expanded(
+                  child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Good Morning',
-                    style: TextStyle(
+                  Text(
+                    _greeting(),
+                    style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
@@ -283,7 +282,9 @@ class _ConductorHomeScreenView extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Conductor $conductorName',
+                    'Conductor ${shift.conductorName}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -292,7 +293,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                     ),
                   ),
                 ],
-              ),
+              )),
 
               // Profile Avatar Icon Button
               GestureDetector(
@@ -301,10 +302,10 @@ class _ConductorHomeScreenView extends StatelessWidget {
                   width: 42,
                   height: 42,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.25),
+                    color: Colors.white.withValues(alpha: 0.25),
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: Colors.white.withOpacity(0.3),
+                      color: Colors.white.withValues(alpha: 0.3),
                       width: 1.5,
                     ),
                   ),
@@ -327,10 +328,10 @@ class _ConductorHomeScreenView extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.18),
+                color: Colors.white.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.25),
+                  color: Colors.white.withValues(alpha: 0.25),
                 ),
               ),
               child: Row(
@@ -340,7 +341,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                     width: 36,
                     height: 36,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.2),
+                      color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Icon(
@@ -357,7 +358,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          busId,
+                          shift.busId,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 15,
@@ -365,9 +366,9 @@ class _ConductorHomeScreenView extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 2),
-                        const Text(
-                          'City Center → Airport · Trip #3',
-                          style: TextStyle(
+                        Text(
+                          '${shift.routeName} · Trip #${shift.tripNumber}',
+                          style: const TextStyle(
                             color: Colors.white70,
                             fontSize: 11.5,
                             fontWeight: FontWeight.w400,
@@ -379,22 +380,22 @@ class _ConductorHomeScreenView extends StatelessWidget {
                     ),
                   ),
 
-                  // Right Status: On Time & 08:05 AM
+                  // Right Status: current stop & its timetabled time
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
-                    children: const [
+                    children: [
                       Text(
-                        'On Time',
-                        style: TextStyle(
+                        shift.currentStop,
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 2),
+                      const SizedBox(height: 2),
                       Text(
-                        '08:05 AM',
-                        style: TextStyle(
+                        shift.scheduledTimeAt(shift.currentStopIndex),
+                        style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 11,
                         ),
@@ -408,6 +409,12 @@ class _ConductorHomeScreenView extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _greeting() {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'Good Morning';
+    return hour < 17 ? 'Good Afternoon' : 'Good Evening';
   }
 
   // 2x2 Metric Cards Grid
@@ -486,7 +493,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
         border: Border.all(color: const Color(0xFFF1F5F9)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -536,6 +543,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
     required int capacity,
     required int percent,
   }) {
+    final level = OccupancyLevel.fromPercent(percent);
     return InkWell(
       onTap: () => Navigator.pushNamed(context, '/conductor/passenger-exit'),
       borderRadius: BorderRadius.circular(20),
@@ -547,7 +555,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
           border: Border.all(color: const Color(0xFFF1F5F9)),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.03),
+              color: Colors.black.withValues(alpha: 0.03),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -556,12 +564,12 @@ class _ConductorHomeScreenView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header & Medium Occupancy Pill Badge
+            // Header & Occupancy Level Badge
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: const [
+                const Row(
+                  children: [
                     Text(
                       'Current Occupancy',
                       style: TextStyle(
@@ -582,15 +590,15 @@ class _ConductorHomeScreenView extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF3C7),
+                    color: level.background,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Medium $percent%',
-                    style: const TextStyle(
+                    '${level.label} $percent%',
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFFD97706),
+                      color: level.foreground,
                     ),
                   ),
                 ),
@@ -616,8 +624,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
                           value: (percent / 100).clamp(0.0, 1.0),
                           strokeWidth: 9,
                           backgroundColor: const Color(0xFFF1F5F9),
-                          valueColor: const AlwaysStoppedAnimation<Color>(
-                            Color(0xFFF59E0B),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            level.barColor,
                           ),
                           strokeCap: StrokeCap.round,
                         ),
@@ -660,8 +668,8 @@ class _ConductorHomeScreenView extends StatelessWidget {
                 value: (percent / 100).clamp(0.0, 1.0),
                 minHeight: 8,
                 backgroundColor: const Color(0xFFF1F5F9),
-                valueColor: const AlwaysStoppedAnimation<Color>(
-                  Color(0xFFF59E0B),
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  level.barColor,
                 ),
               ),
             ),
@@ -705,7 +713,7 @@ class _ConductorHomeScreenView extends StatelessWidget {
         border: Border.all(color: const Color(0xFFF1F5F9)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -737,9 +745,9 @@ class _ConductorHomeScreenView extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Time Labels
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
+            children: [
               Text('8AM',
                   style: TextStyle(fontSize: 10.5, color: Color(0xFF94A3B8))),
               Text('9AM',
@@ -870,8 +878,8 @@ class _PassengerFlowCurvePainter extends CustomPainter {
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
         colors: [
-          const Color(0xFF10B981).withOpacity(0.3),
-          const Color(0xFF10B981).withOpacity(0.0),
+          const Color(0xFF10B981).withValues(alpha: 0.3),
+          const Color(0xFF10B981).withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
 

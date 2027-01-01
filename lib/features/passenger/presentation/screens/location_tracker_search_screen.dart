@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../data/models/bus_model.dart';
+import '../../data/repositories/passenger_repository.dart';
 
 class LocationTrackerSearchScreen extends StatefulWidget {
   const LocationTrackerSearchScreen({super.key});
@@ -14,73 +16,26 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
   final List<String> _filters = ['All', 'Bus No', 'Route', 'Nearby', 'Express'];
   final TextEditingController _searchController = TextEditingController();
 
-  final List<Map<String, dynamic>> _buses = [
-    {
-      'number': 'Bus 177',
-      'route': 'City Center → Airport',
-      'status': 'Approaching',
-      'statusBg': const Color(0xFFDBEAFE),
-      'statusText': const Color(0xFF1E40AF),
-      'occupancy': 'Medium 45%',
-      'occupancyBg': const Color(0xFFFEF3C7),
-      'occupancyText': const Color(0xFFD97706),
-      'eta': '3 min',
-      'distance': '1.2 km',
-      'seatsFree': '22 seats free',
-    },
-    {
-      'number': 'Bus 203',
-      'route': 'University → Downtown',
-      'status': 'On Time',
-      'statusBg': const Color(0xFFDCFCE7),
-      'statusText': const Color(0xFF15803D),
-      'occupancy': 'High 78%',
-      'occupancyBg': const Color(0xFFFEE2E2),
-      'occupancyText': const Color(0xFFDC2626),
-      'eta': '8 min',
-      'distance': '3.4 km',
-      'seatsFree': '6 seats free',
-    },
-    {
-      'number': 'Bus 101',
-      'route': 'Mall → Central Station',
-      'status': 'On Time',
-      'statusBg': const Color(0xFFDCFCE7),
-      'statusText': const Color(0xFF15803D),
-      'occupancy': 'Low 22%',
-      'occupancyBg': const Color(0xFFDCFCE7),
-      'occupancyText': const Color(0xFF15803D),
-      'eta': '12 min',
-      'distance': '5.1 km',
-      'seatsFree': '38 seats free',
-    },
-    {
-      'number': 'Bus 342',
-      'route': 'Station → University',
-      'status': 'Delayed',
-      'statusBg': const Color(0xFFFEE2E2),
-      'statusText': const Color(0xFFDC2626),
-      'occupancy': 'Very Crowded 91%',
-      'occupancyBg': const Color(0xFFFEE2E2),
-      'occupancyText': const Color(0xFFDC2626),
-      'eta': '5 min',
-      'distance': '2.0 km',
-      'seatsFree': '2 seats free',
-    },
-    {
-      'number': 'Bus 215',
-      'route': 'Hospital → Beach Road',
-      'status': 'On Time',
-      'statusBg': const Color(0xFFDCFCE7),
-      'statusText': const Color(0xFF15803D),
-      'occupancy': 'Low 35%',
-      'occupancyBg': const Color(0xFFDCFCE7),
-      'occupancyText': const Color(0xFF15803D),
-      'eta': '15 min',
-      'distance': '6.3 km',
-      'seatsFree': '32 seats free',
-    },
-  ];
+  final PassengerRepository _repository = PassengerRepository();
+
+  List<BusModel> get _results {
+    final query = _searchController.text.trim().toLowerCase();
+    return switch (_filters[_selectedFilterIndex]) {
+      'Bus No' => _repository.liveBuses
+          .where((b) => b.busId.toLowerCase().contains(query))
+          .toList(),
+      'Route' => _repository.liveBuses
+          .where((b) => b.routeName.toLowerCase().contains(query))
+          .toList(),
+      'Nearby' => _repository
+          .searchBuses(query)
+          .where((b) => b.distanceKm <= 3.5)
+          .toList(),
+      'Express' =>
+        _repository.searchBuses(query).where((b) => b.isExpress).toList(),
+      _ => _repository.searchBuses(query),
+    };
+  }
 
   @override
   void dispose() {
@@ -90,6 +45,8 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
 
   @override
   Widget build(BuildContext context) {
+    final buses = _results;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -114,6 +71,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
               Expanded(
                 child: TextField(
                   controller: _searchController,
+                  onChanged: (_) => setState(() {}),
                   style: const TextStyle(fontSize: 14, color: Color(0xFF0F172A)),
                   decoration: const InputDecoration(
                     hintText: 'Search bus, route, stop...',
@@ -176,14 +134,16 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
 
             const SizedBox(height: 16),
 
-            // Header Text: "5 buses found near you"
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20.0),
+            // Result count
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  '5 buses found near you',
-                  style: TextStyle(
+                  buses.isEmpty
+                      ? 'No buses match your search'
+                      : '${buses.length} ${buses.length == 1 ? 'bus' : 'buses'} found',
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF64748B),
@@ -199,10 +159,11 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
               child: ListView.separated(
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                itemCount: _buses.length,
+                itemCount: buses.length,
                 separatorBuilder: (context, index) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
-                  final bus = _buses[index];
+                  final bus = buses[index];
+                  final level = bus.occupancyLevel;
                   return Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
@@ -219,7 +180,8 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                     ),
                     child: InkWell(
                       onTap: () {
-                        Navigator.pushNamed(context, '/passenger/bus-details');
+                        Navigator.pushNamed(context, '/passenger/bus-details',
+                            arguments: bus.busId);
                       },
                       borderRadius: BorderRadius.circular(18),
                       child: Column(
@@ -250,7 +212,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                     Row(
                                       children: [
                                         Text(
-                                          bus['number'],
+                                          bus.busId,
                                           style: const TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.bold,
@@ -261,15 +223,19 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                         Container(
                                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                           decoration: BoxDecoration(
-                                            color: bus['statusBg'],
+                                            color: bus.isDelayed
+                                                ? const Color(0xFFFEE2E2)
+                                                : const Color(0xFFDCFCE7),
                                             borderRadius: BorderRadius.circular(10),
                                           ),
                                           child: Text(
-                                            bus['status'],
+                                            bus.statusLabel,
                                             style: TextStyle(
                                               fontSize: 10.5,
                                               fontWeight: FontWeight.bold,
-                                              color: bus['statusText'],
+                                              color: bus.isDelayed
+                                                  ? const Color(0xFFDC2626)
+                                                  : const Color(0xFF15803D),
                                             ),
                                           ),
                                         ),
@@ -277,7 +243,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                     ),
                                     const SizedBox(height: 3),
                                     Text(
-                                      bus['route'],
+                                      bus.routeName,
                                       style: const TextStyle(
                                         fontSize: 12,
                                         color: Color(0xFF64748B),
@@ -292,7 +258,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Text(
-                                    bus['eta'],
+                                    '${bus.predictedEtaMinutes} min',
                                     style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
@@ -301,7 +267,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                   ),
                                   const SizedBox(height: 1),
                                   Text(
-                                    bus['distance'],
+                                    '${bus.distanceKm} km',
                                     style: const TextStyle(
                                       fontSize: 11.5,
                                       color: Color(0xFF94A3B8),
@@ -321,15 +287,15 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: bus['occupancyBg'],
+                                  color: level.background,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Text(
-                                  bus['occupancy'],
+                                  bus.occupancyLabel,
                                   style: TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.bold,
-                                    color: bus['occupancyText'],
+                                    color: level.foreground,
                                   ),
                                 ),
                               ),
@@ -342,7 +308,7 @@ class _LocationTrackerSearchScreenState extends State<LocationTrackerSearchScree
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
-                                    bus['seatsFree'],
+                                    '${bus.availableSeats} seats free',
                                     style: const TextStyle(
                                       fontSize: 11.5,
                                       color: Color(0xFF64748B),

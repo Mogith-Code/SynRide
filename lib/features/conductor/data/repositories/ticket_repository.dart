@@ -1,137 +1,188 @@
-import 'dart:async';
-import '../models/ticket_model.dart';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../../core/data/demo_fleet.dart';
+import '../../../passenger/data/models/bus_model.dart';
 import '../models/bus_shift_model.dart';
+import '../models/ticket_model.dart';
 
-class TicketRepository {
-  // Initial Mock Active Shift
-  BusShiftModel _activeShift = BusShiftModel(
-    shiftId: 'SHIFT-2026-0807',
-    busId: 'BUS-101',
-    routeNumber: 'Route 138',
-    routeName: 'Pettah - Maharagama Express',
-    conductorId: 'COND-042',
-    conductorName: 'Renujaan R',
-    totalCapacity: 54,
-    currentOccupancy: 18,
-    currentStopIndex: 0,
-    stops: [
-      'Pettah Fort',
-      'Torenton Square',
-      'Borella Junction',
-      'Nawala Junction',
-      'Nugegoda Town',
-      'Delkanda Junction',
-      'Maharagama Depot',
-    ],
-    startTime: DateTime.now().subtract(const Duration(hours: 2)),
-    isActive: true,
-    totalRevenue: 2850.00,
-    totalTicketsIssued: 14,
-  );
-
-  final List<TicketModel> _tickets = [];
-  bool _isOnline = true;
-
+/// Holds the conductor's shift and tickets, and keeps them on the device.
+///
+/// Every screen must use [instance]; separate copies would each have their own
+/// tickets and passenger count.
+class TicketRepository extends ChangeNotifier {
   TicketRepository() {
-    _populateInitialTickets();
+    _seedDemoShift();
   }
 
-  void _populateInitialTickets() {
-    final now = DateTime.now();
-    _tickets.addAll([
-      TicketModel(
-        ticketId: 'TCK-9901',
-        ticketNumber: 'SR-138-9901',
-        busId: 'BUS-101',
-        routeNumber: 'Route 138',
-        conductorId: 'COND-042',
-        originStop: 'Pettah Fort',
-        destinationStop: 'Nugegoda Town',
-        passengerType: 'Adult',
-        paymentMethod: 'SyncPass QR',
-        fareAmount: 180.00,
-        passengerCount: 1,
-        issuedAt: now.subtract(const Duration(minutes: 42)),
-        isSynced: true,
-      ),
-      TicketModel(
-        ticketId: 'TCK-9902',
-        ticketNumber: 'SR-138-9902',
-        busId: 'BUS-101',
-        routeNumber: 'Route 138',
-        conductorId: 'COND-042',
-        originStop: 'Pettah Fort',
-        destinationStop: 'Maharagama Depot',
-        passengerType: 'Adult',
-        paymentMethod: 'Cash',
-        fareAmount: 500.00,
-        passengerCount: 2,
-        issuedAt: now.subtract(const Duration(minutes: 30)),
-        isSynced: true,
-      ),
-      TicketModel(
-        ticketId: 'TCK-9903',
-        ticketNumber: 'SR-138-9903',
-        busId: 'BUS-101',
-        routeNumber: 'Route 138',
-        conductorId: 'COND-042',
-        originStop: 'Borella Junction',
-        destinationStop: 'Delkanda Junction',
-        passengerType: 'Student',
-        paymentMethod: 'Cash',
-        fareAmount: 120.00,
-        passengerCount: 1,
-        issuedAt: now.subtract(const Duration(minutes: 15)),
-        isSynced: false,
-      ),
-    ]);
-  }
+  static TicketRepository instance = TicketRepository();
 
-  // Getters
+  static const _storageKey = 'conductor_state_v1';
+  static const demoConductorId = 'CND-2045';
+  static const demoConductorName = 'Renujaan R';
+
+  late BusShiftModel _activeShift;
+  final List<TicketModel> _tickets = []; // newest first
+  bool _isOnline = true;
+  int _nextTicketNumber = 1001;
+
+  /// Passenger count last sent while online. Passengers keep seeing this value
+  /// while the conductor is offline.
+  late int _publishedCount;
+
   BusShiftModel get activeShift => _activeShift;
-  List<TicketModel> get tickets => List.unmodifiable(_tickets);
   bool get isOnline => _isOnline;
 
+  /// Tickets issued during the current shift.
+  List<TicketModel> get tickets => List.unmodifiable(
+      _tickets.where((t) => t.shiftId == _activeShift.shiftId));
+
+  /// Unsynced tickets, including any left over from an earlier shift.
   List<TicketModel> get pendingTickets =>
-      _tickets.where((t) => !t.isSynced).toList();
+      List.unmodifiable(_tickets.where((t) => !t.isSynced));
 
-  // Network Status Toggle
-  void setOnlineStatus(bool online) {
-    _isOnline = online;
-  }
+  /// Live passenger count for [busId], or null if no conductor is running it.
+  int? publishedCountFor(String busId) =>
+      _activeShift.isActive && _activeShift.busId == busId
+          ? _publishedCount
+          : null;
 
-  // Calculate dynamic fare based on stop distance and category
-  double calculateFare({
-    required String origin,
-    required String destination,
-    required String passengerType,
-    required int passengerCount,
-  }) {
-    int originIdx = _activeShift.stops.indexOf(origin);
-    int destIdx = _activeShift.stops.indexOf(destination);
+  void _seedDemoShift() {
+    final bus = demoFleet.first;
+    final now = DateTime.now();
+    const seeds = [
+      ('Adult', 25.0, 2),
+      ('Student', 12.0, 1),
+      ('Adult', 25.0, 1),
+      ('Senior', 10.0, 1),
+      ('Child', 15.0, 2),
+      ('Adult', 25.0, 3),
+      ('Adult', 25.0, 2),
+      ('Student', 12.0, 2),
+      ('Adult', 25.0, 4),
+      ('Student', 12.0, 1),
+      ('Adult', 25.0, 1),
+    ];
 
-    if (originIdx == -1) originIdx = 0;
-    if (destIdx == -1) destIdx = _activeShift.stops.length - 1;
-
-    int stopDistance = (destIdx - originIdx).abs();
-    if (stopDistance == 0) stopDistance = 1;
-
-    double baseRate = 80.00;
-    double perStopRate = 45.00;
-    double totalBaseFare = baseRate + (stopDistance * perStopRate);
-
-    // Apply concession discounts
-    double multiplier = 1.0;
-    if (passengerType == 'Child' || passengerType == 'Student') {
-      multiplier = 0.5;
-    } else if (passengerType == 'Senior') {
-      multiplier = 0.75;
+    var boarded = 0;
+    var revenue = 0.0;
+    for (var i = 0; i < seeds.length; i++) {
+      final (type, price, count) = seeds[i];
+      final originIndex = i * 3 ~/ seeds.length;
+      boarded += count;
+      revenue += price * count;
+      _tickets.insert(
+        0,
+        TicketModel(
+          ticketId: 'TCK-$_nextTicketNumber',
+          ticketNumber: 'SR-177-$_nextTicketNumber',
+          shiftId: 'SHIFT-DEMO',
+          busId: bus.busId,
+          routeNumber: bus.routeNumber,
+          conductorId: demoConductorId,
+          originStop: bus.stops[originIndex],
+          destinationStop: bus.stops[originIndex + 2],
+          passengerType: type,
+          paymentMethod: i.isEven ? 'Cash' : 'SyncPass QR',
+          fareAmount: price * count,
+          passengerCount: count,
+          issuedAt: now.subtract(Duration(minutes: 5 * (seeds.length - i))),
+          isSynced: true,
+        ),
+      );
+      _nextTicketNumber++;
     }
 
-    return (totalBaseFare * multiplier * passengerCount);
+    _activeShift = BusShiftModel(
+      shiftId: 'SHIFT-DEMO',
+      busId: bus.busId,
+      routeNumber: bus.routeNumber,
+      routeName: bus.routeName,
+      conductorId: demoConductorId,
+      conductorName: demoConductorName,
+      totalCapacity: bus.totalCapacity,
+      currentOccupancy: bus.currentOccupancy,
+      currentStopIndex: 2,
+      stops: bus.stops,
+      startTime: now.subtract(const Duration(hours: 1)),
+      totalRevenue: revenue,
+      totalTicketsIssued: seeds.length,
+      boardedCount: boarded,
+      exitedCount: boarded - bus.currentOccupancy,
+      tripNumber: 3,
+    );
+    _publishedCount = bus.currentOccupancy;
   }
 
-  // Issue Ticket Transaction
+  /// Restores the state saved on this device, if there is any.
+  Future<void> load() async {
+    final SharedPreferences prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (e) {
+      // Without storage the app still works, it just forgets on restart.
+      debugPrint('Device storage is not available: $e');
+      return;
+    }
+    final saved = prefs.getString(_storageKey);
+    if (saved == null) return;
+    try {
+      final json = jsonDecode(saved) as Map<String, dynamic>;
+      final shift =
+          BusShiftModel.fromJson(json['shift'] as Map<String, dynamic>);
+      final tickets = [
+        for (final t in json['tickets'] as List)
+          TicketModel.fromJson(t as Map<String, dynamic>),
+      ];
+      final nextTicketNumber = json['nextTicketNumber'] as int;
+      final publishedCount = json['publishedCount'] as int;
+      final isOnline = json['isOnline'] as bool;
+
+      _activeShift = shift;
+      _tickets
+        ..clear()
+        ..addAll(tickets);
+      _nextTicketNumber = nextTicketNumber;
+      _publishedCount = publishedCount;
+      _isOnline = isOnline;
+      notifyListeners();
+    } catch (e) {
+      // Keep the unreadable copy so unsynced tickets can still be recovered.
+      await prefs.setString('${_storageKey}_unreadable', saved);
+      debugPrint('Could not read the saved conductor state: $e');
+    }
+  }
+
+  Future<void> _save() async {
+    final state = jsonEncode({
+      'shift': _activeShift.toJson(),
+      'tickets': [for (final t in _tickets) t.toJson()],
+      'nextTicketNumber': _nextTicketNumber,
+      'publishedCount': _publishedCount,
+      'isOnline': _isOnline,
+    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_storageKey, state);
+    } catch (e) {
+      debugPrint('Could not save the conductor state: $e');
+    }
+  }
+
+  Future<void> _changed() {
+    if (_isOnline) _publishedCount = _activeShift.currentOccupancy;
+    notifyListeners();
+    return _save();
+  }
+
+  Future<void> setOnlineStatus(bool online) {
+    _isOnline = online;
+    return _changed();
+  }
+
+  /// Issues a ticket for [passengerCount] people. Offline tickets are queued.
   Future<TicketModel> issueTicket({
     required String originStop,
     required String destinationStop,
@@ -140,12 +191,12 @@ class TicketRepository {
     required int passengerCount,
     required double fareAmount,
   }) async {
-    final ticketId = 'TCK-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
-    final ticketNumber = 'SR-138-${1000 + _tickets.length + 1}';
-
+    final number = _nextTicketNumber++;
+    final routeDigits = _activeShift.routeNumber.split(' ').last;
     final ticket = TicketModel(
-      ticketId: ticketId,
-      ticketNumber: ticketNumber,
+      ticketId: 'TCK-$number',
+      ticketNumber: 'SR-$routeDigits-$number',
+      shiftId: _activeShift.shiftId,
       busId: _activeShift.busId,
       routeNumber: _activeShift.routeNumber,
       conductorId: _activeShift.conductorId,
@@ -160,61 +211,95 @@ class TicketRepository {
     );
 
     _tickets.insert(0, ticket);
-
-    // Update active shift stats
-    int newOccupancy = (_activeShift.currentOccupancy + passengerCount)
-        .clamp(0, _activeShift.totalCapacity + 20);
-
     _activeShift = _activeShift.copyWith(
-      currentOccupancy: newOccupancy,
-      totalTicketsIssued: _activeShift.totalTicketsIssued + passengerCount,
+      currentOccupancy: _activeShift.currentOccupancy + passengerCount,
+      boardedCount: _activeShift.boardedCount + passengerCount,
+      totalTicketsIssued: _activeShift.totalTicketsIssued + 1,
       totalRevenue: _activeShift.totalRevenue + fareAmount,
     );
-
+    await _changed();
     return ticket;
   }
 
-  // Increment Occupancy Quick Action
-  void incrementPassengerCount(int count) {
-    int newCount = (_activeShift.currentOccupancy + count)
-        .clamp(0, _activeShift.totalCapacity + 20);
-    _activeShift = _activeShift.copyWith(currentOccupancy: newCount);
+  /// Counts passengers who boarded without a new ticket (e.g. pass holders).
+  Future<void> incrementPassengerCount(int count) {
+    _activeShift = _activeShift.copyWith(
+      currentOccupancy: _activeShift.currentOccupancy + count,
+      boardedCount: _activeShift.boardedCount + count,
+    );
+    return _changed();
   }
 
-  // Alight Passenger Quick Action
-  void alightPassengers(int count) {
-    int newCount = (_activeShift.currentOccupancy - count).clamp(0, 999);
-    _activeShift = _activeShift.copyWith(currentOccupancy: newCount);
+  Future<void> alightPassengers(int count) {
+    final leaving = count.clamp(0, _activeShift.currentOccupancy);
+    _activeShift = _activeShift.copyWith(
+      currentOccupancy: _activeShift.currentOccupancy - leaving,
+      exitedCount: _activeShift.exitedCount + leaving,
+    );
+    return _changed();
   }
 
-  // Change current stop index
-  void setCurrentStopIndex(int index) {
-    if (index >= 0 && index < _activeShift.stops.length) {
-      _activeShift = _activeShift.copyWith(currentStopIndex: index);
-    }
+  Future<void> setCurrentStopIndex(int index) async {
+    if (index < 0 || index >= _activeShift.stops.length) return;
+    _activeShift = _activeShift.copyWith(currentStopIndex: index);
+    await _changed();
   }
 
-  // Sync Pending Offline Tickets
+  /// Marks queued tickets as synced and returns how many there were. Does
+  /// nothing while offline. There is no server yet, so the delay stands in for
+  /// the upload.
   Future<int> syncPendingQueue() async {
-    await Future.delayed(const Duration(milliseconds: 800)); // Simulate net latency
-    int syncedCount = 0;
+    if (!_isOnline) return 0;
+    final sending = {for (final t in pendingTickets) t.ticketId};
+    await Future.delayed(const Duration(milliseconds: 800));
+    if (!_isOnline) return 0;
 
-    for (int i = 0; i < _tickets.length; i++) {
-      if (!_tickets[i].isSynced) {
+    for (var i = 0; i < _tickets.length; i++) {
+      if (sending.contains(_tickets[i].ticketId)) {
         _tickets[i] = _tickets[i].copyWith(isSynced: true);
-        syncedCount++;
       }
     }
-    return syncedCount;
+    await _changed();
+    return sending.length;
   }
 
-  // Update active shift details
-  void startNewShift(BusShiftModel newShift) {
+  /// Signs a conductor in to [bus], resuming their shift if it is still open.
+  Future<void> signIn({
+    required String conductorId,
+    required BusModel bus,
+  }) async {
+    if (_activeShift.isActive &&
+        _activeShift.busId == bus.busId &&
+        _activeShift.conductorId == conductorId) {
+      return;
+    }
+    final now = DateTime.now();
+    await startNewShift(BusShiftModel(
+      shiftId: 'SHIFT-${now.millisecondsSinceEpoch}',
+      busId: bus.busId,
+      routeNumber: bus.routeNumber,
+      routeName: bus.routeName,
+      conductorId: conductorId,
+      conductorName:
+          conductorId == demoConductorId ? demoConductorName : conductorId,
+      totalCapacity: bus.totalCapacity,
+      currentOccupancy: 0,
+      currentStopIndex: 0,
+      stops: bus.stops,
+      startTime: now,
+    ));
+  }
+
+  /// Starts a shift. Synced tickets are dropped; unsynced ones stay queued.
+  Future<void> startNewShift(BusShiftModel newShift) {
+    _tickets.removeWhere((t) => t.isSynced);
     _activeShift = newShift;
-    _tickets.clear();
+    _publishedCount = newShift.currentOccupancy;
+    return _changed();
   }
 
-  void endShift() {
+  Future<void> endShift() {
     _activeShift = _activeShift.copyWith(isActive: false);
+    return _changed();
   }
 }

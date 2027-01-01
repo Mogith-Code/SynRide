@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../../core/constants/app_colors.dart';
+import '../../data/repositories/passenger_repository.dart';
 
 class BusDetailsScreen extends StatelessWidget {
   const BusDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final bus = PassengerRepository()
+        .getBusById(ModalRoute.of(context)?.settings.arguments as String?);
+    final level = bus.occupancyLevel;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
@@ -16,9 +22,9 @@ class BusDetailsScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
-        title: const Text(
-          'Bus 177',
-          style: TextStyle(
+        title: Text(
+          bus.busId,
+          style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
             color: Color(0xFF0F172A),
@@ -26,10 +32,15 @@ class BusDetailsScreen extends StatelessWidget {
         ),
         actions: [
           TextButton(
-            onPressed: () {
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(
+                text: '${bus.busId} (${bus.routeName}) arrives in '
+                    '${bus.predictedEtaMinutes} min, ${bus.occupancyLabel} full.',
+              ));
+              if (!context.mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text('Bus 177 tracking link copied to clipboard.'),
+                  content: Text('Bus details copied to clipboard.'),
                   backgroundColor: AppColors.primary,
                 ),
               );
@@ -95,22 +106,22 @@ class BusDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 14),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Bus 177',
-                                style: TextStyle(
+                                bus.busId,
+                                style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
                                 ),
                               ),
-                              SizedBox(height: 3),
+                              const SizedBox(height: 3),
                               Text(
-                                'City Center → Airport',
-                                style: TextStyle(
+                                bus.routeName,
+                                style: const TextStyle(
                                   fontSize: 12.5,
                                   color: Colors.white70,
                                 ),
@@ -126,9 +137,9 @@ class BusDetailsScreen extends StatelessWidget {
                             color: Colors.white.withValues(alpha: 0.22),
                             borderRadius: BorderRadius.circular(14),
                           ),
-                          child: const Text(
-                            'Approaching',
-                            style: TextStyle(
+                          child: Text(
+                            bus.statusLabel,
+                            style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
@@ -144,11 +155,11 @@ class BusDetailsScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildHeroStat('ETA', '3 min', Colors.white),
+                        _buildHeroStat('ETA', '${bus.predictedEtaMinutes} min', Colors.white),
                         Container(width: 1, height: 28, color: Colors.white24),
-                        _buildHeroStat('Speed', '32 km/h', Colors.white),
+                        _buildHeroStat('Speed', '${bus.speedKmh.round()} km/h', Colors.white),
                         Container(width: 1, height: 28, color: Colors.white24),
-                        _buildHeroStat('Delay', 'On Time', const Color(0xFF00E5FF)),
+                        _buildHeroStat('Delay', bus.isDelayed ? '${bus.delayMinutes} min' : 'On Time', const Color(0xFF00E5FF)),
                       ],
                     ),
                   ],
@@ -164,7 +175,7 @@ class BusDetailsScreen extends StatelessWidget {
                     child: _buildInfoCard(
                       icon: Icons.person_outline_rounded,
                       label: 'Driver',
-                      value: 'Rahul Kumar',
+                      value: bus.driverName,
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -172,7 +183,7 @@ class BusDetailsScreen extends StatelessWidget {
                     child: _buildInfoCard(
                       icon: Icons.location_on_outlined,
                       label: 'Next Stop',
-                      value: 'Main Station',
+                      value: bus.nextStop,
                     ),
                   ),
                 ],
@@ -186,7 +197,7 @@ class BusDetailsScreen extends StatelessWidget {
                     child: _buildInfoCard(
                       icon: Icons.near_me_outlined,
                       label: 'Distance',
-                      value: '1.2 km',
+                      value: '${bus.distanceKm} km',
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -194,7 +205,7 @@ class BusDetailsScreen extends StatelessWidget {
                     child: _buildInfoCard(
                       icon: Icons.groups_outlined,
                       label: 'Occupancy',
-                      value: '45%',
+                      value: '${bus.occupancyPercent}%',
                     ),
                   ),
                 ],
@@ -235,15 +246,15 @@ class BusDetailsScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFEF3C7),
+                            color: level.background,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: const Text(
-                            'Medium 45%',
+                          child: Text(
+                            bus.occupancyLabel,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFD97706),
+                              color: level.foreground,
                             ),
                           ),
                         ),
@@ -263,15 +274,10 @@ class BusDetailsScreen extends StatelessWidget {
                       child: Stack(
                         children: [
                           FractionallySizedBox(
-                            widthFactor: 0.45,
+                            widthFactor: (bus.occupancyPercent / 100).clamp(0.0, 1.0),
                             child: Container(
                               decoration: BoxDecoration(
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xFFF59E0B),
-                                    Color(0xFFD97706),
-                                  ],
-                                ),
+                                color: level.barColor,
                                 borderRadius: BorderRadius.circular(5),
                               ),
                             ),
@@ -282,10 +288,10 @@ class BusDetailsScreen extends StatelessWidget {
 
                     const SizedBox(height: 10),
 
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        const Text(
                           '0 seats',
                           style: TextStyle(
                             fontSize: 11.5,
@@ -293,8 +299,8 @@ class BusDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '50 seats',
-                          style: TextStyle(
+                          '${bus.totalCapacity} seats',
+                          style: const TextStyle(
                             fontSize: 11.5,
                             color: Color(0xFF94A3B8),
                           ),
@@ -313,7 +319,8 @@ class BusDetailsScreen extends StatelessWidget {
                 height: 52,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pushNamed(context, '/passenger/map');
+                    Navigator.pushNamed(context, '/passenger/map',
+                        arguments: bus.busId);
                   },
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.zero,
@@ -365,7 +372,8 @@ class BusDetailsScreen extends StatelessWidget {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () {
-                        Navigator.pushNamed(context, '/passenger/occupancy');
+                        Navigator.pushNamed(context, '/passenger/occupancy',
+                            arguments: bus.busId);
                       },
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),

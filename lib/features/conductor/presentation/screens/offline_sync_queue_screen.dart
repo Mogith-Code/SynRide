@@ -10,10 +10,19 @@ class OfflineSyncQueueScreen extends StatefulWidget {
 }
 
 class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
-  final TicketRepository _repository = TicketRepository();
+  final TicketRepository _repository = TicketRepository.instance;
   bool _isSyncing = false;
 
-  void _triggerSync() async {
+  Future<void> _triggerSync() async {
+    if (!_repository.isOnline) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('You are offline. Tickets stay saved on this device.'),
+          backgroundColor: AppColors.warning,
+        ),
+      );
+      return;
+    }
     setState(() => _isSyncing = true);
     final count = await _repository.syncPendingQueue();
     if (!mounted) return;
@@ -100,8 +109,8 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                         const SizedBox(height: 4),
                         Text(
                           pendingTickets.isEmpty
-                              ? 'All local tickets are synced with Realtime DB.'
-                              : '${pendingTickets.length} ticket(s) waiting in local SQLite queue.',
+                              ? 'All tickets on this device are synced.'
+                              : '${pendingTickets.length} ticket(s) waiting on this device.',
                           style: const TextStyle(
                             fontSize: 12,
                             color: Color(0xFF94A3B8),
@@ -167,9 +176,9 @@ class _OfflineSyncQueueScreenState extends State<OfflineSyncQueueScreen> {
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                            leading: CircleAvatar(
-                              backgroundColor: const Color(0xFFFEF3C7),
-                              child: const Icon(Icons.sync_problem, color: Color(0xFFD97706), size: 20),
+                            leading: const CircleAvatar(
+                              backgroundColor: Color(0xFFFEF3C7),
+                              child: Icon(Icons.sync_problem, color: Color(0xFFD97706), size: 20),
                             ),
                             title: Text(
                               ticket.ticketNumber,

@@ -11,9 +11,10 @@ class TicketIssuanceScreen extends StatefulWidget {
 }
 
 class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
-  final TicketRepository _repository = TicketRepository();
+  final TicketRepository _repository = TicketRepository.instance;
 
   String? _selectedTicketType;
+  bool _isIssuing = false;
 
   // Ticket Options Data matching UI spec
   final List<Map<String, dynamic>> _ticketOptions = [
@@ -59,6 +60,17 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
     );
 
     final shift = _repository.activeShift;
+    if (shift.isAtFinalStop) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('The bus is at its final stop. End the trip first.'),
+          backgroundColor: AppColors.warning,
+        ),
+      );
+      return;
+    }
+    if (_isIssuing) return;
+    _isIssuing = true;
 
     // Issue ticket in repository
     final ticket = await _repository.issueTicket(
@@ -70,6 +82,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       fareAmount: (selectedOpt['price'] as int).toDouble(),
     );
 
+    _isIssuing = false;
     if (!mounted) return;
 
     // Show thermal receipt modal
@@ -78,6 +91,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
       barrierDismissible: false,
       builder: (context) => DigitalReceiptDialog(ticket: ticket),
     ).then((_) {
+      if (!mounted) return;
       setState(() {
         _selectedTicketType = null;
       });
@@ -96,7 +110,6 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
 
     final int totalTickets = shift.totalTicketsIssued;
     final double totalRevenue = shift.totalRevenue;
-    final int avgTrip = 34;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -206,7 +219,7 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
                   Expanded(
                     child: _buildBottomStatCard(
                       value: '$totalTickets',
-                      label: 'Issued Today',
+                      label: 'Tickets Issued',
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -219,8 +232,8 @@ class _TicketIssuanceScreenState extends State<TicketIssuanceScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _buildBottomStatCard(
-                      value: '$avgTrip',
-                      label: 'Avg/Trip',
+                      value: '${shift.boardedCount}',
+                      label: 'Boarded',
                     ),
                   ),
                 ],

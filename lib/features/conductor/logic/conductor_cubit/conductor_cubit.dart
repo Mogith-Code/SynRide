@@ -11,7 +11,16 @@ class ConductorCubit extends Cubit<ConductorState> {
           shift: repository.activeShift,
           tickets: repository.tickets,
           isOnline: repository.isOnline,
-        ));
+        )) {
+    // Other screens change the shared repository directly.
+    repository.addListener(loadConductorData);
+  }
+
+  @override
+  Future<void> close() {
+    repository.removeListener(loadConductorData);
+    return super.close();
+  }
 
   void loadConductorData() {
     emit(ConductorLoaded(

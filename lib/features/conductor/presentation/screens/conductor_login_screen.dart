@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../../core/data/demo_fleet.dart';
 import '../../../../shared_widgets/app_logo.dart';
+import '../../data/repositories/ticket_repository.dart';
 
 class ConductorLoginScreen extends StatefulWidget {
   const ConductorLoginScreen({super.key});
@@ -17,11 +19,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
   bool _obscurePassword = true;
 
   final List<String> _availableBuses = [
-    'Bus 177 — City Center → Airport',
-    'Bus 204 — Express Route 4',
-    'Bus 102 — Metro Link',
-    'Bus 305 — University Express',
-    'Bus 412 — Coastal Highway',
+    for (final bus in demoFleet) '${bus.busId} — ${bus.routeName}',
   ];
 
   late String _selectedBus;
@@ -77,7 +75,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                   margin: const EdgeInsets.only(bottom: 8),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? const Color(0xFF10B981).withOpacity(0.08)
+                        ? const Color(0xFF10B981).withValues(alpha: 0.08)
                         : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
@@ -126,21 +124,28 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
     );
   }
 
-  void _handleSignIn() {
-    if (_conductorIdController.text.trim().isEmpty) {
+  Future<void> _handleSignIn() async {
+    final conductorId = _conductorIdController.text.trim().toUpperCase();
+    if (conductorId.isEmpty || _passwordController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Please enter your Conductor ID'),
+          content: Text('Please enter your Conductor ID and password'),
           backgroundColor: Color(0xFFEF4444),
         ),
       );
       return;
     }
 
+    await TicketRepository.instance.signIn(
+      conductorId: conductorId,
+      bus: demoFleet[_availableBuses.indexOf(_selectedBus)],
+    );
+    if (!mounted) return;
+
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-            'Signed in as ${_conductorIdController.text.trim()} (${_selectedBus.split("—").first.trim()})'),
+            'Signed in as $conductorId (${_selectedBus.split("—").first.trim()})'),
         backgroundColor: const Color(0xFF10B981),
       ),
     );
@@ -190,7 +195,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                 border: Border.all(color: const Color(0xFFE2E8F0)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color: Colors.black.withValues(alpha: 0.04),
                     blurRadius: 16,
                     offset: const Offset(0, 4),
                   ),
@@ -216,7 +221,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                       borderRadius: BorderRadius.circular(22),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF10B981).withOpacity(0.35),
+                          color: const Color(0xFF10B981).withValues(alpha: 0.35),
                           blurRadius: 20,
                           spreadRadius: 1,
                           offset: const Offset(0, 8),
@@ -441,7 +446,7 @@ class _ConductorLoginScreenState extends State<ConductorLoginScreen> {
                           borderRadius: BorderRadius.circular(16),
                         ),
                         elevation: 6,
-                        shadowColor: const Color(0xFF10B981).withOpacity(0.4),
+                        shadowColor: const Color(0xFF10B981).withValues(alpha: 0.4),
                       ),
                       child: Ink(
                         decoration: BoxDecoration(
