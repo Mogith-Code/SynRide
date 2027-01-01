@@ -95,3 +95,9 @@ Desktop.ini
 .build/
 .buildlog/
 migrate_working_dir/
+
+# Competition documents: kept on the PC only. This repository is public and they
+# include contact details, organisers' files and a video over GitHub's limit.
+/docs/*
+!/docs/README.md
+!/docs/design/
