@@ -34,6 +34,7 @@ The project proposal.
 - `SyncRide_Logo.png`
 - `figma/` – overview pictures of the passenger and conductor pages of the
   [Figma file](https://www.figma.com/design/TphcHxkEOip3zomkjT0tqu/Syncride?node-id=0-1)
+- `media/` – the pictures, animations and walkthrough video used in the main README
 
-The Figma file is a newer redesign of about 48 screens. The app in this
+The Figma file is a newer redesign of 90 screens. The app in this
 repository uses its colours and shapes, but not its new screens yet.
