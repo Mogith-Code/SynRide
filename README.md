@@ -13,6 +13,7 @@
 [▶️ Watch the walkthrough](docs/design/media/syncride-walkthrough.mp4) ·
 [🎬 Project video](https://youtu.be/QkEubKV4SHs) ·
 [🎨 Click through the design](https://www.figma.com/proto/TphcHxkEOip3zomkjT0tqu/Syncride?node-id=1-11420&page-id=0%3A1&starting-point-node-id=1%3A11420&scaling=scale-down) ·
+[🖌️ Figma file](https://www.figma.com/design/TphcHxkEOip3zomkjT0tqu/Syncride) ·
 [🚀 Run it](#-run-it-yourself)
 
 </div>
